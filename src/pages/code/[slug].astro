@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { softwareTools, type SoftwareTool } from '../../lib/lab';
+import { aspect } from '../../lib/research-stack';
+
+export function getStaticPaths() {
+  return softwareTools.map(tool => ({ params: { slug: tool.id }, props: { tool } }));
+}
+
+const { tool }: { tool: SoftwareTool } = Astro.props;
+const metadata = {
+  '@context': 'https://schema.org', '@type': 'SoftwareSourceCode',
+  name: tool.title, description: tool.description, codeRepository: tool.repository, url: new URL(tool.path, Astro.site),
+};
+---
+<Base title={tool.title} activeNav="code" description={tool.description} structuredData={metadata}>
+  <div class="frame">
+    <header class="page-top">
+      <a class="back-link" href="/code/">All code</a>
+      <h1>{tool.title}</h1>
+      <p>{tool.description}</p>
+      <div class="link-row"><a href={tool.website}>Software website</a><a href={tool.repository}>Source code</a></div>
+    </header>
+    <section class="split-section">
+      <h2>How the sites use {tool.title}</h2>
+      <div class="prose">
+        <p>{tool.role}</p>
+        {tool.id === 'layers' && <p><a href={'/data/' + aspect.id + '/'}>View a dataset with Layers records</a></p>}
+      </div>
+    </section>
+  </div>
+</Base>

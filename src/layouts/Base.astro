@@ -13,10 +13,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const sibling = { href: 'https://aaronstevenwhite.io/', label: 'Aaron White' };
 const links = [
   { href: '/people/', label: 'People', id: 'people' },
-  { href: '/projects/', label: 'Projects', id: 'projects' },
+  { href: '/projects/', label: 'Research', id: 'projects' },
   { href: '/papers/', label: 'Papers', id: 'papers' },
   { href: '/code/', label: 'Code', id: 'code' },
-  { href: '/data/', label: 'Data', id: 'data' },
 ];
 const jsonLd = JSON.stringify(structuredData || { '@context': 'https://schema.org', '@type': 'WebSite', name, url: Astro.site?.href }).replace(/</g, '\\u003c');
 ---

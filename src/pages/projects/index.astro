@@ -2,20 +2,21 @@
 import Base from '../../layouts/Base.astro';
 import RecordFilter from '../../components/RecordFilter.astro';
 import { projects } from '../../lib/lab';
-const groups = ['Research', 'Infrastructure'];
 ---
-<Base title="Projects" activeNav="projects" description="Research and infrastructure projects from FACTS.lab.">
+<Base title="Research projects" activeNav="projects" description="Research projects in formal and computational semantics at FACTS.lab.">
   <div class="frame">
-    <header class="page-top"><h1>Projects</h1><p>Research in formal and computational semantics, and the infrastructure we build to share it.</p></header>
-    <RecordFilter field="Area" options={groups} subject="projects" target="project-results" />
-    <div id="project-results">
-      {groups.map(group => <section class="split-section" data-filter-section><h2>{group}</h2><div>
-        <ul class="row-list">{projects.filter(project => project.group === group).map(project => (
-          <li data-record data-kind={group} data-text={[project.title, project.description, project.text].join(' ')}>
-            <h3><a class="record-title" href={project.path}>{project.title}</a></h3><p>{project.description}</p>
-          </li>
-        ))}</ul>
-      </div></section>)}
-    </div>
+    <header class="page-top"><h1>Research projects</h1><p>Research in formal and computational semantics at FACTS.lab.</p></header>
+    <RecordFilter subject="projects" target="project-results" />
+    <ul class="row-list" id="project-results">
+      {projects.map(project => (
+        <li data-record data-text={[project.title, project.description, ...(project.topics || []), project.text].join(' ')}>
+          <h2><a class="record-title" href={project.path}>{project.title}</a></h2><p>{project.description}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="link-row">
+      <a class="index-link" href="/data/">Dataset catalogue</a>
+      <a class="index-link" href="https://aaronstevenwhite.io/papers/reading-paths/">Explore connections across papers, data, and code</a>
+    </p>
   </div>
 </Base>

@@ -3,7 +3,12 @@ import Base from '../layouts/Base.astro';
 import HomePlate from '../components/HomePlate.astro';
 import PeopleGrid from '../components/PeopleGrid.astro';
 import { people, projects } from '../lib/lab';
-const links = [{ href: '/people/', label: 'People' }, { href: '/projects/', label: 'Research projects' }, { href: '/papers/', label: 'Papers' }, { href: '/data/', label: 'Datasets and explorers' }];
+const links = [
+  { href: '/people/', label: 'Lab members' },
+  { href: '/projects/', label: 'Research projects' },
+  { href: '/papers/', label: 'Publications' },
+  { href: '#contact', label: 'Contact the lab' },
+];
 const selected = projects.filter(project => ['decomp', 'megaattitude', 'supermereo'].includes(project.id));
 const identity = { '@context': 'https://schema.org', '@type': 'Organization', name: 'FACTS.lab', alternateName: 'Formal and Computational Semantics Lab', parentOrganization: { '@type': 'CollegeOrUniversity', name: 'University of Rochester' }, url: Astro.site?.href };
 ---
@@ -17,7 +22,7 @@ const identity = { '@context': 'https://schema.org', '@type': 'Organization', na
         <ul class="row-list">
           {selected.map(project => <li><h3><a class="record-title" href={project.path}>{project.title}</a></h3><p>{project.description}</p></li>)}
         </ul>
-        <p class="link-row"><a class="index-link" href="/projects/">All projects</a></p>
+        <p class="link-row"><a class="index-link" href="/projects/">All research projects</a></p>
       </div>
     </section>
     <section class="split-section">

@@ -1,15 +1,15 @@
 ---
-interface Props { field: string; options: string[]; subject: string; target: string }
-const { field, options, subject, target } = Astro.props;
+interface Props { field?: string; options?: string[]; subject: string; target: string }
+const { field, options = [], subject, target } = Astro.props;
 ---
 <form class="record-filter" role="search" data-record-filter={target} hidden>
   <label class="record-query">Filter {subject}<input type="search" name="q" autocomplete="off" aria-controls={target} /></label>
-  <label>{field}
+  {options.length > 0 && <label>{field}
     <select name="filter" aria-controls={target}>
       <option value="">All</option>
       {options.map(option => <option value={option}>{option}</option>)}
     </select>
-  </label>
+  </label>}
   <button type="reset">Clear</button>
   <p class="filter-status" role="status"></p>
 </form>
@@ -22,13 +22,13 @@ const { field, options, subject, target } = Astro.props;
       if (!group) continue;
       const records = [...group.querySelectorAll<HTMLElement>('[data-record]')];
       const input = form.querySelector<HTMLInputElement>('input')!;
-      const select = form.querySelector<HTMLSelectElement>('select')!;
+      const select = form.querySelector<HTMLSelectElement>('select');
       const status = form.querySelector<HTMLElement>('[role="status"]')!;
       const fold = (text: string) => text.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();
       const byText = records.map(record => fold(record.dataset.text || ''));
       function update(writeUrl: boolean) {
         const terms = fold(input.value.trim()).split(/\s+/).filter(Boolean);
-        const facet = select.value;
+        const facet = select?.value || '';
         let visible = 0;
         records.forEach((record, index) => {
           const match = (!facet || record.dataset.kind === facet) && terms.every(term => byText[index].includes(term));
@@ -56,8 +56,10 @@ const { field, options, subject, target } = Astro.props;
       const loadURL = () => {
         const query = new URLSearchParams(location.search);
         input.value = query.get('q') || '';
-        select.value = query.get('filter') || '';
-        if (select.selectedIndex === -1) select.selectedIndex = 0;
+        if (select) {
+          select.value = query.get('filter') || '';
+          if (select.selectedIndex === -1) select.selectedIndex = 0;
+        }
         update(false);
       };
       form.addEventListener('submit', event => event.preventDefault());

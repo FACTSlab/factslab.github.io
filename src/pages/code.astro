@@ -2,15 +2,14 @@
 import Base from '../layouts/Base.astro';
 import ProductRows from '../components/ProductRows.astro';
 import RecordFilter from '../components/RecordFilter.astro';
-import { getProducts, projects } from '../lib/lab';
+import { getProducts, softwareTools } from '../lib/lab';
 const software = getProducts().filter(product => product.kind === 'software');
-const tools = projects.filter(project => project.group === 'Infrastructure');
 ---
 <Base title="Code" activeNav="code" description="Research software and code from FACTS.lab.">
   <div class="frame">
     <header class="page-top"><h1>Code</h1><p>Research software and implementations linked from FACTS.lab publications.</p></header>
     <section class="split-section"><h2>Infrastructure</h2><div>
-      <ul class="row-list">{tools.map(project => <li><h3><a class="record-title" href={project.path}>{project.title}</a></h3><p>{project.description}</p></li>)}</ul>
+      <ul class="row-list">{softwareTools.map(tool => <li><h3><a class="record-title" href={tool.path}>{tool.title}</a></h3><p>{tool.description}</p></li>)}</ul>
     </div></section>
     <section class="split-section"><h2>Research code</h2><div>
       <RecordFilter field="Type" options={['Code']} subject="code" target="software-results" />

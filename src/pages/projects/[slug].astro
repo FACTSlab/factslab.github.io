@@ -4,30 +4,36 @@ import PeopleGrid from '../../components/PeopleGrid.astro';
 import PaperRows from '../../components/PaperRows.astro';
 import ProductRows from '../../components/ProductRows.astro';
 import { aspect } from '../../lib/research-stack';
-import { peopleFor, papersFor, projects, renderMarkdown, getProducts, type Project } from '../../lib/lab';
-export function getStaticPaths() { return projects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
-const { project }: { project: Project } = Astro.props;
+import { peopleFor, papersFor, projects, softwareTools, renderMarkdown, getProducts, type Project } from '../../lib/lab';
+export function getStaticPaths() {
+  return [
+    ...projects.map(project => ({ params: { slug: project.slug }, props: { project } })),
+    ...softwareTools.map(tool => ({ params: { slug: tool.id }, props: { redirect: tool.path } })),
+  ];
+}
+const { project, redirect } = Astro.props as { project: Project; redirect?: string };
+if (redirect) return Astro.redirect(redirect, 301);
 const people = peopleFor(project.id);
 const papers = papersFor(project.papers);
 const products = getProducts(papers);
+const datasets = products.filter(product => product.kind === 'dataset');
+const software = products.filter(product => product.kind === 'software');
 const body = await renderMarkdown(project.text);
 const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject', name: project.title, description: project.description, url: new URL(project.path, Astro.site), sameAs: project.website };
 ---
 <Base title={project.title} activeNav="projects" description={project.description} structuredData={metadata}>
   <div class="frame">
     <header class="page-top">
-      <a class="back-link" href="/projects/">All projects</a>
+      <a class="back-link" href="/projects/">All research projects</a>
       <h1>{project.title}</h1><p>{project.description}</p>
-      {(project.website || project.repository) && <div class="link-row">
-        {project.website && <a href={project.website}>Project website</a>}
-        {project.repository && <a href={project.repository}>Source code</a>}
-      </div>}
+      {project.website && <div class="link-row"><a href={project.website}>Project website</a></div>}
     </header>
     {papers.length > 0 && <section class="split-section"><h2>Papers</h2><div><PaperRows papers={papers} /></div></section>}
-    {['supermereo', 'layers'].includes(project.id) && <section class="split-section"><h2>Data</h2><div>
-      <ul class="row-list"><li><h3><a class="record-title" href={'/data/' + aspect.id + '/'}>{aspect.title}</a></h3><p>{aspect.description}</p></li></ul>
+    {(project.id === 'supermereo' || datasets.length > 0) && <section class="split-section"><h2>Datasets</h2><div>
+      {project.id === 'supermereo' && <ul class="row-list"><li><h3><a class="record-title" href={'/data/' + aspect.id + '/'}>{aspect.title}</a></h3><p>{aspect.description}</p></li></ul>}
+      {datasets.length > 0 && <ProductRows products={datasets} />}
     </div></section>}
-    {products.length > 0 && <section class="split-section"><h2>Related data and code</h2><div><ProductRows products={products} /></div></section>}
+    {software.length > 0 && <section class="split-section"><h2>Code from this project</h2><div><ProductRows products={software} /></div></section>}
     {people.length > 0 && <section class="split-section"><h2>Project members</h2><div><PeopleGrid people={people} /></div></section>}
     {body && <section class="split-section"><h2>About the project</h2><div>
       {(project.topics?.length || project.funding?.length) && <details class="disclosure"><summary>Topics and funding</summary>
@@ -39,7 +45,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject',
           })}</ul></dd></Fragment>}
         </dl>
       </details>}
-      {project.group === 'Infrastructure' ? <div class="prose" set:html={body} /> : <details class="disclosure"><summary>Full project description</summary><div class="prose" set:html={body} /></details>}
+      <details class="disclosure"><summary>Full project description</summary><div class="prose" set:html={body} /></details>
     </div></section>}
   </div>
 </Base>

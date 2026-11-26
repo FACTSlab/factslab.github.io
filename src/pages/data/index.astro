@@ -4,12 +4,12 @@ import ProductRows from '../../components/ProductRows.astro';
 import RecordFilter from '../../components/RecordFilter.astro';
 import { aspect } from '../../lib/research-stack';
 import { getProducts, projects } from '../../lib/lab';
-const datasets = getProducts().filter(product => product.kind === 'dataset' && product.url !== aspect.source && product.title !== 'Data for ' + aspect.title);
-const resources = projects.filter(project => ['decomp', 'megaattitude', 'layers'].includes(project.id));
+const datasets = getProducts().filter(product => product.kind === 'dataset');
+const resources = projects.filter(project => ['decomp', 'megaattitude', 'supermereo'].includes(project.id));
 ---
-<Base title="Data" activeNav="data" description="Datasets, linguistic annotations, and explorers from FACTS.lab.">
+<Base title="Dataset catalogue" activeNav="projects" description="Datasets, linguistic annotations, and explorers from FACTS.lab.">
   <div class="frame">
-    <header class="page-top"><h1>Data</h1><p>Datasets, linguistic annotations, and tools for exploring them.</p></header>
+    <header class="page-top"><a class="back-link" href="/projects/">Research projects</a><h1>Dataset catalogue</h1><p>Datasets, linguistic annotations, and tools for exploring them.</p></header>
     <section class="split-section"><h2>Datasets</h2><div>
       <ul class="row-list"><li><h3><a class="record-title" href={'/data/' + aspect.id + '/'}>{aspect.title}</a></h3><p>{aspect.description}</p></li></ul>
       <p class="link-row"><a href={aspect.repository}>FACTS.lab data repository</a></p>
@@ -18,7 +18,7 @@ const resources = projects.filter(project => ['decomp', 'megaattitude', 'layers'
       <RecordFilter field="Type" options={['Dataset']} subject="datasets" target="legacy-dataset-results" />
       <div id="legacy-dataset-results"><ProductRows products={datasets} indexed /></div>
     </div></section>
-    <section class="split-section"><h2>Related resources</h2><div>
+    <section class="split-section"><h2>Related research projects</h2><div>
       <ul class="row-list">{resources.map(project => <li><h3><a class="record-title" href={project.path}>{project.title}</a></h3><p>{project.description}</p></li>)}</ul>
     </div></section>
   </div>
