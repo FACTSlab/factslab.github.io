@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { aspect } from '../../lib/research-stack';
+import { citeChive } from '../../lib/catalog';
+const eprint = citeChive(aspect.chiveUri)!;
+const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: aspect.title, description: aspect.description, creator: aspect.authors.map(name => ({ '@type': 'Person', name })), datePublished: String(aspect.year), license: 'https://creativecommons.org/licenses/by-sa/4.0/', isBasedOn: aspect.source, url: new URL(Astro.url.pathname, Astro.site) };
+---
+<Base title={aspect.title} activeNav="data" description={aspect.description} structuredData={metadata}>
+  <div class="frame">
+    <header class="page-top"><a class="back-link" href="/data/">All datasets</a>
+      <h1 class="record-heading">{aspect.title}</h1><p>{aspect.authors.join(', ')}. {aspect.year}.</p>
+      <p>{aspect.description}</p>
+      <div class="link-row"><a href={eprint.web}>Paper on Chive</a><a href={aspect.source}>Source data and analysis</a><a href={aspect.repository}>Data repository</a></div>
+    </header>
+    <section class="split-section"><h2>Dataset details</h2><div>
+      <dl class="metadata">
+        <dt>Paper</dt><dd><a href="/papers/white_aspect_2026/">{aspect.venue}</a></dd>
+        <dt>Project</dt><dd><a href="/projects/supermereo/">SuperMereo</a></dd>
+        <dt>Language</dt><dd>English</dd>
+        <dt>Methods</dt><dd>{aspect.methods.join(', ')}</dd>
+        <dt>License</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/">{aspect.license}</a></dd>
+      </dl>
+      <details class="disclosure"><summary>Layers record source</summary>
+        <dl class="metadata">
+          <dt>Paper AT URI</dt><dd>{eprint.uri}</dd>
+          <dt>Handle</dt><dd>{aspect.handle}</dd>
+          <dt>Collection</dt><dd>{aspect.collection}</dd>
+          <dt>Corpus AT URI</dt><dd>{aspect.corpusUri}</dd>
+          <dt>Corpus CID</dt><dd>{aspect.corpusCid}</dd>
+          <dt>Version</dt><dd>{aspect.version}</dd>
+          <dt>Expression records</dt><dd>{aspect.expressionCount.toLocaleString('en-US')}</dd>
+          <dt>PDS</dt><dd>{aspect.pds}</dd>
+        </dl>
+        <p class="link-row"><a href="/projects/layers/">Layers</a><a href="/research-catalog.json">Research metadata</a></p>
+      </details>
+    </div></section>
+  </div>
+</Base>

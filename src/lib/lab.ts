@@ -1,0 +1,235 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { load } from 'js-yaml';
+import { entries } from 'bibtex-parse';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import { citeChive, webUrl, type CatalogRecord, type Funding, type RecordLink } from './catalog';
+import { aspect, infrastructure } from './research-stack';
+import type { SearchItem } from './site-search';
+
+export const labSite = 'https://factslab.io';
+type ProfileData = { name?: string; description?: string; image?: string; website?: string; projects?: string[]; papers?: string[] };
+type ProfilePage = { person_id: string; title: string; category: string; published?: boolean; order?: number; position?: string; description?: string; image?: string; website?: string };
+type ProjectPage = { topics?: string[]; funding?: Funding[]; project_id: string; title: string; published?: boolean; description?: string; text?: string; website?: string };
+type LegacyPaper = { bib_key: string; citation: string; chive_uri?: string; links?: { label: string; href: string; save?: string }[] };
+type LegacyResearch = Record<string, { papers?: string[] } | null>;
+type BibFields = { key: string; type?: string; [field: string]: string | undefined };
+const root = process.cwd();
+const yaml = <T>(filename: string) => load(readFileSync(join(root, filename), 'utf8')) as T;
+const data = yaml<{ people: Record<string, ProfileData> }>('_data/people.yml').people;
+const associations = yaml<LegacyResearch>('_data/research.yml');
+const nav = yaml<{ nav: { children?: { page_id: string }[] }[] }>('_data/navigation.yml');
+const order = nav.nav.flatMap(entry => (entry.children || []).map(child => child.page_id.toLowerCase()));
+const publicFile = (path: string | undefined) => path && existsSync(join(root, 'public', path)) ? path : undefined;
+
+const htmlEntities: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+export const plain = (text: string) => text.replace(/<[^>]*>/g, '').replace(/&(nbsp|amp|lt|gt|quot|apos);/g, (_, name: string) => htmlEntities[name]).trim();
+const bibText = (value: string | undefined) => value?.replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+const absolute = (path: string) => new URL(path, labSite).href;
+
+function frontmatter<T extends { published?: boolean }>(dir: string): { slug: string; fields: T }[] {
+  return readdirSync(join(root, dir)).filter(name => name.endsWith('.md')).flatMap(filename => {
+    const match = readFileSync(join(root, dir, filename), 'utf8').match(/^\s*---[^\S\n]*\n([\s\S]*?)\n---(?:\n|$)/);
+    if (!match) throw new Error(`Missing frontmatter in ${dir}/${filename}`);
+    const fields = load(match[1]) as T;
+    return fields.published === false ? [] : [{ slug: filename.slice(0, -3), fields }];
+  });
+}
+
+export const people = frontmatter<ProfilePage>('_people').map(({ slug, fields }) => {
+  const info = data[fields.person_id] || {};
+  return {
+    id: fields.person_id, slug, path: '/people/' + slug + '/', name: info.name || fields.title,
+    category: fields.category.replace('Undergrad Alumni', 'Undergraduate Alumni').trim(),
+    status: (/Alumni/i.test(fields.category) ? 'alumni' : 'current') as 'alumni' | 'current',
+    position: fields.position?.trim(), order: fields.order ?? 99,
+    image: publicFile(fields.image?.trim()) || publicFile(info.image?.trim()),
+    website: webUrl(info.website || fields.website, labSite),
+    description: info.description || fields.description || '',
+    projects: info.projects || [], papers: [...(info.papers || []), ...(fields.person_id === 'aswhite' ? ['white_aspect_2026'] : [])],
+  };
+}).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+
+const summaries: Record<string, string> = {
+  cdae: 'Event extraction and argument structure across documents.',
+  decomp: 'Decompositional resources for semantic annotation.',
+  lofi: 'Underspecified logical representations for language meaning.',
+  megaattitude: 'Lexicon-scale data on clause selection and inference.',
+  pds: 'Probabilistic models of context, inference, and meaning.',
+  supermereo: 'The parts of events and how language describes them.',
+};
+
+export const projects = [
+  ...frontmatter<ProjectPage>('_projects').map(({ slug, fields }) => ({
+    id: fields.project_id, slug, path: '/projects/' + slug + '/', title: fields.title, repository: undefined as string | undefined,
+    description: summaries[fields.project_id] || fields.description || '',
+    text: fields.text || fields.description || '', website: webUrl(fields.website, labSite),
+    group: 'Research', topics: fields.topics, funding: fields.funding, papers: [...(associations[fields.project_id]?.papers || []), ...(fields.project_id === 'supermereo' ? ['white_aspect_2026'] : [])],
+  })).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)),
+  ...infrastructure.map(project => ({
+    ...project, slug: project.id, path: '/projects/' + project.id + '/', text: project.role,
+    group: 'Infrastructure', topics: undefined, funding: undefined, papers: [] as string[],
+  })),
+];
+
+const NAME_ALIASES: Record<string, string> = { 'Aaron White': 'Aaron Steven White', 'Aaron S. White': 'Aaron Steven White', 'William Gantt': 'William Gantt Walden', 'William Walden': 'William Gantt Walden' };
+const authorName = (raw: string) => {
+  const pieces = (bibText(raw) || '').split(',').map(part => part.trim());
+  const name = pieces.length >= 2 ? pieces.slice(1).concat(pieces[0]).join(' ') : pieces[0];
+  return NAME_ALIASES[name] || name;
+};
+
+function linksFor(paper: LegacyPaper): RecordLink[] {
+  return (paper.links || []).flatMap(link => {
+    if (link.label === 'bib') return [];
+    const url = webUrl(link.href, labSite);
+    return url ? [{ label: plain(link.label).replace(/^pdf$/, 'PDF').replace(/^doi$/, 'DOI'), url }] : [];
+  });
+}
+
+const configured = yaml<{ papers: LegacyPaper[] }>('_data/papers.yml').papers;
+const aspectKey = 'white_aspect_2026';
+const legacyPapers = [...new Map(configured.map(paper => [paper.bib_key, paper])).values()].flatMap(paper => {
+  if (!paper.bib_key) return [];
+  const filename = '/assets/bibliography/' + paper.bib_key + '.bib';
+  const bib = publicFile(filename) ? readFileSync(join(root, 'public', filename), 'utf8') : '';
+  const entry: BibFields | undefined = bib ? entries(bib)[0] : undefined;
+  const title = bibText(entry?.TITLE) || (paper.citation !== 'bib' ? plain(paper.citation) : '');
+  if (!title) {
+    console.warn(`Missing usable citation for ${paper.bib_key}`);
+    return [];
+  }
+  const authors = (entry?.AUTHOR || '').split(/\s+and\s+/i).map(authorName).filter(Boolean);
+  const year = Number(entry?.YEAR || paper.bib_key.match(/\d{4}(?!.*\d)/)?.[0]) || undefined;
+  const doi = entry?.DOI?.replace(/^https?:\/\/doi\.org\//i, '');
+  const links = linksFor(paper);
+  if (doi && !links.some(link => link.label === 'DOI')) links.push({ label: 'DOI', url: 'https://doi.org/' + doi });
+  const chive = citeChive(paper.chive_uri);
+  return [{
+    key: paper.bib_key, path: '/papers/' + paper.bib_key + '/', title, authors, year, doi, bib,
+    bibUrl: bib ? filename : undefined, venue: bibText(entry?.JOURNAL || entry?.BOOKTITLE),
+    abstract: bibText(entry?.ABSTRACT), citation: paper.citation === 'bib' ? undefined : plain(paper.citation),
+    license: bibText(entry?.LICENSE), links, chive,
+    bibliographic: { key: paper.bib_key, type: entry?.type, volume: entry?.VOLUME, issue: entry?.NUMBER, pages: bibText(entry?.PAGES)?.replace(/--/g, '–'), publisher: bibText(entry?.PUBLISHER) },
+  }];
+}).sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+
+export type Paper = typeof legacyPapers[number];
+const aspectEprint = { ...citeChive(aspect.chiveUri)!, cid: aspect.chiveCid, pds: aspect.chivePds };
+export const papers: Paper[] = [{
+  key: aspectKey, path: '/papers/' + aspectKey + '/', title: aspect.title, authors: [...aspect.authors],
+  year: aspect.year, venue: aspect.venue, doi: undefined, bib: '', bibUrl: undefined, abstract: undefined,
+  citation: undefined, license: undefined, links: [{ label: 'Source data', url: aspect.source }], chive: aspectEprint,
+  bibliographic: { key: aspectKey, type: 'inproceedings', volume: undefined, issue: undefined, pages: undefined, publisher: undefined },
+}, ...legacyPapers];
+
+export type Person = typeof people[number];
+export type Project = typeof projects[number];
+
+export interface ResearchProduct { id: string; kind: 'dataset' | 'software'; title: string; url: string; papers: Paper[] }
+
+export function getProducts(source = papers): ResearchProduct[] {
+  const products = new Map<string, ResearchProduct>();
+  for (const paper of source) {
+    for (const link of paper.links) {
+      const label = link.label.toLowerCase();
+      const kinds = [
+        ...(/\b(data|dataset|corpus)\b/.test(label) ? ['dataset' as const] : []),
+        ...(/\b(code|software)\b/.test(label) ? ['software' as const] : []),
+      ];
+      for (const kind of kinds) {
+        const id = kind + ':' + link.url;
+        const product = products.get(id);
+        if (product) { if (!product.papers.includes(paper)) product.papers.push(paper); continue; }
+        const url = new URL(link.url);
+        const slug = url.pathname.split('/').filter(Boolean)[1];
+        const title = url.hostname === 'github.com' && slug && kind === 'software'
+          ? slug : (kind === 'dataset' ? 'Data for ' : 'Code for ') + paper.title;
+        products.set(id, { id, kind, title, url: link.url, papers: [paper] });
+      }
+    }
+  }
+  return [...products.values()];
+}
+
+export const papersFor = (keys: string[]) => papers.filter(paper => keys.includes(paper.key));
+export const peopleFor = (key: string) => people.filter(person => person.projects.includes(key));
+export const projectsFor = (keys: string[]) => projects.filter(project => keys.includes(project.id));
+
+let processor: ReturnType<typeof createMarkdownProcessor> | undefined;
+export async function renderMarkdown(text: string) {
+  processor ??= createMarkdownProcessor({ syntaxHighlight: false });
+  return (await (await processor).render(text)).code;
+}
+
+export const datasetRecord: CatalogRecord = {
+  id: 'dataset:' + aspect.id, kind: 'dataset', title: aspect.title,
+  url: absolute('/data/' + aspect.id + '/'), description: aspect.description, year: aspect.year,
+  status: 'released', license: aspect.license, version: aspect.version, languages: aspect.languages, methods: aspect.methods,
+  contributors: aspect.contributors.map(person => ({ ...person, role: 'author', record: person.name === 'Aaron Steven White' ? 'person:aswhite' : undefined })),
+  relations: [{ type: 'productOf', target: 'project:supermereo' }, { type: 'relatedTo', target: 'project:layers' }, { type: 'describedBy', target: 'paper:' + aspectKey }],
+  links: [{ label: 'Paper on Chive', url: aspectEprint.web }, { label: 'Source data and analysis', url: aspect.source }, { label: 'FACTS.lab data repository', url: aspect.repository }],
+  provenance: { source: aspect.source, chive: aspectEprint, layers: { pds: aspect.pds, handle: aspect.handle, collection: aspect.collection, uri: aspect.corpusUri, cid: aspect.corpusCid }, derivedFrom: [aspect.layersCatalogUri, aspect.layersEprintUri, ...aspect.ontologyRefs] },
+};
+
+export function getCatalog(): CatalogRecord[] {
+  const catalogPeople: CatalogRecord[] = people.map(person => ({
+    id: 'person:' + person.id, kind: 'person', title: person.name, url: absolute(person.path),
+    description: plain(person.description), status: person.status, category: person.category, role: person.position,
+    links: person.website ? [{ label: 'Website', url: person.website }] : undefined,
+    relations: [
+      ...projectsFor(person.projects).map(project => ({ type: 'memberOf' as const, target: 'project:' + project.id })),
+      ...papersFor(person.papers).map(paper => ({ type: 'authored' as const, target: 'paper:' + paper.key })),
+    ],
+  }));
+  const catalogProjects: CatalogRecord[] = projects.map(project => ({
+    id: 'project:' + project.id, kind: 'project', title: project.title,
+    url: absolute(project.path), description: project.description, category: project.group, topics: project.topics, funding: project.funding,
+    links: [
+      ...(project.website ? [{ label: 'Website', url: project.website }] : []),
+      ...(project.repository ? [{ label: 'Source code', url: project.repository }] : []),
+    ],
+    relations: [
+      ...peopleFor(project.id).map(person => ({ type: 'hasMember' as const, target: 'person:' + person.id })),
+      ...papersFor(project.papers).map(paper => ({ type: 'hasProduct' as const, target: 'paper:' + paper.key })),
+      ...(project.id === 'supermereo' ? [{ type: 'hasProduct' as const, target: datasetRecord.id }] : []),
+      ...(project.id === 'layers' ? [{ type: 'relatedTo' as const, target: datasetRecord.id }] : []),
+    ],
+  }));
+  const catalogPapers: CatalogRecord[] = papers.map(paper => ({
+    id: 'paper:' + paper.key, kind: 'paper', title: paper.title, url: absolute(paper.path),
+    description: paper.citation, abstract: paper.abstract, year: paper.year, venue: paper.venue, license: paper.license,
+    bibliographic: paper.bibliographic, links: paper.links,
+    identifiers: [
+      { scheme: 'bibtex', value: paper.key },
+      ...(paper.doi ? [{ scheme: 'doi' as const, value: paper.doi }] : []),
+      ...(paper.chive ? [{ scheme: 'at-uri' as const, value: paper.chive.uri }] : []),
+    ],
+    contributors: paper.authors.map(name => {
+      const person = people.find(person => person.name === name && person.papers.includes(paper.key));
+      return { name, role: 'author', record: person ? 'person:' + person.id : undefined };
+    }),
+    relations: projects.filter(project => project.papers.includes(paper.key)).map(project => ({ type: 'productOf', target: 'project:' + project.id })),
+    provenance: paper.chive ? { chive: paper.chive } : undefined,
+  }));
+  const products: CatalogRecord[] = getProducts().map(product => ({
+    id: product.id, kind: product.kind, title: product.title, url: product.url,
+    relations: product.papers.map(paper => ({ type: 'describedBy', target: 'paper:' + paper.key })),
+    provenance: { source: product.url },
+  }));
+  return [...catalogPeople, ...catalogProjects, ...catalogPapers, datasetRecord, ...products];
+}
+
+const typeLabels = { person: 'Person', project: 'Project', paper: 'Paper', talk: 'Talk', software: 'Code', dataset: 'Dataset', explorer: 'Explorer' };
+
+export function getSearchItems(): SearchItem[] {
+  const records = getCatalog().map(record => ({
+    type: typeLabels[record.kind], title: record.title, url: record.url.replace(labSite, ''),
+    description: [record.role, record.contributors?.map(person => person.name).join(', '), record.year, record.venue].filter(Boolean).join(' / ') || record.description,
+    keywords: [record.description, record.abstract, record.category, record.status, record.license, record.topics?.join(' '), record.funding?.map(item => [item.name, item.program, item.award].filter(Boolean).join(' ')).join(' '), record.methods?.join(' '), record.identifiers?.map(item => item.value).join(' ')].filter(Boolean).join(' '),
+  }));
+  return [
+    ...[['Home', '/'], ['People', '/people/'], ['Projects', '/projects/'], ['Papers', '/papers/'], ['Code', '/code/'], ['Data', '/data/'], ['Aaron Steven White’s website', 'https://aaronstevenwhite.io/']].map(([title, url]) => ({ type: 'Page', title, url })),
+    ...records,
+  ];
+}

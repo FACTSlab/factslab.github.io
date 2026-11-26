@@ -1,0 +1,15 @@
+---
+import type { ResearchProduct } from '../lib/lab';
+interface Props { products: ResearchProduct[]; indexed?: boolean }
+const { products, indexed = false } = Astro.props;
+---
+<ul class="row-list">
+  {products.map(product => <li data-record={indexed ? true : undefined} data-kind={product.kind === 'dataset' ? 'Dataset' : 'Code'} data-text={product.title + ' ' + product.papers.map(paper => paper.title).join(' ')}>
+    <h3><a class="record-title" href={product.url}>{product.title}</a></h3>
+    <p>{product.kind === 'dataset' ? 'Dataset' : 'Code'}</p>
+    <details class="disclosure">
+      <summary>Related {product.papers.length === 1 ? 'paper' : 'papers'}</summary>
+      <ul>{product.papers.map(paper => <li><a href={paper.path}>{paper.title}</a></li>)}</ul>
+    </details>
+  </li>)}
+</ul>

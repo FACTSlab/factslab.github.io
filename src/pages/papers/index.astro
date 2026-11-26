@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PaperRows from '../../components/PaperRows.astro';
+import RecordFilter from '../../components/RecordFilter.astro';
+import { papers } from '../../lib/lab';
+const years = [...new Set(papers.flatMap(paper => paper.year ? [String(paper.year)] : []))];
+---
+<Base title="Papers" activeNav="papers" description="Publications by members of FACTS.lab.">
+  <div class="frame">
+    <header class="page-top"><h1>Papers</h1><p>Publications, citations, and linked research products from FACTS.lab.</p></header>
+    <RecordFilter field="Year" options={years} subject="papers" target="paper-results" />
+    <div id="paper-results"><PaperRows papers={papers} indexed /></div>
+  </div>
+</Base>

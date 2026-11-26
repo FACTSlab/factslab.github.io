@@ -1,4 +1,8 @@
 ---
+topics:
+  - Probabilistic semantics
+  - Dynamic semantics
+  - Inference
 layout: projects
 title: PDS
 project_id: pds

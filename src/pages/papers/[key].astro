@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { papers, people, projects, type Paper } from '../../lib/lab';
+export function getStaticPaths() { return papers.map(paper => ({ params: { key: paper.key }, props: { paper } })); }
+const { paper }: { paper: Paper } = Astro.props;
+const authors = paper.authors.map(name => ({
+  name, path: people.find(person => person.name === name && person.papers.includes(paper.key))?.path,
+}));
+const related = projects.filter(project => project.papers.includes(paper.key));
+const metadata = { '@context': 'https://schema.org', '@type': 'ScholarlyArticle', name: paper.title, author: authors.map(author => ({ '@type': 'Person', name: author.name })), datePublished: paper.year?.toString(), identifier: paper.doi, abstract: paper.abstract, url: new URL(paper.path, Astro.site) };
+---
+<Base title={paper.title} activeNav="papers" description={paper.abstract?.slice(0, 180) || paper.title} structuredData={metadata}>
+  <div class="frame">
+    <header class="page-top">
+      <a class="back-link" href="/papers/">All papers</a>
+      <h1 class="record-heading">{paper.title}</h1>
+      {authors.length > 0 && <p>{authors.map(({ name, path }, i) => <Fragment>{i > 0 && ', '}{path ? <a href={path}>{name}</a> : name}</Fragment>)}</p>}
+      {paper.citation ? <p>{paper.citation}</p> : <p>{[paper.venue, paper.year].filter(Boolean).join(', ')}</p>}
+      <div class="link-row">
+        {paper.links.map(link => <a href={link.url}>{link.label}</a>)}
+        {paper.chive && <a href={paper.chive.web}>Chive eprint</a>}
+      </div>
+    </header>
+    {paper.abstract && <section class="split-section"><h2>Abstract</h2><div class="prose"><p>{paper.abstract}</p></div></section>}
+    {related.length > 0 && <section class="split-section"><h2>Projects</h2><div>
+      <ul class="row-list">{related.map(project => <li><h3><a class="record-title" href={project.path}>{project.title}</a></h3><p>{project.description}</p></li>)}</ul>
+    </div></section>}
+    <section class="split-section"><h2>Citation</h2><div>
+      <details class="disclosure">
+        <summary>Bibliographic metadata</summary>
+        <dl class="metadata">
+          {Object.entries({ DOI: paper.doi, Year: paper.year, Venue: paper.venue, Publisher: paper.bibliographic.publisher, Volume: paper.bibliographic.volume, Issue: paper.bibliographic.issue, Pages: paper.bibliographic.pages, License: paper.license, 'AT URI': paper.chive?.uri }).map(([label, value]) => value && <Fragment><dt>{label}</dt><dd>{value}</dd></Fragment>)}
+        </dl>
+      </details>
+      {paper.bib && <details class="disclosure">
+        <summary>BibTeX</summary>
+        <pre id="paper-bib" class="bibtex">{paper.bib}</pre>
+        <div class="link-row">
+          <button type="button" class="bib-copy" data-bib-copy hidden>Copy BibTeX</button>
+          <a href={paper.bibUrl} download>Download BibTeX</a>
+        </div>
+        <p role="status" id="copy-status"></p>
+      </details>}
+    </div></section>
+  </div>
+</Base>
+<script>
+  function bindCopy() {
+    const button = document.querySelector<HTMLButtonElement>('[data-bib-copy]');
+    if (!button || !navigator.clipboard) return;
+    button.hidden = false;
+    button.onclick = async () => {
+      const status = document.getElementById('copy-status')!;
+      const bib = document.getElementById('paper-bib')?.textContent || '';
+      try {
+        await navigator.clipboard.writeText(bib);
+        status.textContent = 'BibTeX copied.';
+      } catch {
+        status.textContent = 'Clipboard access failed. Use the download link.';
+      }
+    };
+  }
+  bindCopy();
+  document.addEventListener('astro:page-load', bindCopy);
+</script>

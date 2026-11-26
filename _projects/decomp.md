@@ -1,4 +1,18 @@
 ---
+topics:
+  - Semantic annotation
+  - Corpora
+  - Decompositional semantics
+funding:
+  - name: DARPA
+    program: AIDA
+    url: https://www.darpa.mil/program/active-interpretation-of-disparate-alternatives
+  - name: DARPA
+    program: KAIROS
+    url: https://www.darpa.mil/program/knowledge-directed-artificial-intelligence-reasoning-over-schemas
+  - name: IARPA
+    program: BETTER
+    url: https://www.iarpa.gov/index.php/research-programs/better
 layout: projects
 title: Decomp
 project_id: decomp

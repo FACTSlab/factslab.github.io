@@ -1,4 +1,12 @@
 ---
+topics:
+  - Semantic representation
+  - Logical form
+funding:
+  - name: National Science Foundation
+    award: BCS-2237175
+    url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2237175
+    program: CAREER
 layout: projects
 title: LoFI
 project_id: lofi

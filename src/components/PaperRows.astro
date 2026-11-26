@@ -1,0 +1,11 @@
+---
+import type { Paper } from '../lib/lab';
+interface Props { papers: Paper[]; indexed?: boolean }
+const { papers, indexed = false } = Astro.props;
+---
+<ol class="row-list">
+  {papers.map(paper => <li data-record={indexed ? true : undefined} data-kind={String(paper.year || '')} data-text={[paper.title, paper.authors.join(' '), paper.year, paper.venue, paper.doi, paper.abstract].filter(Boolean).join(' ')}>
+    <h3><a class="record-title" href={paper.path}>{paper.title}</a></h3>
+    <p>{[paper.authors.join(', '), paper.year, paper.venue].filter(Boolean).join('. ')}</p>
+  </li>)}
+</ol>

@@ -1,4 +1,17 @@
 ---
+topics:
+  - Event extraction
+  - Argument structure
+  - Cross-document analysis
+funding:
+  - name: National Science Foundation
+    award: BCS-2040831
+    url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2040831
+  - name: National Science Foundation
+    award: BCS-2040820
+    url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2040820
+  - name: Human Language Technology Center of Excellence
+    url: https://hltcoe.jhu.edu/
 layout: projects
 title: CDAE
 project_id: cdae

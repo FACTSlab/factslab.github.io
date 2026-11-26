@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PeopleGrid from '../../components/PeopleGrid.astro';
+import PaperRows from '../../components/PaperRows.astro';
+import ProductRows from '../../components/ProductRows.astro';
+import { aspect } from '../../lib/research-stack';
+import { peopleFor, papersFor, projects, renderMarkdown, getProducts, type Project } from '../../lib/lab';
+export function getStaticPaths() { return projects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
+const { project }: { project: Project } = Astro.props;
+const people = peopleFor(project.id);
+const papers = papersFor(project.papers);
+const products = getProducts(papers);
+const body = await renderMarkdown(project.text);
+const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject', name: project.title, description: project.description, url: new URL(project.path, Astro.site), sameAs: project.website };
+---
+<Base title={project.title} activeNav="projects" description={project.description} structuredData={metadata}>
+  <div class="frame">
+    <header class="page-top">
+      <a class="back-link" href="/projects/">All projects</a>
+      <h1>{project.title}</h1><p>{project.description}</p>
+      {(project.website || project.repository) && <div class="link-row">
+        {project.website && <a href={project.website}>Project website</a>}
+        {project.repository && <a href={project.repository}>Source code</a>}
+      </div>}
+    </header>
+    {papers.length > 0 && <section class="split-section"><h2>Papers</h2><div><PaperRows papers={papers} /></div></section>}
+    {['supermereo', 'layers'].includes(project.id) && <section class="split-section"><h2>Data</h2><div>
+      <ul class="row-list"><li><h3><a class="record-title" href={'/data/' + aspect.id + '/'}>{aspect.title}</a></h3><p>{aspect.description}</p></li></ul>
+    </div></section>}
+    {products.length > 0 && <section class="split-section"><h2>Related data and code</h2><div><ProductRows products={products} /></div></section>}
+    {people.length > 0 && <section class="split-section"><h2>Project members</h2><div><PeopleGrid people={people} /></div></section>}
+    {body && <section class="split-section"><h2>About the project</h2><div>
+      {(project.topics?.length || project.funding?.length) && <details class="disclosure"><summary>Topics and funding</summary>
+        <dl class="metadata">
+          {project.topics?.length && <Fragment><dt>Topics</dt><dd>{project.topics.join(', ')}</dd></Fragment>}
+          {project.funding?.length && <Fragment><dt>Funding</dt><dd><ul class="metadata-list">{project.funding.map(item => {
+            const label = [item.name, item.program, item.award].filter(Boolean).join(' / ');
+            return <li>{item.url ? <a href={item.url}>{label}</a> : label}</li>;
+          })}</ul></dd></Fragment>}
+        </dl>
+      </details>}
+      {project.group === 'Infrastructure' ? <div class="prose" set:html={body} /> : <details class="disclosure"><summary>Full project description</summary><div class="prose" set:html={body} /></details>}
+    </div></section>}
+  </div>
+</Base>

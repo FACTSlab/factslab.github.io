@@ -1,0 +1,16 @@
+---
+import type { Person } from '../lib/lab';
+interface Props { people: Person[]; indexed?: boolean }
+const { people, indexed = false } = Astro.props;
+---
+<ul class="people-grid">
+  {people.map(person => <li data-record={indexed ? true : undefined} data-kind={person.category} data-text={[person.name, person.category, person.position, person.description].filter(Boolean).join(' ')}>
+    <a href={person.path}>
+      {person.image
+        ? <img class="portrait" width="300" height="360" loading="lazy" decoding="async" src={person.image} alt="" />
+        : <span class="portrait portrait-empty" aria-hidden="true">{person.name.split(' ').map(name => name[0]).slice(0, 2).join('')}</span>}
+      <strong>{person.name}</strong>
+      <small>{person.status === 'current' ? person.position || person.category : person.category}</small>
+    </a>
+  </li>)}
+</ul>

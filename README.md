@@ -1,55 +1,23 @@
-# FACTS.lab website
+# FACTS.lab
 
-This repository houses the [FACTS.lab website](http://factslab.io).
+The static Astro site for the Formal and Computational Semantics Lab at the University of Rochester.
 
-## Adding a lab member
+## Development
 
-To add yourself to the website, you will need to make a pull request that does three things:
+Use Node.js 22.12 or later.
 
-1. Adds your information to the [`people`](https://github.com/FACTSlab/factslab.github.io/blob/master/_data/people.yml#L1) hash within [`_data/people.yml`](https://github.com/FACTSlab/factslab.github.io/blob/master/_data/people.yml), ensuring that the correct indentation is used. This information should include six things: `name`, `website` (`null` if you don't have one), `image` (see step 3), `projects`, `papers`, and `description`. An example can be found below:
-
-```yaml
-people:
-  ...
-  wgantt:
-    name: William Gantt Walden
-    website: https://wgantt.github.io/
-    image: /assets/images/people/william-gantt-walden.jpg
-    projects:
-    - megaattitude
-    - decomp
-    - supermereo
-    - cdae
-    papers:
-    - gantt_event_2024
-    - gantt_small_2024
-    - gantt_multimuc_2024
-    - chen_unified_2023
-    - chen_iterative_2023
-    - gantt_decomposing_2022
-    - gantt_natural_2020
-    description: Will is a Research Scientist at the <a href="https://hltcoe.jhu.edu/">Human Language Technology Center of Excellence</a> at Johns Hopkins University. Will's dissertation, which he defended in 2024 under the supervision of Aaron Steven White, focused on ways of decomposing and describing the structure of events. He contributed to a number of projects during his PhD, including Decomp and MegaAttitude.
-
-  ...
+```sh
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
 
-2. Adds your identifier (e.g. `wgantt`) to the [`groups`](https://github.com/FACTSlab/factslab.github.io/blob/master/_data/people.yml#L104) hash within [`_data/people.yml`](https://github.com/FACTSlab/factslab.github.io/blob/master/_data/people.yml), ensuring that the correct indentation is used. An example can be found below:
+## Editing records
 
-```yaml
-groups:
-  ...
-  grads: 
-    name: Graduate Researchers
-    members:
-    - han
-    - srichter
-    - cacevesrodriguez
-    - jvalinsky
-    - acao
-    - wchoi
-    - cjin
-    - pkuchmiichuk
-  ...
-```
+- Add a profile in `_people/` and give it the same `person_id` as the entry in `_data/people.yml`. Put its portrait in `public/assets/images/people/`. The profile file supplies the title, category, position, and sort order. The YAML entry supplies the longer biography, website, project IDs, and publication keys.
+- Add a project in `_projects/`. Its frontmatter supplies the title, summary, and Markdown description. Link publication keys in `_data/research.yml`. Each profile lists its project IDs in `_data/people.yml`.
+- Add a paper to `_data/papers.yml` and its BibTeX entry to `public/assets/bibliography/`. Use `chive_uri` when a Chive eprint is available. Label the paper’s related outputs as `data`, `code`, or `data + code` to index them in the project, code, and data views.
+- Update `src/lib/research-stack.ts` for the shared infrastructure projects and the pinned Layers release. Match changes in the personal site when they affect the same records.
 
-3. Adds a **square** image to [`assets/img/people/`](https://github.com/FACTSlab/factslab.github.io/tree/master/assets/img/people) nd [`assets/img/people-big/`](https://github.com/FACTSlab/factslab.github.io/tree/master/assets/img/people-big). You should make sure that the file name matches that found in the `image` field of the entry in `_data/people.yml`.
+The build generates profiles, project pages, publication pages, a sitemap, search, and the [research catalogue](DESIGN.md). GitHub Pages serves `dist/` from the master workflow.

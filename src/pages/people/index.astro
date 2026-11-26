@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PeopleGrid from '../../components/PeopleGrid.astro';
+import RecordFilter from '../../components/RecordFilter.astro';
+import { people } from '../../lib/lab';
+const current = people.filter(person => person.status === 'current');
+const alumni = people.filter(person => person.status === 'alumni');
+const categories = [...new Set(alumni.map(person => person.category))].sort();
+---
+<Base title="People" activeNav="people" description="Members and alumni of FACTS.lab.">
+  <div class="frame">
+    <header class="page-top"><h1>People</h1></header>
+    <RecordFilter field="Group" options={[...new Set(current.map(person => person.category)), ...categories]} subject="people" target="people-results" />
+    <div id="people-results">
+      <section class="split-section" data-filter-section>
+        <h2>Current members</h2>
+        <div><PeopleGrid people={current} indexed /></div>
+      </section>
+      <section class="split-section" data-filter-section>
+        <h2>Alumni</h2>
+        <div>
+          {categories.map(category => <details class="disclosure" data-filter-section>
+            <summary>{category} ({alumni.filter(person => person.category === category).length})</summary>
+            <PeopleGrid people={alumni.filter(person => person.category === category)} indexed />
+          </details>)}
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

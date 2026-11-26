@@ -1,0 +1,20 @@
+{
+  "name": "factslab-io",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "6.0.7",
+    "fuse.js": "7.1.0",
+    "js-yaml": "4.1.1",
+    "bibtex-parse": "2.1.0",
+    "@astrojs/markdown-remark": "7.0.1"
+  }
+}

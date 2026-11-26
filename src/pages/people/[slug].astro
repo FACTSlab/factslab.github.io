@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PaperRows from '../../components/PaperRows.astro';
+import { people, papersFor, projectsFor, plain, type Person } from '../../lib/lab';
+export function getStaticPaths() { return people.map(person => ({ params: { slug: person.slug }, props: { person } })); }
+const { person }: { person: Person } = Astro.props;
+const projects = projectsFor(person.projects);
+const papers = papersFor(person.papers);
+const metadata = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.position, url: new URL(person.path, Astro.site), image: person.image ? new URL(person.image, Astro.site) : undefined, sameAs: person.website };
+---
+<Base title={person.name} activeNav="people" description={plain(person.description)} structuredData={metadata}>
+  <div class="frame">
+    <header class="page-top profile-head">
+      <div>
+        <a class="back-link" href="/people/">All people</a>
+        <h1>{person.name}</h1>
+        {person.position && <p>{person.position}</p>}
+        <p class="profile-description" set:html={person.description} />
+        {person.website && <div class="link-row"><a href={person.website}>Personal website</a></div>}
+      </div>
+      {person.image && <div class="profile-image"><img class="portrait" width="300" height="360" src={person.image} alt={person.name} /></div>}
+    </header>
+    {projects.length > 0 && <section class="split-section"><h2>Projects</h2><div>
+      <ul class="row-list">{projects.map(project => <li><h3><a class="record-title" href={project.path}>{project.title}</a></h3><p>{project.description}</p></li>)}</ul>
+    </div></section>}
+    {papers.length > 0 && <section class="split-section"><h2>Papers</h2><div><PaperRows papers={papers} /></div></section>}
+  </div>
+</Base>
