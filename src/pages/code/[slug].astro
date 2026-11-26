@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import { softwareTools, type SoftwareTool } from '../../lib/lab';
 import { aspect } from '../../lib/research-stack';
 
@@ -14,13 +15,13 @@ const metadata = {
 };
 ---
 <Base title={tool.title} activeNav="code" description={tool.description} structuredData={metadata}>
+  <PageIntro>
+    <a class="back-link" href="/code/">All code</a>
+    <h1>{tool.title}</h1>
+    <p>{tool.description}</p>
+    <div class="link-row"><a href={tool.website}>Software website</a><a href={tool.repository}>Source code</a></div>
+  </PageIntro>
   <div class="frame">
-    <header class="page-top">
-      <a class="back-link" href="/code/">All code</a>
-      <h1>{tool.title}</h1>
-      <p>{tool.description}</p>
-      <div class="link-row"><a href={tool.website}>Software website</a><a href={tool.repository}>Source code</a></div>
-    </header>
     <section class="split-section">
       <h2>How the sites use {tool.title}</h2>
       <div class="prose">

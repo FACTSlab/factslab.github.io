@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import { papers, people, projects, type Paper } from '../../lib/lab';
 import aspectRecords from '../../data/aspect-record-content.json';
 export function getStaticPaths() { return papers.map(paper => ({ params: { key: paper.key }, props: { paper } })); }
@@ -12,17 +13,17 @@ const aspect = paper.key === 'white_aspect_2026';
 const metadata = { '@context': 'https://schema.org', '@type': 'ScholarlyArticle', name: paper.title, author: authors.map(author => ({ '@type': 'Person', name: author.name })), datePublished: paper.year?.toString(), identifier: paper.doi, abstract: paper.abstract, url: new URL(paper.path, Astro.site) };
 ---
 <Base title={paper.title} activeNav="papers" description={paper.abstract?.slice(0, 180) || paper.title} structuredData={metadata}>
+  <PageIntro>
+    <a class="back-link" href="/papers/">All papers</a>
+    <h1 class="record-heading">{paper.title}</h1>
+    {authors.length > 0 && <p>{authors.map(({ name, path }, i) => <Fragment>{i > 0 && ', '}{path ? <a href={path}>{name}</a> : name}</Fragment>)}</p>}
+    {paper.citation ? <p>{paper.citation}</p> : <p>{[paper.venue, paper.year].filter(Boolean).join(', ')}</p>}
+    <div class="link-row">
+      {paper.links.map(link => <a href={link.url}>{link.label}</a>)}
+      {paper.chive && <a href={paper.chive.web}>Chive eprint</a>}
+    </div>
+  </PageIntro>
   <div class="frame">
-    <header class="page-top">
-      <a class="back-link" href="/papers/">All papers</a>
-      <h1 class="record-heading">{paper.title}</h1>
-      {authors.length > 0 && <p>{authors.map(({ name, path }, i) => <Fragment>{i > 0 && ', '}{path ? <a href={path}>{name}</a> : name}</Fragment>)}</p>}
-      {paper.citation ? <p>{paper.citation}</p> : <p>{[paper.venue, paper.year].filter(Boolean).join(', ')}</p>}
-      <div class="link-row">
-        {paper.links.map(link => <a href={link.url}>{link.label}</a>)}
-        {paper.chive && <a href={paper.chive.web}>Chive eprint</a>}
-      </div>
-    </header>
     {paper.abstract && <section class="split-section"><h2>Abstract</h2><div class="prose">
       {paper.chive ? <details class="disclosure">
         <summary>Read the abstract from Chive</summary>

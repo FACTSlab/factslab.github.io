@@ -1,11 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import RecordFilter from '../../components/RecordFilter.astro';
 import { projects } from '../../lib/lab';
 ---
 <Base title="Research projects" activeNav="projects" description="Research projects in formal and computational semantics at FACTS.lab.">
+  <PageIntro>
+    <h1>Research projects</h1>
+    <p>Research in formal and computational semantics at FACTS.lab.</p>
+  </PageIntro>
   <div class="frame">
-    <header class="page-top"><h1>Research projects</h1><p>Research in formal and computational semantics at FACTS.lab.</p></header>
     <RecordFilter subject="projects" target="project-results" />
     <ul class="row-list" id="project-results">
       {projects.map(project => (

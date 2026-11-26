@@ -1,7 +1,6 @@
 body { min-height: 100dvh; }
 #main-content:focus { outline: none; }
 h1, h2, h3 { line-height: 1.12; letter-spacing: -.032em; }
-.page-top + section { margin-top: .5rem; }
 .link-row { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-top: .85rem; }
 .link-row a { display: inline-flex; align-items: center; min-height: 36px; font-size: .93rem; }
 .row-list .record-title { color: var(--ink); text-decoration: none; }
@@ -29,12 +28,6 @@ dl.metadata dt { color: var(--muted); }
 dl.metadata dd { margin: 0; overflow-wrap: anywhere; }
 .bibtex { max-width: 100%; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: var(--plate); font-size: .88rem; }
 .bib-copy { min-height: 44px; padding: .35rem .8rem; border: 1px solid var(--rule); background: var(--plate); border-radius: 2px; }
-.record-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .55rem 1.1rem; margin-bottom: 1.5rem; }
-.record-filter label { display: grid; gap: .3rem; font-size: .875rem; }
-.record-filter input, .record-filter select, .record-filter button { min-height: 44px; background: var(--plate); border: 1px solid var(--control-rule); border-radius: 2px; padding: .45rem .65rem; }
-.record-filter .record-query { flex: 1 1 13rem; }
-.record-filter .filter-status { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .85rem; }
-.record-filter input, .record-filter select { max-width: 100%; }
 .contact-address { font-style: normal; }
 .gear-grid { display: grid; max-width: var(--measure); grid-template-columns: repeat(4, 1fr); gap: .65rem; }
 .gear-grid img { aspect-ratio: 1; width: 100%; object-fit: contain; background: var(--plate); }
@@ -46,7 +39,7 @@ dl.metadata dd { margin: 0; overflow-wrap: anywhere; }
   .portrait { aspect-ratio: 1 / 1.12; }
 }
 
-.page-top .record-heading { font-size: clamp(2.35rem, 5.6vw, 4.65rem); line-height: 1.03; max-width: 26ch; }
+.page-top .record-heading { font-size: clamp(1.95rem, 4.5vw, 3.7rem); line-height: 1.1; max-width: 32ch; }
 
 .metadata-list { list-style: none; margin: 0; padding: 0; }
 .metadata-list li + li { margin-top: .38rem; }

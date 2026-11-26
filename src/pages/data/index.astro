@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import ProductRows from '../../components/ProductRows.astro';
 import RecordFilter from '../../components/RecordFilter.astro';
 import { aspect } from '../../lib/research-stack';
@@ -8,8 +9,12 @@ const datasets = getProducts().filter(product => product.kind === 'dataset');
 const resources = projects.filter(project => ['decomp', 'megaattitude', 'supermereo'].includes(project.id));
 ---
 <Base title="Dataset catalogue" activeNav="projects" description="Datasets, linguistic annotations, and explorers from FACTS.lab.">
+  <PageIntro>
+    <a class="back-link" href="/projects/">Research projects</a>
+    <h1>Dataset catalogue</h1>
+    <p>Datasets, linguistic annotations, and tools for exploring them.</p>
+  </PageIntro>
   <div class="frame">
-    <header class="page-top"><a class="back-link" href="/projects/">Research projects</a><h1>Dataset catalogue</h1><p>Datasets, linguistic annotations, and tools for exploring them.</p></header>
     <section class="split-section"><h2>Datasets</h2><div>
       <ul class="row-list"><li><h3><a class="record-title" href={'/data/' + aspect.id + '/'}>{aspect.title}</a></h3><p>{aspect.description}</p></li></ul>
       <p class="link-row"><a href={aspect.repository}>FACTS.lab data repository</a></p>

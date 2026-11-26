@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import PeopleGrid from '../../components/PeopleGrid.astro';
 import RecordFilter from '../../components/RecordFilter.astro';
 import { people } from '../../lib/lab';
@@ -8,8 +9,10 @@ const alumni = people.filter(person => person.status === 'alumni');
 const categories = [...new Set(alumni.map(person => person.category))].sort();
 ---
 <Base title="People" activeNav="people" description="Members and alumni of FACTS.lab.">
+  <PageIntro>
+    <h1>People</h1>
+  </PageIntro>
   <div class="frame">
-    <header class="page-top"><h1>People</h1></header>
     <RecordFilter field="Group" options={[...new Set(current.map(person => person.category)), ...categories]} subject="people" target="people-results" />
     <div id="people-results">
       <section class="split-section" data-filter-section>
