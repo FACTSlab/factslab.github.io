@@ -1,3 +1,4 @@
+:root { --signature-mast: 7rem; --signature-home: 28rem; }
 body { min-height: 100dvh; }
 #main-content:focus { outline: none; }
 h1, h2, h3 { line-height: 1.12; letter-spacing: -.032em; }
