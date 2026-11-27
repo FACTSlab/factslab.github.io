@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import PaperRows from '../../components/PaperRows.astro';
 import ProductRows from '../../components/ProductRows.astro';
+import { connectionsUrl } from '../../lib/connections';
 import { softwareTools } from '../../lib/software';
 import { datasetsFor, labAuthorsFor, labSite, peopleFor, papersFor, projects, projectsFor, softwareForProject, renderMarkdown, getProducts, type Project } from '../../lib/lab';
 export function getStaticPaths() {
@@ -22,6 +23,7 @@ const linkedData = products.filter(product => product.kind === 'dataset');
 const datasets = datasetsFor('productOf', 'project:' + project.id);
 const software = softwareForProject(project.id);
 const related = projectsFor(project.related);
+const hasConnections = papers.length || datasets.length || linkedData.length || software.length;
 const body = await renderMarkdown(project.text);
 const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject', name: project.title, description: project.description, url: new URL(project.path, Astro.site), sameAs: project.website };
 ---
@@ -29,7 +31,10 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject',
   <PageIntro>
     <a class="back-link" href="/projects/">All research projects</a>
     <h1>{project.title}</h1><p>{project.description}</p>
-    {project.website && <div class="link-row"><a href={project.website}>External project website</a></div>}
+    {(hasConnections || project.website) && <div class="link-row">
+      {hasConnections && <a href={connectionsUrl('project:' + project.id)}>Research connections</a>}
+      {project.website && <a href={project.website}>External project website</a>}
+    </div>}
   </PageIntro>
   <div class="frame">
     {people.length > 0 && <section class="split-section"><h2>Lab team</h2><div>

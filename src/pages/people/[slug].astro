@@ -2,12 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import PaperRows from '../../components/PaperRows.astro';
-import { people, papersFor, projectsFor, softwareForPerson, plain, type Person } from '../../lib/lab';
+import { connectionsUrl } from '../../lib/connections';
+import { datasets, people, papersFor, projectsFor, softwareForPerson, plain, type Person } from '../../lib/lab';
 export function getStaticPaths() { return people.map(person => ({ params: { slug: person.slug }, props: { person } })); }
 const { person }: { person: Person } = Astro.props;
 const projects = projectsFor(person.projects);
 const papers = papersFor(person.papers);
 const software = softwareForPerson(person.id);
+const hasConnections = papers.length || software.length
+  || datasets.some(dataset => dataset.contributors?.some(credit => credit.record === 'person:' + person.id));
 const metadata = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.position, url: new URL(person.path, Astro.site), image: person.image ? new URL(person.image, Astro.site) : undefined, sameAs: person.website };
 ---
 <Base title={person.name} activeNav="people" description={plain(person.description)} structuredData={metadata}>
@@ -17,7 +20,10 @@ const metadata = { '@context': 'https://schema.org', '@type': 'Person', name: pe
       <h1>{person.name}</h1>
       {person.position && <p>{person.position}</p>}
       <p class="profile-description" set:html={person.description} />
-      {person.website && <div class="link-row"><a href={person.website}>Personal website</a></div>}
+      {(hasConnections || person.website) && <div class="link-row">
+        {hasConnections && <a href={connectionsUrl('person:' + person.id)}>Research connections</a>}
+        {person.website && <a href={person.website}>Personal website</a>}
+      </div>}
     </div>
     {person.image && <div class="profile-image"><img class="portrait" width="300" height="360" src={person.image} alt={person.name} /></div>}
   </PageIntro>

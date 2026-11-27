@@ -2,33 +2,129 @@
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import CodeNav from '../../components/CodeNav.astro';
-import { people, projects, softwareForPerson, softwareForProject } from '../../lib/lab';
+import { buildConnections, connectionKinds } from '../../lib/connections';
+import { getCatalog, labSite } from '../../lib/lab';
 
-const research = projects.map(project => ({ ...project, software: softwareForProject(project.id) })).filter(item => item.software.length);
-const contributors = people.map(person => ({ ...person, software: softwareForPerson(person.id) })).filter(item => item.software.length)
-  .sort((a, b) => a.name.split(' ').at(-1)!.localeCompare(b.name.split(' ').at(-1)!));
+const graph = buildConnections(getCatalog(), labSite);
+const starts = [
+  { kind: 'project', label: 'Research projects' },
+  { kind: 'person', label: 'Lab members and alumni' },
+].map(group => ({ ...group, options: graph.roots.filter(root => root.kind === group.kind).sort((a, b) => a.title.localeCompare(b.title)) }));
 ---
-<Base title="Code connections" activeNav="code" description="Connections between lab software, research projects, and people.">
+<Base title="Research connections" activeNav="code" description="Explore how FACTS.lab people and projects connect to papers, datasets, and software.">
   <PageIntro>
-    <h1>Code connections</h1>
-    <p>Follow software back to the lab projects and people associated with it.</p>
+    <h1>Research connections</h1>
+    <p>Start with a person or project and follow their connections to papers, datasets, and software.</p>
   </PageIntro>
   <div class="frame">
     <CodeNav active="connections" />
-    <section class="split-section"><h2>Research projects</h2><div>
-      <ul class="row-list">{research.map(item => <li>
-        <h3><a class="record-title" href={item.path}>{item.title}</a></h3>
-        <p class="record-links">{item.software.map(tool => <a href={tool.path}>{tool.title}</a>)}</p>
-      </li>)}</ul>
-    </div></section>
-    <section class="split-section"><h2>Lab contributors</h2><div>
-      <ul class="row-list">{contributors.map(person => <li>
-        <h3><a class="record-title" href={person.path}>{person.name}</a></h3>
-        <p class="record-links">{person.software.map(tool => <a href={tool.path}>{tool.title}</a>)}</p>
-      </li>)}</ul>
-    </div></section>
+    <div data-connections hidden>
+      <div class="connection-controls">
+        <label class="connection-start">Person or project
+          <select data-start aria-controls="connection-plot">
+            {starts.map(group => <optgroup label={group.label}>
+              {group.options.map(root => <option value={root.id} selected={root.id === 'project:decomp'}>{root.title}</option>)}
+            </optgroup>)}
+          </select>
+        </label>
+        <div class="connection-filters" role="group" aria-label="Connection types">
+          {connectionKinds.map(kind => <label data-kind={kind.id}>
+            <input type="checkbox" value={kind.id} aria-controls="connection-plot" checked />
+            <span class="edge-key" aria-hidden="true"></span>{kind.label}
+          </label>)}
+        </div>
+      </div>
+      <div class="connection-plot" id="connection-plot" data-plot>
+        <svg aria-hidden="true" data-edges></svg>
+        <div class="connection-center">
+          <button type="button" class="graph-node graph-root" data-root>
+            <span class="node-title" data-root-title></span>
+            <span class="node-mark" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="connection-groups" data-groups></div>
+        <p class="connection-empty" data-empty hidden></p>
+      </div>
+      <p class="connection-status" role="status" data-status></p>
+      <section class="connection-details" id="connection-details" data-inspect aria-labelledby="connection-title"></section>
+      <script type="application/json" data-graph set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+    </div>
+    <noscript><p>Browse <a href="/people/">lab members and alumni</a> or <a href="/projects/">research projects</a>.</p></noscript>
   </div>
 </Base>
-<style>
-  .record-links { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+<script>
+  import { bindConnections } from '../../lib/connections-client';
+  function init() {
+    const explorer = document.querySelector<HTMLElement>('[data-connections]');
+    if (explorer && !explorer.dataset.bound) bindConnections(explorer);
+  }
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>
+<style is:global>
+  [data-connections] {
+    --document-edge: var(--green);
+    --data-edge: #4b6478;
+    --software-edge: #92523d;
+  }
+  :root[data-theme="dark"] [data-connections] { --data-edge: #9db7ce; --software-edge: #e39b7d; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) [data-connections] { --data-edge: #9db7ce; --software-edge: #e39b7d; }
+  }
+  [data-connections] [data-kind="paper"] { --edge: var(--document-edge); }
+  [data-connections] [data-kind="dataset"] { --edge: var(--data-edge); }
+  [data-connections] [data-kind="software"] { --edge: var(--software-edge); }
+  .connection-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .45rem 1.5rem; margin-block-end: .85rem; }
+  .connection-start { display: grid; gap: .3rem; inline-size: min(100%, 21.5rem); font-size: .9rem; }
+  .connection-start select { inline-size: 100%; min-height: 44px; border: 1px solid var(--control-rule); padding: .4rem .65rem; background: var(--paper); border-radius: 2px; }
+  .connection-filters { display: flex; flex-wrap: wrap; gap: 0 1.05rem; }
+  .connection-filters label { display: inline-flex; gap: .4rem; align-items: center; min-height: 44px; cursor: pointer; font-size: .88rem; }
+  .connection-filters input { accent-color: var(--edge); margin: 0; }
+  .edge-key { inline-size: 1.2rem; border-block-start: 2px solid var(--edge); }
+  [data-kind="dataset"] .edge-key { border-block-start-style: dashed; }
+  [data-kind="software"] .edge-key { border-block-start-style: dotted; }
+  .connection-plot { position: relative; background: var(--plate); border-radius: 3px; padding: 1.2rem clamp(.65rem, 2.5vw, 1.8rem) 1rem; min-width: 0; }
+  .connection-plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+  .connection-plot path { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+  .connection-plot path[data-kind="dataset"] { stroke-dasharray: 5 4; }
+  .connection-plot path[data-kind="software"] { stroke-dasharray: 1 4; stroke-linecap: round; }
+  .connection-plot path[data-active] { stroke-width: 2.35; }
+  .connection-center, .connection-groups { position: relative; }
+  .connection-center { display: grid; justify-items: center; margin-bottom: 1.85rem; }
+  .connection-groups { display: grid; grid-template-columns: repeat(var(--groups, 1), minmax(0, 1fr)); gap: .65rem clamp(.7rem, 1.8vw, 1.35rem); }
+  .connection-group { min-width: 0; padding-inline-start: 1.3rem; }
+  .connection-nodes { display: grid; gap: .23rem; }
+  .graph-node { display: flex; align-items: center; gap: .53rem; width: 100%; min-width: 0; min-height: 44px; border: 0; border-radius: 2px; background: transparent; padding: .35rem .45rem; text-align: start; }
+  .graph-node:hover .node-title, .graph-node[aria-pressed="true"] .node-title { text-decoration: underline; text-underline-offset: .21em; }
+  .graph-node[aria-pressed="true"]:not(.graph-root) .node-mark { box-shadow: 0 0 0 2px var(--plate), 0 0 0 3px var(--edge); }
+  .graph-node .node-title { min-width: 0; font-size: .9rem; line-height: 1.32; overflow-wrap: anywhere; }
+  .graph-node:not(.graph-root) .node-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .node-mark { display: block; flex: none; width: .61rem; height: .61rem; border-radius: 50%; background: var(--edge); }
+  [data-kind="dataset"] .node-mark { border-radius: 1px; }
+  [data-kind="software"] .node-mark { border-radius: 1px; transform: rotate(45deg) scale(.88); }
+  .graph-root { flex-direction: column; width: auto; max-width: 100%; gap: .48rem; padding: .15rem .8rem 0; text-align: center; }
+  .graph-root .node-title { color: var(--ink); font-weight: 700; font-size: 1rem; }
+  .graph-root .node-mark { background: var(--ink); width: .8rem; height: .8rem; border-radius: 1px; }
+  .graph-root[data-root-kind="person"] .node-mark { border-radius: 50%; }
+  .connection-pagination { display: flex; align-items: center; gap: 0 .48rem; margin-block-start: .12rem; color: var(--muted); font-size: .78rem; white-space: nowrap; }
+  .connection-pagination button { min-width: 32px; min-height: 38px; color: var(--green); border: 0; background: transparent; padding: 0 .35rem; font-size: 1.15rem; }
+  .connection-pagination button:disabled { color: var(--muted); opacity: .46; cursor: default; }
+  .connection-status, .connection-empty { color: var(--muted); font-size: .85rem; }
+  .connection-status { margin: .45rem 0 0; min-height: 1.45em; }
+  .connection-empty { margin: 0 0 .45rem; text-align: center; }
+  .connection-details { max-width: 58rem; margin-block-start: 1.35rem; }
+  .connection-details .detail-kind { margin: 0 0 .25rem; font-size: .85rem; color: var(--muted); }
+  .connection-details h2 { margin: 0; font-size: clamp(1.25rem, 2.15vw, 1.65rem); overflow-wrap: anywhere; }
+  .connection-details .detail-reason { margin: .4rem 0 0; font-size: .95rem; color: var(--muted); }
+  .connection-details .detail-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .95rem; margin-block: .45rem 0; }
+  .connection-details .detail-links a, .connection-details button { display: inline-flex; align-items: center; min-height: 38px; font-size: .9rem; }
+  .connection-details .detail-neighbors { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .95rem; margin: .35rem 0 0; }
+  .connection-details .detail-neighbors span { color: var(--muted); font-size: .85rem; }
+  .connection-details button { border: 0; padding: 0; background: transparent; color: var(--green); text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 43rem) {
+    .connection-center { justify-items: start; margin-bottom: 1.15rem; }
+    .graph-root { flex-direction: row-reverse; text-align: start; padding: .1rem .15rem; }
+    .connection-groups { grid-template-columns: minmax(0, 1fr); }
+    .connection-group { padding-inline-start: 1.75rem; }
+  }
 </style>
