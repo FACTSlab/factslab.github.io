@@ -1,9 +1,9 @@
 ---
 import type { Person } from '../lib/lab';
-interface Props { people: Person[]; indexed?: boolean }
-const { people, indexed = false } = Astro.props;
+interface Props { people: Person[]; indexed?: boolean; roster?: boolean }
+const { people, indexed = false, roster = false } = Astro.props;
 ---
-<ul class="people-grid">
+<ul class:list={['people-grid', { 'people-grid-roster': roster }]}>
   {people.map(person => <li data-record={indexed ? true : undefined} data-kind={person.category} data-text={[person.name, person.category, person.position, person.description].filter(Boolean).join(' ')}>
     <a href={person.path}>
       {person.image

@@ -13,7 +13,7 @@ const selected = projects.filter(project => ['decomp', 'megaattitude', 'supermer
 const identity = { '@context': 'https://schema.org', '@type': 'Organization', name: 'FACTS.lab', alternateName: 'Formal and Computational Semantics Lab', parentOrganization: { '@type': 'CollegeOrUniversity', name: 'University of Rochester' }, url: Astro.site?.href };
 ---
 <Base structuredData={identity}>
-  <HomePlate title="FACTS.lab" description="Formal and Computational Semantics Lab" affiliation="University of Rochester" links={links} />
+  <HomePlate title={["FACTS.lab"]} description="Formal and Computational Semantics Lab" affiliation="University of Rochester" links={links} />
   <div class="frame">
     <section class="split-section">
       <h2>Research</h2>
@@ -25,10 +25,10 @@ const identity = { '@context': 'https://schema.org', '@type': 'Organization', na
         <p class="link-row"><a class="index-link" href="/projects/">All research projects</a></p>
       </div>
     </section>
-    <section class="split-section">
+    <section class="split-section people-section">
       <h2>People</h2>
       <div>
-        <PeopleGrid people={people.filter(person => person.status === 'current')} />
+        <PeopleGrid people={people.filter(person => person.status === 'current')} roster />
         <p class="link-row"><a class="index-link" href="/people/">Members and alumni</a></p>
       </div>
     </section>

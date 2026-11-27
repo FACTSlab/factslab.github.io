@@ -11,8 +11,19 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -.032em; }
 .people-grid a { display: block; color: var(--ink); text-decoration: none; }
 .people-grid a:hover strong { color: var(--green); text-decoration: underline; }
 .people-grid strong, .people-grid small { display: block; }
-.people-grid strong { line-height: 1.24; margin-top: .6rem; }
+.people-grid strong { line-height: 1.24; margin-top: .6rem; overflow-wrap: anywhere; }
 .people-grid small { color: var(--muted); margin-top: .18rem; }
+.people-grid.people-grid-roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@supports (grid-template-rows: subgrid) {
+  .people-grid { row-gap: 0; }
+  .people-grid > li, .people-grid > li > a {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+  .people-grid > li { padding-block-end: 1rem; }
+}
 .portrait { aspect-ratio: 5 / 6; width: 100%; object-fit: cover; object-position: center 36%; background: var(--plate); border-radius: 2px; }
 .portrait-empty { display: grid; place-items: center; color: var(--muted); font-weight: 650; font-size: 1.8rem; }
 .profile-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 15rem); gap: clamp(1.4rem, 5vw, 6rem); align-items: start; }
@@ -31,12 +42,18 @@ dl.metadata dd { margin: 0; overflow-wrap: anywhere; }
 .contact-address { font-style: normal; }
 .gear-grid { display: grid; max-width: var(--measure); grid-template-columns: repeat(4, 1fr); gap: .65rem; }
 .gear-grid img { aspect-ratio: 1; width: 100%; object-fit: contain; background: var(--plate); }
+@media (max-width: 55rem) {
+  .people-section { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 43rem) {
   body { font-size: 1rem; }
   .profile-head { grid-template-columns: minmax(0, 1fr); }
   .profile-head .profile-image { width: min(65%, 13rem); }
   .people-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.75rem), 1fr)); }
   .portrait { aspect-ratio: 1 / 1.12; }
+}
+@media (max-width: 36rem) {
+  .people-grid.people-grid-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .page-top .record-heading { font-size: clamp(1.95rem, 3.9vw, 3.55rem); line-height: 1.1; max-width: 27ch; }
