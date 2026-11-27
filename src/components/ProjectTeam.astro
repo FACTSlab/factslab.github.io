@@ -1,9 +1,15 @@
 ---
-import { labAuthorsFor, peopleFor, type Paper, type Project } from '../lib/lab';
+import type { CatalogRecord } from '../lib/catalog';
+import { labAuthorsFor, labSite, peopleFor, type Paper, type Project } from '../lib/lab';
 import type { SoftwareTool } from '../lib/software';
 
-interface Props { project: Project; papers: Paper[]; software: SoftwareTool[] }
-const { project, papers, software } = Astro.props;
+interface Props {
+  project: Project;
+  papers: Paper[];
+  datasets: Pick<CatalogRecord, 'title' | 'url' | 'contributors'>[];
+  software: SoftwareTool[];
+}
+const { project, papers, datasets, software } = Astro.props;
 const papersByAuthor = new Map<string, Paper[]>();
 for (const paper of papers) {
   for (const author of labAuthorsFor(paper)) {
@@ -15,6 +21,14 @@ for (const paper of papers) {
 const team = peopleFor(project.id).map(person => {
   const authored = papersByAuthor.get(person.id) ?? [];
   const paperCount = authored.length + (authored.length === 1 ? ' paper' : ' papers');
+  const datasetLinks = datasets.flatMap(dataset => {
+    const matched = dataset.contributors?.filter(credit => credit.record === 'person:' + person.id);
+    if (!matched?.length) return [];
+    const roles = new Set(matched.map(credit => credit.role === 'author' ? 'Dataset author' : credit.role?.trim()).filter(Boolean));
+    const url = new URL(dataset.url);
+    return [{ label: dataset.title, url: url.origin === labSite ? url.pathname + url.search + url.hash : url.href, detail: [...roles].join(', ') }];
+  });
+  const datasetCount = datasetLinks.length + (datasetLinks.length === 1 ? ' dataset' : ' datasets');
   const repositories = software.flatMap(tool => {
     const credit = tool.credits.find(credit => credit.person === person.id);
     return credit ? [{ label: tool.repo, url: tool.repository, detail: credit.role }] : [];
@@ -23,6 +37,10 @@ const team = peopleFor(project.id).map(person => {
     {
       id: 'papers', label: paperCount, description: paperCount + ' coauthored on ' + project.title,
       links: authored.map(paper => ({ label: paper.title, url: paper.path, detail: paper.year?.toString() })),
+    },
+    {
+      id: 'datasets', label: datasetCount, description: 'Dataset credits on ' + project.title,
+      links: datasetLinks,
     },
     {
       id: 'software', label: 'Software contributor', description: 'Repository contributions on ' + project.title,
@@ -87,7 +105,7 @@ const team = peopleFor(project.id).map(person => {
   .project-team-profile img, .project-avatar { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 40px; height: 44px; border-radius: 2px; }
   .project-team-profile img { object-fit: cover; object-position: center 35%; }
   .project-avatar { display: grid; place-items: center; background: var(--plate); color: var(--muted); font-size: .8rem; }
-  .project-team-credits { display: flex; flex-wrap: wrap; column-gap: .65rem; }
+  .project-team-credits { display: flex; flex-wrap: wrap; column-gap: .5rem; }
   .project-team-credits > button {
     min-height: 24px; padding: 0; border: 0; background: transparent; color: var(--green); text-align: start;
     font-size: .79rem; line-height: 1.32; text-decoration: underline; text-underline-offset: .18em;

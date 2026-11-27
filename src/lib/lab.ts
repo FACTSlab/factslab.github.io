@@ -135,7 +135,30 @@ export const papers: Paper[] = [{
 export type Person = typeof people[number];
 export type Project = typeof projects[number];
 
-export interface ResearchProduct { id: string; kind: 'dataset' | 'software'; title: string; url: string; papers: Paper[] }
+export interface ResearchProduct extends Pick<CatalogRecord, 'id' | 'title' | 'url' | 'contributors'> {
+  kind: 'dataset' | 'software';
+  papers: Paper[];
+}
+
+type DatasetCredit = { title: string; citations: string[]; roles?: Record<string, string> };
+const datasetCredits = yaml<Record<string, DatasetCredit>>('_data/dataset-credits.yml');
+const datasetReleases = new Map(Object.entries(datasetCredits).map(([url, { title, citations, roles }]) => {
+  const names = new Set(citations.flatMap(key => {
+    const paper = papers.find(paper => paper.key === key);
+    if (!paper) throw new Error('Unknown dataset citation ' + key + ' for ' + url);
+    return paper.authors;
+  }));
+  const contributors = [...names].map(name => {
+    const profileName = name === 'Venkata Subrahmanyan Govindarajan' ? 'Venkata Govindarajan' : name;
+    const person = people.find(person => person.name === profileName);
+    return {
+      name,
+      role: (person && roles?.[person.id]) || 'Dataset paper coauthor',
+      record: person ? 'person:' + person.id : undefined,
+    };
+  });
+  return [url, { title, contributors }] as const;
+}));
 
 export function getProducts(source = papers): ResearchProduct[] {
   const products = new Map<string, ResearchProduct>();
@@ -155,7 +178,8 @@ export function getProducts(source = papers): ResearchProduct[] {
         const slug = url.pathname.split('/').filter(Boolean)[1];
         const title = url.hostname === 'github.com' && slug && kind === 'software'
           ? slug : (kind === 'dataset' ? 'Data for ' : 'Code for ') + paper.title;
-        products.set(id, { id, kind, title, url: link.url, papers: [paper] });
+        const release = kind === 'dataset' ? datasetReleases.get(link.url) : undefined;
+        products.set(id, { id, kind, title, url: link.url, papers: [paper], ...release });
       }
     }
   }
@@ -271,6 +295,7 @@ export function getCatalog(): CatalogRecord[] {
   }));
   const products: CatalogRecord[] = researchProducts.map(product => ({
     id: product.id, kind: product.kind, title: product.title, url: product.url,
+    contributors: product.contributors,
     relations: [
       ...product.papers.map(paper => ({ type: 'describedBy' as const, target: 'paper:' + paper.key })),
       ...projects.filter(project => product.papers.some(paper => project.papers.includes(paper.key)))

@@ -39,7 +39,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject',
     </div>}
   </PageIntro>
   <div class="frame">
-    <ProjectTeam {project} {papers} {software} />
+    <ProjectTeam {project} {papers} datasets={[...datasets, ...linkedData]} {software} />
     {papers.length > 0 && <section class="split-section"><h2>Papers</h2><div><PaperRows papers={papers} /></div></section>}
     {(datasets.length > 0 || linkedData.length > 0) && <section class="split-section"><h2>Datasets</h2><div>
       {datasets.length > 0 && <ul class="row-list">{datasets.map(dataset => <li><h3><a class="record-title" href={dataset.url.replace(labSite, '')}>{dataset.title}</a></h3><p>{dataset.description}</p></li>)}</ul>}
