@@ -18,7 +18,7 @@ type ProfilePage = { person_id: string; title: string; category: string; publish
 type ProjectPage = {
   topics?: string[]; project_id: string; title: string;
   published?: boolean; description?: string; text?: string; website?: string;
-  collaborators?: RecordLink[]; related_projects?: string[];
+  collaborators?: RecordLink[]; related_projects?: string[]; explorer?: RecordLink;
 };
 type LegacyPaper = { bib_key: string; citation: string; chive_uri?: string; links?: { label: string; href: string; save?: string }[] };
 type LegacyResearch = Record<string, { papers?: string[] } | null>;
@@ -68,7 +68,6 @@ for (const id of Object.keys(alumni)) {
 }
 
 const summaries: Record<string, string> = {
-  cdae: 'Event extraction and argument structure across documents.',
   decomp: 'Decompositional resources for semantic annotation.',
   lofi: 'Underspecified logical representations for language meaning.',
   megaattitude: 'Lexicon-scale data on clause selection and inference.',
@@ -80,6 +79,7 @@ export const projects = frontmatter<ProjectPage>('_projects').map(({ slug, field
     id: fields.project_id, slug, path: '/projects/' + slug + '/', title: fields.title,
     description: summaries[fields.project_id] || fields.description || '',
     text: fields.text || fields.description || '', website: webUrl(fields.website, labSite),
+    explorer: fields.explorer,
     topics: fields.topics,
     collaborators: fields.collaborators || [], related: fields.related_projects || [],
     papers: [...(associations[fields.project_id]?.papers || []), ...(fields.project_id === 'supermereo' ? ['white_aspect_2026'] : [])],
@@ -262,7 +262,7 @@ export function getCatalog(): CatalogRecord[] {
   const catalogProjects: CatalogRecord[] = projects.map(project => ({
     id: 'project:' + project.id, kind: 'project', title: project.title,
     url: absolute(project.path), description: project.description, topics: project.topics,
-    links: [...(project.website ? [{ label: 'Website', url: project.website }] : []), ...project.collaborators],
+    links: [...(project.website ? [{ label: 'Website', url: project.website }] : []), ...(project.explorer ? [project.explorer] : []), ...project.collaborators],
     relations: [
       ...peopleFor(project.id).map(person => ({ type: 'hasMember' as const, target: 'person:' + person.id })),
       ...papersFor(project.papers).map(paper => ({ type: 'hasProduct' as const, target: 'paper:' + paper.key })),
@@ -270,6 +270,7 @@ export function getCatalog(): CatalogRecord[] {
         .map(product => ({ type: 'hasProduct' as const, target: product.id })),
       ...datasetsFor('productOf', 'project:' + project.id).map(dataset => ({ type: 'hasProduct' as const, target: dataset.id })),
       ...softwareForProject(project.id).map(tool => ({ type: 'relatedTo' as const, target: 'software:' + tool.id })),
+      ...(project.explorer ? [{ type: 'exploredBy' as const, target: project.explorer.url }] : []),
       ...projectsFor(project.related).map(item => ({ type: 'relatedTo' as const, target: 'project:' + item.id })),
     ],
   }));
@@ -332,7 +333,7 @@ const typeLabels = { person: 'Person', project: 'Project', paper: 'Paper', talk:
 
 export const searchRecordFields = [
   'description', 'abstract', 'category', 'status', 'license', 'topics', 'funding', 'methods',
-  'identifiers', 'contributors', 'role', 'currentAffiliation', 'year', 'venue',
+  'identifiers', 'contributors', 'role', 'currentAffiliation', 'year', 'venue', 'links',
 ] as const satisfies readonly (keyof CatalogRecord)[];
 type SearchRecord = Pick<CatalogRecord, 'id' | 'kind' | 'title' | 'url' | typeof searchRecordFields[number]>;
 
@@ -340,7 +341,7 @@ export function getSearchItems(catalogue: SearchRecord[]): SearchItem[] {
   const records = catalogue.filter(record => record.kind !== 'software').map(record => ({
     type: typeLabels[record.kind], title: record.title, url: record.url.replace(labSite, ''),
     description: [record.role, record.currentAffiliation?.role, record.currentAffiliation?.organization, record.contributors?.map(person => person.name).join(', '), record.year, record.venue].filter(Boolean).join(' / ') || record.description,
-    keywords: [record.description, record.abstract, record.category, record.status, record.license, record.topics?.join(' '), record.funding?.map(item => [item.name, item.program, item.award].filter(Boolean).join(' ')).join(' '), record.methods?.join(' '), record.identifiers?.map(item => item.value).join(' ')].filter(Boolean).join(' '),
+    keywords: [record.description, record.abstract, record.category, record.status, record.license, record.topics?.join(' '), record.funding?.map(item => [item.name, item.program, item.award].filter(Boolean).join(' ')).join(' '), record.methods?.join(' '), record.identifiers?.map(item => item.value).join(' '), record.kind === 'project' && record.links?.map(link => [link.label, link.url].join(' ')).join(' ')].filter(Boolean).join(' '),
   }));
   return [
     ...[['Home', '/'], ['People', '/people/'], ['Research projects', '/projects/'], ['Papers', '/papers/'], ['Code', '/code/'], ['Dataset catalogue', '/data/']].map(([title, url]) => ({ type: 'Page', title, url })),
