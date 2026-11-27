@@ -95,6 +95,7 @@ const starts = [
   .network-node[data-node-kind="project"] .network-mark { background: var(--plate); border: 1px solid var(--ink); }
   .network-node[data-node-kind="software"] .network-mark { transform: translate(-50%, -50%) rotate(45deg); }
   .network-node[data-center] .network-mark { width: 24px; height: 24px; border: 3px solid var(--plate); background: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .network-node[data-center] { z-index: 1; }
   .network-node[data-center] .network-caption { font-weight: 700; }
   .network-node:hover .network-caption, .network-node:focus-visible .network-caption { text-decoration: underline; }
   .network-caption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; color: var(--ink); background: var(--plate); font-size: .81rem; line-height: 1.22; }

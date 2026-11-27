@@ -1,5 +1,6 @@
 import { connectionKinds, nodeLabels, otherEnd, type ConnectionEdge, type ConnectionGraph, type ConnectionNode } from './connections';
-import { layoutConnections } from './connections-layout';
+import { layoutConnections, type Point } from './connections-layout';
+import { createConnectionPlot } from './connections-plot';
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') {
   const node = document.createElement(tag);
@@ -36,6 +37,13 @@ export function bindConnections(explorer: HTMLElement) {
   const fallback = start.value;
   let center = byId.get(fallback)!;
   let arrivedFrom: { node: ConnectionNode; edge: ConnectionEdge } | undefined;
+  let lastLayout: { centerId: string; positions: Map<string, Point>; width: number; height: number } | undefined;
+  const drawing = createConnectionPlot(svg, marks, (id, keyboard) => {
+    if (id === center.id) {
+      details.querySelector('h2')?.focus({ preventScroll: true });
+      details.scrollIntoView({ block: 'nearest' });
+    } else choose(id, true, keyboard);
+  });
 
   const enabled = () => new Set(filters.filter(filter => filter.checked).map(filter => filter.value));
   const matching = () => {
@@ -48,11 +56,15 @@ export function bindConnections(explorer: HTMLElement) {
   function renderPlot(focusId?: string) {
     const { width, height } = plot.getBoundingClientRect();
     if (!width || !height) return;
-    const focused = focusId || (document.activeElement instanceof HTMLElement ? document.activeElement.dataset.nodeId : undefined);
+    const active = document.activeElement;
+    const focused = focusId || (active instanceof HTMLElement && marks.contains(active) ? active.dataset.nodeId : undefined);
+    const previous = lastLayout?.width === width && lastLayout.height === height ? lastLayout : undefined;
     const max = width < 500 ? 6 : width < 800 ? 8 : 10;
     const all = matching();
     const returning = all.find(item => item.node.id === arrivedFrom?.node.id);
-    const queue = connectionKinds.map(kind => all.filter(item => item.edge.kind === kind.id && item !== returning));
+    const wasVisible = (id: string) => Number(previous?.positions.has(id) ?? false);
+    const queue = connectionKinds.map(kind => all.filter(item => item.edge.kind === kind.id && item !== returning)
+      .sort((a, b) => wasVisible(b.node.id) - wasVisible(a.node.id)));
     const shown = returning ? [returning.node] : [];
     for (let round = 0; round < max; round++) {
       for (const group of queue) {
@@ -62,45 +74,11 @@ export function bindConnections(explorer: HTMLElement) {
     const nodeIds = new Set([center.id, ...shown.map(node => node.id)]);
     const kinds = enabled();
     const visibleEdges = edges.filter(edge => kinds.has(edge.kind) && nodeIds.has(edge.source) && nodeIds.has(edge.target));
-    const layout = layoutConnections(center, shown, visibleEdges, width, height);
-    const positions = new Map(layout.nodes.map(node => [node.id, node]));
-    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    svg.replaceChildren(...visibleEdges.map(edge => {
-      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      const source = positions.get(edge.source)!;
-      const target = positions.get(edge.target)!;
-      line.dataset.kind = edge.kind;
-      line.toggleAttribute('data-context', edge.source !== center.id && edge.target !== center.id);
-      line.setAttribute('x1', String(source.x));
-      line.setAttribute('y1', String(source.y));
-      line.setAttribute('x2', String(target.x));
-      line.setAttribute('y2', String(target.y));
-      return line;
-    }));
-    marks.style.setProperty('--node-width', layout.nodeWidth + 'px');
-    marks.replaceChildren(...layout.nodes.map(node => {
-      const button = element('button', 'network-node');
-      button.type = 'button';
-      button.dataset.nodeId = node.id;
-      button.dataset.nodeKind = node.kind;
-      button.toggleAttribute('data-center', node.id === center.id);
-      button.title = node.title;
-      button.style.left = node.x + 'px';
-      button.style.top = node.y + 'px';
-      button.setAttribute('aria-label', node.title + ', ' + nodeLabels[node.kind].toLowerCase() + (node.id === center.id ? ', centered' : ''));
-      const mark = element('span', 'network-mark');
-      mark.setAttribute('aria-hidden', 'true');
-      button.append(mark, element('span', 'network-caption', node.title));
-      button.addEventListener('click', event => {
-        if (node.id === center.id) {
-          details.querySelector('h2')?.focus({ preventScroll: true });
-          details.scrollIntoView({ block: 'nearest' });
-        } else choose(node.id, true, event.detail === 0);
-      });
-      return button;
-    }));
-    const focus = focused && [...marks.querySelectorAll('button')].find(button => button.dataset.nodeId === focused);
-    if (focus) focus.focus({ preventScroll: true });
+    const layout = layoutConnections(center, shown, visibleEdges, width, height, previous);
+    lastLayout = { centerId: center.id, positions: new Map(layout.nodes.map(node => [node.id, node])), width, height };
+    drawing.render(layout.nodes, visibleEdges, width, height, layout.nodeWidth, Boolean(previous));
+    const focus = focused && drawing.buttonFor(nodeIds.has(focused) ? focused : center.id);
+    if (focus && focus !== document.activeElement) focus.focus({ preventScroll: true });
     status.textContent = all.length
       ? (shown.length < all.length ? 'Showing ' + shown.length + ' of ' : '') + all.length + (all.length === 1 ? ' connection' : ' connections')
       : adjacency.get(center.id)!.length ? 'Select a connection type to see nearby records.' : 'No connections are indexed for this record.';
@@ -184,7 +162,10 @@ export function bindConnections(explorer: HTMLElement) {
   }
 
   const readUrl = () => new URLSearchParams(location.search).get('node') || fallback;
-  const observer = new ResizeObserver(() => renderPlot());
+  const observer = new ResizeObserver(() => {
+    const { width, height } = plot.getBoundingClientRect();
+    if (width !== lastLayout?.width || height !== lastLayout.height) renderPlot();
+  });
   observer.observe(plot);
   window.addEventListener('popstate', () => choose(readUrl(), false));
 

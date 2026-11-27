@@ -1,0 +1,151 @@
+import { nodeLabels, type ConnectionEdge, type ConnectionNode } from './connections';
+import type { Point } from './connections-layout';
+
+type PlotNode = ConnectionNode & Point;
+type NodeMark = { button: HTMLButtonElement; point: Point; opacity: number };
+type EdgeMark = { line: SVGLineElement; opacity: number };
+
+const duration = 340;
+const interpolate = (from: number, to: number, t: number) => from + (to - from) * t;
+
+export function createConnectionPlot(
+  svg: SVGSVGElement, marks: HTMLElement, select: (id: string, keyboard: boolean) => void,
+) {
+  const nodeMarks = new Map<string, NodeMark>();
+  const edgeMarks = new Map<ConnectionEdge, EdgeMark>();
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  let centerId: string | undefined;
+
+  function addNode(node: PlotNode) {
+    const button = document.createElement('button');
+    button.className = 'network-node';
+    button.type = 'button';
+    button.dataset.nodeId = node.id;
+    button.dataset.nodeKind = node.kind;
+    button.title = node.title;
+    const mark = document.createElement('span');
+    mark.className = 'network-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    const caption = document.createElement('span');
+    caption.className = 'network-caption';
+    caption.textContent = node.title;
+    button.append(mark, caption);
+    button.addEventListener('click', event => select(node.id, event.detail === 0));
+    marks.append(button);
+    const visual = { button, point: { x: node.x, y: node.y }, opacity: 0 };
+    nodeMarks.set(node.id, visual);
+    return visual;
+  }
+
+  function addEdge(edge: ConnectionEdge) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.dataset.kind = edge.kind;
+    svg.append(line);
+    const visual = { line, opacity: 0 };
+    edgeMarks.set(edge, visual);
+    return visual;
+  }
+
+  function render(
+    nodes: PlotNode[], edges: ConnectionEdge[], width: number, height: number, nodeWidth: number, animate: boolean,
+  ) {
+    cancelAnimationFrame(frame);
+    const previousCenter = centerId;
+    centerId = nodes[0].id;
+    const destinations = new Map(nodes.map(node => [node.id, node]));
+    const visibleEdges = new Set(edges);
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    marks.style.setProperty('--node-width', nodeWidth + 'px');
+    for (const node of nodes) {
+      const { button } = nodeMarks.get(node.id) || addNode(node);
+      const selected = node.id === centerId;
+      button.toggleAttribute('data-center', selected);
+      button.setAttribute('aria-label', node.title + ', ' + nodeLabels[node.kind].toLowerCase() + (selected ? ', centered' : ''));
+    }
+    for (const edge of edges) {
+      const { line } = edgeMarks.get(edge) || addEdge(edge);
+      line.toggleAttribute('data-context', edge.source !== centerId && edge.target !== centerId);
+    }
+
+    const moves = [...nodeMarks].map(([id, visual]) => {
+      const destination = destinations.get(id);
+      visual.button.inert = !destination;
+      if (!destination) visual.button.removeAttribute('data-center');
+      const from = visual.point;
+      const to = destination || from;
+      return { id, visual, from, to, opacity: visual.opacity, endOpacity: destination ? 1 : 0 };
+    });
+    const lines = [...edgeMarks].map(([edge, visual]) => ({
+      edge, visual, opacity: visual.opacity,
+      endOpacity: !visibleEdges.has(edge) ? 0 : visual.line.hasAttribute('data-context') ? .37 : 1,
+    }));
+
+    // Give the two markers separate paths when the old center moves into the selected node's former spot.
+    const outgoingCenter = moves.find(move => move.id === previousCenter && move.endOpacity);
+    const incomingCenter = moves.find(move => move.id === centerId)!;
+    let bend = { x: 0, y: 0 };
+    if (previousCenter !== centerId && outgoingCenter && Math.hypot(
+      outgoingCenter.to.x - incomingCenter.from.x, outgoingCenter.to.y - incomingCenter.from.y,
+    ) < 28) {
+      const dx = outgoingCenter.to.x - outgoingCenter.from.x;
+      const dy = outgoingCenter.to.y - outgoingCenter.from.y;
+      const scale = Math.min(.31, 54 / Math.max(1, Math.hypot(dx, dy)));
+      bend = { x: -dy * scale, y: dx * scale };
+    }
+
+    function paint(progress: number) {
+      const t = progress * progress * (3 - 2 * progress);
+      const arc = 4 * t * (1 - t);
+      for (const move of moves) {
+        const { id, visual, from, to, opacity, endOpacity } = move;
+        let x = interpolate(from.x, to.x, t);
+        let y = interpolate(from.y, to.y, t);
+        if (move === outgoingCenter && arc) {
+          x = Math.max(nodeWidth / 2 + 7, Math.min(width - nodeWidth / 2 - 7, x + bend.x * arc));
+          y = Math.max(20, Math.min(height - 66, y + bend.y * arc));
+        }
+        visual.point = { x, y };
+        visual.opacity = interpolate(opacity, endOpacity, t);
+        visual.button.style.left = x + 'px';
+        visual.button.style.top = y + 'px';
+        visual.button.style.opacity = String(visual.opacity);
+        if (progress === 1 && !endOpacity) {
+          visual.button.remove();
+          nodeMarks.delete(id);
+        }
+      }
+      for (const { edge, visual, opacity, endOpacity } of lines) {
+        if (progress === 1 && !endOpacity) {
+          visual.line.remove();
+          edgeMarks.delete(edge);
+          continue;
+        }
+        const { point: source } = nodeMarks.get(edge.source)!;
+        const { point: target } = nodeMarks.get(edge.target)!;
+        visual.opacity = interpolate(opacity, endOpacity, t);
+        visual.line.setAttribute('x1', String(source.x));
+        visual.line.setAttribute('y1', String(source.y));
+        visual.line.setAttribute('x2', String(target.x));
+        visual.line.setAttribute('y2', String(target.y));
+        visual.line.style.opacity = String(visual.opacity);
+      }
+    }
+
+    const animated = animate && !reducedMotion.matches;
+    marks.toggleAttribute('data-animating', animated);
+    paint(animated ? 0 : 1);
+    if (animated) {
+      const started = performance.now();
+      const step = (now: number) => {
+        const progress = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, (now - started) / duration));
+        paint(progress);
+        if (progress < 1) frame = requestAnimationFrame(step);
+        else marks.removeAttribute('data-animating');
+      };
+      frame = requestAnimationFrame(step);
+    }
+  }
+
+  return { render, buttonFor: (id: string) => nodeMarks.get(id)?.button };
+}
