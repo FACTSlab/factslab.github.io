@@ -4,10 +4,24 @@ import { createConnectionTooltip } from './connections-tooltip';
 
 type PlotNode = ConnectionNode & Point;
 type NodeMark = { button: HTMLButtonElement; description: HTMLSpanElement; point: Point; opacity: number };
-type EdgeMark = { line: SVGPolylineElement; opacity: number };
+type EdgeMark = { path: SVGPathElement; opacity: number };
 
 const duration = 340;
 const interpolate = (from: number, to: number, t: number) => from + (to - from) * t;
+
+function edgePath(edge: ConnectionEdge, source: Point, target: Point) {
+  const from = `M${source.x},${source.y}`;
+  const end = `${target.x},${target.y}`;
+  if (edge.kind !== 'lineage') return from + ' L' + end;
+
+  // Leave space around the arrow where another record can sit on the straight route.
+  const dx = target.x - source.x;
+  const dy = target.y - source.y;
+  const bend = Math.min(.2, 36 / Math.max(1, Math.hypot(dx, dy)));
+  const point = (fraction: number) =>
+    `${source.x + dx * fraction - dy * bend},${source.y + dy * fraction + dx * bend}`;
+  return `${from} Q${point(.25)} ${point(.5)} Q${point(.75)} ${end}`;
+}
 
 export function createConnectionPlot(
   plot: HTMLElement, svg: SVGSVGElement, marks: HTMLElement, select: (id: string, keyboard: boolean) => void,
@@ -49,12 +63,12 @@ export function createConnectionPlot(
   }
 
   function addEdge(edge: ConnectionEdge) {
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-    line.classList.add('connection-edge');
-    line.dataset.kind = edge.kind;
-    if (edge.kind === 'lineage') line.setAttribute('marker-mid', 'url(#dataset-lineage-arrow)');
-    svg.append(line);
-    const visual = { line, opacity: 0 };
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.classList.add('connection-edge');
+    path.dataset.kind = edge.kind;
+    if (edge.kind === 'lineage') path.setAttribute('marker-mid', 'url(#dataset-lineage-arrow)');
+    svg.append(path);
+    const visual = { path, opacity: 0 };
     edgeMarks.set(edge, visual);
     return visual;
   }
@@ -83,8 +97,8 @@ export function createConnectionPlot(
       description.textContent = selected ? 'Current center' : reason.charAt(0).toUpperCase() + reason.slice(1);
     }
     for (const edge of edges) {
-      const { line } = edgeMarks.get(edge) || addEdge(edge);
-      line.toggleAttribute('data-context', edge.source !== centerId && edge.target !== centerId);
+      const { path } = edgeMarks.get(edge) || addEdge(edge);
+      path.toggleAttribute('data-context', edge.source !== centerId && edge.target !== centerId);
     }
 
     const moves = [...nodeMarks].map(([id, visual]) => {
@@ -97,7 +111,7 @@ export function createConnectionPlot(
     });
     const lines = [...edgeMarks].map(([edge, visual]) => {
       const contextOpacity = edge.kind === 'lineage' ? .72 : .37;
-      const opacity = visual.line.hasAttribute('data-context') ? contextOpacity : 1;
+      const opacity = visual.path.hasAttribute('data-context') ? contextOpacity : 1;
       return { edge, visual, opacity: visual.opacity, endOpacity: visibleEdges.has(edge) ? opacity : 0 };
     });
 
@@ -137,16 +151,15 @@ export function createConnectionPlot(
       }
       for (const { edge, visual, opacity, endOpacity } of lines) {
         if (progress === 1 && !endOpacity) {
-          visual.line.remove();
+          visual.path.remove();
           edgeMarks.delete(edge);
           continue;
         }
         const { point: source } = nodeMarks.get(edge.source)!;
         const { point: target } = nodeMarks.get(edge.target)!;
         visual.opacity = interpolate(opacity, endOpacity, t);
-        const midpoint = { x: (source.x + target.x) / 2, y: (source.y + target.y) / 2 };
-        visual.line.setAttribute('points', `${source.x},${source.y} ${midpoint.x},${midpoint.y} ${target.x},${target.y}`);
-        visual.line.style.opacity = String(visual.opacity);
+        visual.path.setAttribute('d', edgePath(edge, source, target));
+        visual.path.style.opacity = String(visual.opacity);
       }
       tooltip.update();
     }
