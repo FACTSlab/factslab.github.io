@@ -2,7 +2,8 @@ people:
   aswhite:
     name: Aaron Steven White
     website: https://aaronstevenwhite.io/
-    image: /assets/images/people/aaron-white.jpg
+    image: /assets/images/people/aaron-white.webp
+    imageSource: https://aaronstevenwhite.io/assets/images/aaron-white.jpg
     projects:
     - megaattitude
     - decomp
@@ -71,7 +72,8 @@ people:
   jgrove:
     name: Julian Grove
     website: https://juliangrove.github.io/
-    image: /assets/images/people/julian-grove.jpg
+    image: /assets/images/people/julian-grove.webp
+    imageSource: https://lin.ufl.edu/wp-content/uploads/sites/315/20251016_Julian-Grove_EDITED_16-1.jpg
     projects:
     - megaattitude
     - pds
@@ -82,7 +84,8 @@ people:
   gkim:
     name: Gene Kim
     website: https://cse.usf.edu/~genekim/
-    image: /assets/images/people/gene-kim.jpg
+    image: /assets/images/people/gene-kim.webp
+    imageSource: https://cse.usf.edu/~genekim/profile.jpg
     projects:
     - megaattitude
     - lofi
@@ -107,7 +110,8 @@ people:
   wgantt:
     name: Will Walden
     website: https://wgantt.github.io/personal-website/
-    image: /assets/images/people/william-gantt-walden.jpg
+    image: /assets/images/people/william-gantt-walden.webp
+    imageSource: https://wgantt.github.io/personal-website/profile_photo_maine.jpeg
     projects:
     - megaattitude
     - decomp
@@ -139,7 +143,8 @@ people:
   bkane:
     name: Benjamin Kane
     website: https://www.cs.rochester.edu/u/bkane2/
-    image: /assets/images/people/benjamin-kane.jpg 
+    image: /assets/images/people/benjamin-kane.webp
+    imageSource: https://www.cs.rochester.edu/u/bkane2/images/me.png
     projects:
     - megaattitude
     - decomp
@@ -150,7 +155,8 @@ people:
   srichter:
     name: Stephanie N. Richter
     website: https://stephrichter.github.io/
-    image: /assets/images/people/stephanie-richter.jpg
+    image: /assets/images/people/stephanie-richter.webp
+    imageSource: https://stephrichter.github.io/author/stephanie-n.-richter/avatar_hud5451356330260c7fcb542417888160b_393157_270x270_fill_q90_lanczos_center.jpg
     projects:
     - megaattitude
     - supermereo
@@ -167,7 +173,8 @@ people:
   acao:
     name: Angela Cao
     website: https://angelacao8.github.io
-    image: /assets/images/people/angela-c.jpg
+    image: /assets/images/people/angela-c.webp
+    imageSource: https://caplabnyu.github.io/images/angelacao.jpeg
     projects:
     - decomp
     - supermereo
@@ -189,7 +196,8 @@ people:
   amartin:
     name: Alexander Martin
     website: https://alexmartin1722.github.io/
-    image: /assets/images/people/alex-martin.jpg
+    image: /assets/images/people/alex-martin.webp
+    imageSource: https://alexmartin1722.github.io/assets/img/prof_pic.jpg
     projects:
     - cdae
     - multivent
@@ -203,7 +211,8 @@ people:
   pliu:
     name: Pinxin Liu
     website: https://andypinxinliu.github.io/
-    image: /assets/images/people/pinxin-liu.jpg
+    image: /assets/images/people/pinxin-liu.webp
+    imageSource: https://andypinxinliu.github.io/index/avatar-main3.PNG
     projects: null
     papers: null
     description: Pinxin earned an MS and a BS in Computer Science at the University of Rochester. At the FACTS.lab, they worked on coreference resolution.
@@ -234,7 +243,8 @@ people:
   ohai:
     name: Steven Oufan Hai
     website: https://stevenoufanhai.github.io/
-    image: /assets/images/people/steven-hai.jpg
+    image: /assets/images/people/steven-hai.webp
+    imageSource: https://stevenoufanhai.github.io/images/StevenHaiProfile.jpeg
     projects:
     - connotate
     papers: null
@@ -268,7 +278,8 @@ people:
   zliu:
     name: Zhendong Liu
     website: https://zhendongliu.com/
-    image: /assets/images/people/zhendong-liu.jpg
+    image: /assets/images/people/zhendong-liu.webp
+    imageSource: https://zhendongliu.com/wp-content/uploads/2024/01/photo-2.jpeg
     projects:
     - megaattitude
     papers: null
@@ -276,7 +287,8 @@ people:
   wgu:
     name: Weiwei Gu
     website: https://weiweigu1998.github.io/
-    image: /assets/images/people/weiwei-gu.jpg
+    image: /assets/images/people/weiwei-gu.webp
+    imageSource: https://weiweigu1998.github.io/assets/img/profile.jpg
     projects:
     - cdae
     papers:
@@ -285,7 +297,8 @@ people:
   emoon:
     name: Ellise Moon
     website: https://ellisemoon.github.io/
-    image: /assets/images/people/ellise-moon.jpg
+    image: /assets/images/people/ellise-moon.webp
+    imageSource: https://www.sas.rochester.edu/lin/people/grad/moon-ellise/ellise_2025.jpg
     projects:
     - megaattitude
     papers:
@@ -294,7 +307,8 @@ people:
   vgovindarajan:
     name: Venkata Govindarajan
     website: https://venkatasg.net/
-    image: /assets/images/people/venkata-govindarajan.jpg
+    image: /assets/images/people/venkata-govindarajan.webp
+    imageSource: https://venkatasg.net/files/header.png
     projects:
     - decomp
     papers:
@@ -330,7 +344,8 @@ people:
   pkuchmiichuk:
     name: Pavlo Kuchmiichuk
     website: https://www.cs.rochester.edu/u/pkuchmii/
-    image: /assets/images/people/pavlo-kuchmiichuk.jpg
+    image: /assets/images/people/pavlo-kuchmiichuk.webp
+    imageSource: https://www.cs.rochester.edu/people/graduate/assets/images/2024phd/pavlok.jpeg
     projects:
     - lofi
     papers:
@@ -339,14 +354,16 @@ people:
   wchoi:
     name: Woo Jin Choi
     website: https://wchoi20.github.io/
-    image: /assets/images/people/woojin-choi.jpeg
+    image: /assets/images/people/woojin-choi.webp
+    imageSource: https://wchoi20.github.io/assets/img/profile.jpeg
     projects: null
     papers: null
     description: WooJin is a second-year PhD student in Linguistics advised by Aaron White. His research interests include semantic theory and natural language understanding.
   cjin:
     name: Chihsheng Jin
     website: https://chihshengj.github.io/
-    image: /assets/images/people/chihsheng-jin.jpg
+    image: /assets/images/people/chihsheng-jin.webp
+    imageSource: https://chihshengj.github.io/assets/profile-pic.JPG
     projects:
     - cdae
     papers:

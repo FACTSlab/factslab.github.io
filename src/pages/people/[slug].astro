@@ -20,11 +20,15 @@ const sections = [
 ].filter(section => section.records.length);
 const memberships = profileProjects(person, contributions);
 const affiliation = affiliationFor(person);
+const portraitUrl = person.image ? new URL(person.image, Astro.site) : undefined;
 const metadata = {
   '@context': 'https://schema.org', '@type': 'Person', name: person.name,
   jobTitle: affiliation?.role ?? person.position,
   affiliation: affiliation?.organization ? { '@type': 'Organization', name: affiliation.organization } : undefined,
-  url: new URL(person.path, Astro.site), image: person.image ? new URL(person.image, Astro.site) : undefined,
+  url: new URL(person.path, Astro.site),
+  image: portraitUrl && person.imageSource
+    ? { '@type': 'ImageObject', contentUrl: portraitUrl, isBasedOn: person.imageSource }
+    : portraitUrl,
   sameAs: person.website,
 };
 ---

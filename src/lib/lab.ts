@@ -13,7 +13,7 @@ import aspectRecords from '../data/aspect-record-content.json';
 import type { SearchItem } from './site-search';
 
 export const labSite = 'https://factslab.io';
-type ProfileData = { name?: string; description?: string; image?: string; website?: string; websiteLabel?: string; projects?: string[]; papers?: string[] };
+type ProfileData = { name?: string; description?: string; image?: string; imageSource?: string; website?: string; websiteLabel?: string; projects?: string[]; papers?: string[] };
 type ProfilePage = { person_id: string; title: string; category: string; published?: boolean; order?: number; position?: string; description?: string; image?: string; website?: string };
 type ProjectPage = {
   topics?: string[]; project_id: string; title: string;
@@ -54,7 +54,8 @@ export const people = frontmatter<ProfilePage>('_people').map(({ slug, fields })
     category: fields.category.replace('Undergrad Alumni', 'Undergraduate Alumni').trim(),
     status, position: status === 'current' ? fields.position?.trim() : undefined, order: fields.order ?? 99,
     currentAffiliation: alumni[fields.person_id],
-    image: publicFile(fields.image?.trim()) || publicFile(info.image?.trim()),
+    image: publicFile(info.image?.trim()) || publicFile(fields.image?.trim()),
+    imageSource: webUrl(info.imageSource, labSite),
     website: webUrl(info.website || fields.website, labSite),
     websiteLabel: info.websiteLabel ?? 'Personal website',
     description: info.description || fields.description || '',
@@ -259,7 +260,13 @@ export function getCatalog(): CatalogRecord[] {
     id: 'person:' + person.id, kind: 'person', title: person.name, url: absolute(person.path),
     description: plain(person.description), status: person.status, category: person.category, role: person.position,
     currentAffiliation: person.currentAffiliation,
-    links: person.website ? [{ label: 'Website', url: person.website }] : undefined,
+    links: person.website || (person.image && person.imageSource) ? [
+      ...(person.website ? [{ label: 'Website', url: person.website }] : []),
+      ...(person.image && person.imageSource ? [
+        { label: 'Portrait', url: absolute(person.image) },
+        { label: 'Portrait source', url: person.imageSource },
+      ] : []),
+    ] : undefined,
     relations: [
       ...projectsFor(person.projects).map(project => ({ type: 'memberOf' as const, target: 'project:' + project.id })),
       ...papersFor(person.papers).map(paper => ({ type: 'authored' as const, target: 'paper:' + paper.key })),
