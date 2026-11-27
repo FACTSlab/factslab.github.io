@@ -39,7 +39,7 @@ dl.metadata dd { margin: 0; overflow-wrap: anywhere; }
   .portrait { aspect-ratio: 1 / 1.12; }
 }
 
-.page-top .record-heading { font-size: clamp(1.95rem, 4.5vw, 3.7rem); line-height: 1.1; max-width: 32ch; }
+.page-top .record-heading { font-size: clamp(1.95rem, 3.9vw, 3.55rem); line-height: 1.1; max-width: 27ch; }
 
 .metadata-list { list-style: none; margin: 0; padding: 0; }
 .metadata-list li + li { margin-top: .38rem; }
