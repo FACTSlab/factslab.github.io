@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import PaperByline from '../../components/PaperByline.astro';
 import FundingSources from '../../components/FundingSources.astro';
 import { connectionsUrl } from '../../lib/connections';
 import { fundingFor } from '../../lib/funding';
@@ -18,7 +19,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ScholarlyArticle'
   <PageIntro>
     <a class="back-link" href="/papers/">All papers</a>
     <h1 class="record-heading">{paper.title}</h1>
-    {paper.authors.length > 0 && <p>{paper.authors.join(', ')}</p>}
+    {paper.authors.length > 0 && <p><PaperByline authors={paper.authors} /></p>}
     {paper.citation ? <p>{paper.citation}</p> : <p>{[paper.venue, paper.year].filter(Boolean).join(', ')}</p>}
     <div class="link-row">
       {sourceLinks.map(link => <a href={link.url}>{link.label}</a>)}

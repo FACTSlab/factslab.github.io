@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { buildConnections, connectionKinds } from '../lib/connections';
-import { getCatalog, labSite } from '../lib/lab';
+import { labSite } from '../lib/lab';
+import { projectCatalogue } from '../lib/catalog-projections';
 
-const graph = buildConnections(getCatalog(), labSite);
+const records = await projectCatalogue(['contributors', 'relations', 'identifiers', 'category', 'year']);
+const graph = buildConnections(records, labSite);
 const starts = [
   { kind: 'project', label: 'Projects' },
   { kind: 'person', label: 'Lab members and alumni' },

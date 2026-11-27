@@ -1,16 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import PaperRows from '../../components/PaperRows.astro';
+import ContributionCredits from '../../components/ContributionCredits.astro';
 import { connectionsUrl } from '../../lib/connections';
-import { datasets, people, papersFor, projectsFor, softwareForPerson, plain, type Person } from '../../lib/lab';
+import { people, projects, plain, type Person } from '../../lib/lab';
+import { contributionsFor } from '../../lib/project-contributions';
 export function getStaticPaths() { return people.map(person => ({ params: { slug: person.slug }, props: { person } })); }
 const { person }: { person: Person } = Astro.props;
-const projects = projectsFor(person.projects);
-const papers = papersFor(person.papers);
-const software = softwareForPerson(person.id);
-const hasConnections = papers.length || software.length
-  || datasets.some(dataset => dataset.contributors?.some(credit => credit.record === 'person:' + person.id));
+const projectGroups = projects.map(project => ({ project, lists: contributionsFor(person, project) }))
+  .filter(({ project, lists }) => person.projects.includes(project.id) || Object.values(lists).some(links => links.length));
+const grouped = new Set(projectGroups.flatMap(({ lists }) => Object.values(lists).flat().map(link => link.id)));
+const all = contributionsFor(person);
+const other = {
+  papers: all.papers.filter(link => !grouped.has(link.id)),
+  datasets: all.datasets.filter(link => !grouped.has(link.id)),
+  software: all.software.filter(link => !grouped.has(link.id)),
+};
+const hasOther = Object.values(other).some(links => links.length);
+const hasConnections = projectGroups.length > 0 || hasOther;
 const metadata = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.position, url: new URL(person.path, Astro.site), image: person.image ? new URL(person.image, Astro.site) : undefined, sameAs: person.website };
 ---
 <Base title={person.name} activeNav="people" description={plain(person.description)} structuredData={metadata}>
@@ -28,15 +35,22 @@ const metadata = { '@context': 'https://schema.org', '@type': 'Person', name: pe
     {person.image && <div class="profile-image"><img class="portrait" width="300" height="360" src={person.image} alt={person.name} /></div>}
   </PageIntro>
   <div class="frame">
-    {projects.length > 0 && <section class="split-section"><h2>Projects</h2><div>
-      <ul class="row-list">{projects.map(project => <li><h3><a class="record-title" href={project.path}>{project.title}</a></h3><p>{project.description}</p></li>)}</ul>
-    </div></section>}
-    {papers.length > 0 && <section class="split-section"><h2>Papers</h2><div><PaperRows papers={papers} /></div></section>}
-    {software.length > 0 && <section class="split-section"><h2>Software contributions</h2><div>
-      <ul class="row-list">{software.map(tool => <li>
-        <h3><a class="record-title" href={tool.path}>{tool.title}</a></h3>
-        <p>{tool.credits.find(credit => credit.person === person.id)?.role}</p>
+    {projectGroups.length > 0 && <section class="split-section"><h2>Projects</h2><div>
+      <ul class="profile-projects" role="list">{projectGroups.map(({ project, lists }) => <li id={'project-' + project.id}>
+        <h3><a href={project.path}>{project.title}</a></h3>
+        {project.description && <p>{project.description}</p>}
+        <ContributionCredits {person} {project} {lists} />
       </li>)}</ul>
+    </div></section>}
+    {hasOther && <section class="split-section"><h2>Other contributions</h2><div>
+      <ContributionCredits {person} lists={other} />
     </div></section>}
   </div>
 </Base>
+<style>
+  .profile-projects { display: grid; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .profile-projects h3 { margin: 0; font: 600 clamp(1.08rem, 1.55vw, 1.26rem)/1.28 var(--sans); letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .profile-projects h3 a { color: var(--ink); text-decoration: none; }
+  .profile-projects h3 a:hover { color: var(--green); text-decoration: underline; }
+  .profile-projects > li > p { max-width: 66ch; margin: .2rem 0 .12rem; color: var(--muted); font-size: .95rem; }
+</style>

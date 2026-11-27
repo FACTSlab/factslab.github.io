@@ -60,16 +60,27 @@ export function webUrl(value: string | undefined | null, base: string): string |
   } catch {}
 }
 
-export function catalogResponse(site: string, records: CatalogRecord[]) {
-  const ids = new Set(records.map(record => record.id));
-  if (ids.size !== records.length) throw new Error('Research record IDs must be unique');
-  for (const { id, relations } of records) {
+export function validateCatalogReferences(records: CatalogRecord[]) {
+  const byId = new Map(records.map(record => [record.id, record]));
+  if (byId.size !== records.length) throw new Error('Research record IDs must be unique');
+  for (const { id, relations, contributors } of records) {
     for (const { target } of relations || []) {
-      if (!ids.has(target) && !/^https:\/\//.test(target)) throw new Error(`Unknown research record ${target} linked from ${id}`);
+      if (!byId.has(target) && !/^https:\/\//.test(target)) throw new Error(`Unknown research record ${target} linked from ${id}`);
+    }
+    for (const credit of contributors || []) {
+      if (credit.record && byId.get(credit.record)?.kind !== 'person') {
+        throw new Error(`Invalid contributor record ${credit.record} linked from ${id}`);
+      }
     }
   }
+}
+
+export function catalogResponse(site: string, records: CatalogRecord[]) {
   return new Response(JSON.stringify({ version: 1, site, records }, null, 2) + '\n', {
-    headers: { 'Content-Type': 'application/json', Link: `<${schemaUrl}>; rel="describedby"` },
+    headers: {
+      'Content-Type': 'application/json',
+      Link: `<${schemaUrl}>; rel="describedby", </research-catalog.panproto.json>; rel="describedby"`,
+    },
   });
 }
 

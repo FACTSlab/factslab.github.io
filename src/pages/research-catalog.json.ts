@@ -1,6 +1,7 @@
 import { catalogResponse } from '../lib/catalog';
-import { getCatalog, labSite } from '../lib/lab';
+import { validatedCatalogue } from '../lib/catalog-projections';
 
-export function GET() {
-  return catalogResponse(labSite, getCatalog());
+export async function GET() {
+  const { site, records } = await validatedCatalogue();
+  return catalogResponse(site, records);
 }

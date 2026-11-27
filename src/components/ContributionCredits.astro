@@ -1,0 +1,76 @@
+---
+import type { Person, Project } from '../lib/lab';
+import type { ContributionLists } from '../lib/project-contributions';
+
+interface Props { person: Person; project?: Project; lists: ContributionLists }
+const { person, project, lists } = Astro.props;
+const { papers, datasets, software } = lists;
+const paperCount = papers.length + (papers.length === 1 ? ' paper' : ' papers');
+const datasetCount = datasets.length + (datasets.length === 1 ? ' dataset' : ' datasets');
+const context = project ? ' on ' + project.title : '';
+const credits = [
+  { id: 'papers', label: paperCount, description: (project ? paperCount : 'Other papers') + context, links: papers },
+  { id: 'datasets', label: datasetCount, description: (project ? 'Dataset credits' : 'Other dataset credits') + context, links: datasets },
+  { id: 'software', label: 'Software contributor', description: (project ? 'Repository contributions' : 'Other repository contributions') + context, links: software },
+].filter(credit => credit.links.length > 0);
+---
+{credits.length > 0 && <div class="contribution-credits">
+  {credits.map(credit => {
+    const id = 'credit-' + (project?.id ?? 'other') + '-' + person.id + '-' + credit.id;
+    return <>
+      <button type="button" data-project-credit={id} aria-haspopup="dialog" aria-controls={id}
+        aria-label={credit.label + ' for ' + person.name + context}>{credit.label}</button>
+      <dialog id={id} aria-labelledby={id + '-name'} aria-describedby={id + '-description'}>
+        <div class="credit-header">
+          <div>
+            <h3 id={id + '-name'}>{person.name}</h3>
+            <p id={id + '-description'}>{credit.description}</p>
+          </div>
+          <form method="dialog"><button class="credit-close" type="submit" autofocus>Close</button></form>
+        </div>
+        <ul class="credit-links" role="list">
+          {credit.links.map(link => <li class:list={{ 'credit-paper': credit.id === 'papers' }}>
+            <a href={link.url}>{link.label}</a>
+            {(link.role || link.year) && <small>{[link.role, link.year].filter(Boolean).join(' · ')}</small>}
+          </li>)}
+        </ul>
+      </dialog>
+    </>;
+  })}
+</div>}
+<script>
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const trigger = event.target.closest<HTMLButtonElement>('button[data-project-credit]');
+    if (!trigger) return;
+    const dialog = document.getElementById(trigger.dataset.projectCredit!);
+    if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+  });
+</script>
+<style>
+  .contribution-credits { display: flex; flex-wrap: wrap; column-gap: .5rem; }
+  .contribution-credits > button {
+    min-height: 24px; padding: 0; border: 0; background: transparent; color: var(--green); text-align: start;
+    font-size: .79rem; line-height: 1.32; text-decoration: underline; text-underline-offset: .18em;
+  }
+  dialog {
+    width: min(35rem, calc(100% - 2rem)); max-height: min(43rem, calc(100dvh - 2rem));
+    padding: clamp(.9rem, 4vw, 1.5rem); border: 1px solid var(--control-rule); border-radius: 4px;
+    background: var(--paper); color: var(--ink); overflow: hidden;
+  }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: rgb(20 26 22 / .55); }
+  .credit-header { display: flex; justify-content: space-between; align-items: start; gap: .75rem; }
+  .credit-header > div { min-width: 0; }
+  .credit-header h3 { margin: 0; font: 650 clamp(1.12rem, 3.6vw, 1.5rem)/1.2 var(--sans); overflow-wrap: anywhere; }
+  .credit-header p { margin: .3rem 0 0; color: var(--muted); font-size: .9rem; }
+  .credit-close { min-height: 44px; padding: .45rem .65rem; border: 1px solid var(--control-rule); border-radius: 2px; background: var(--plate); font-size: .89rem; }
+  .credit-links { display: grid; flex: 1; gap: .65rem; overflow: auto; overscroll-behavior: contain; margin: .85rem 0 0; padding: .4rem .35rem; list-style: none; }
+  .credit-links a { overflow-wrap: anywhere; }
+  .credit-links small { display: block; margin-block-start: .16rem; color: var(--muted); font-size: .81rem; }
+  .credit-paper { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: baseline; }
+  .credit-paper small { margin: 0; font-variant-numeric: tabular-nums; }
+  @media (max-width: 28rem) {
+    .credit-paper { grid-template-columns: minmax(0, 1fr); gap: .12rem; }
+  }
+</style>

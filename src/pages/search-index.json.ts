@@ -1,5 +1,7 @@
-import { getSearchItems } from '../lib/lab';
+import { getSearchItems, searchRecordFields } from '../lib/lab';
+import { projectCatalogue } from '../lib/catalog-projections';
 
-export function GET() {
-  return new Response(JSON.stringify(getSearchItems()), { headers: { 'Content-Type': 'application/json' } });
+export async function GET() {
+  const records = await projectCatalogue(searchRecordFields);
+  return new Response(JSON.stringify(getSearchItems(records)), { headers: { 'Content-Type': 'application/json' } });
 }

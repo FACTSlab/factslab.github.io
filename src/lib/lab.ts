@@ -135,6 +135,12 @@ export const papers: Paper[] = [{
 export type Person = typeof people[number];
 export type Project = typeof projects[number];
 
+const profileNames: Record<string, string> = {
+  'Gene Louis Kim': 'Gene Kim',
+  'Venkata Subrahmanyan Govindarajan': 'Venkata Govindarajan',
+};
+export const personForAuthor = (name: string) => people.find(person => person.name === (profileNames[name] ?? name));
+
 export interface ResearchProduct extends Pick<CatalogRecord, 'id' | 'title' | 'url' | 'contributors'> {
   kind: 'dataset' | 'software';
   papers: Paper[];
@@ -149,8 +155,7 @@ const datasetReleases = new Map(Object.entries(datasetCredits).map(([url, { titl
     return paper.authors;
   }));
   const contributors = [...names].map(name => {
-    const profileName = name === 'Venkata Subrahmanyan Govindarajan' ? 'Venkata Govindarajan' : name;
-    const person = people.find(person => person.name === profileName);
+    const person = personForAuthor(name);
     return {
       name,
       role: (person && roles?.[person.id]) || 'Dataset paper coauthor',
@@ -191,8 +196,8 @@ export const peopleFor = (key: string) => people.filter(person => person.project
 export const projectsFor = (keys: string[]) => projects.filter(project => keys.includes(project.id));
 export const projectsForPaper = (key: string) => projects.filter(project => project.papers.includes(key));
 export const labAuthorsFor = (paper: Paper) => paper.authors.flatMap(name => {
-  const person = people.find(item => item.name === name && item.papers.includes(paper.key));
-  return person ? [person] : [];
+  const person = personForAuthor(name);
+  return person?.papers.includes(paper.key) ? [person] : [];
 });
 export const softwareForProject = (id: string) => softwareTools.filter(tool => tool.projects.includes(id));
 export const softwareForPerson = (id: string) => softwareTools.filter(tool =>
@@ -270,8 +275,8 @@ export function getCatalog(): CatalogRecord[] {
       ...(paper.chive ? [{ scheme: 'at-uri' as const, value: paper.chive.uri }] : []),
     ],
     contributors: paper.authors.map(name => {
-      const person = people.find(person => person.name === name && person.papers.includes(paper.key));
-      return { name, role: 'author', record: person ? 'person:' + person.id : undefined };
+      const person = personForAuthor(name);
+      return { name, role: 'author', record: person?.papers.includes(paper.key) ? 'person:' + person.id : undefined };
     }),
     relations: [
       ...projectsForPaper(paper.key).map(project => ({ type: 'productOf' as const, target: 'project:' + project.id })),
@@ -284,14 +289,18 @@ export function getCatalog(): CatalogRecord[] {
     url: absolute(tool.path), description: tool.description, category: tool.kind, license: tool.license,
     languages: tool.languages.map(([name]) => name),
     identifiers: [{ scheme: 'github', value: tool.repo }],
-    links: [...(tool.website ? [{ label: 'Website', url: tool.website }] : []), { label: 'Source code', url: tool.repository }],
+    links: [
+      ...(tool.website ? [{ label: 'Website', url: tool.website }] : []),
+      { label: 'Source code', url: tool.repository },
+      ...(tool.revision ? [{ label: 'Repository revision', url: tool.repository + '/tree/' + tool.revision }] : []),
+    ],
     contributors: softwareCredits(tool).map(credit => ({ name: credit.name, role: credit.role, record: 'person:' + credit.person })),
     relations: [
       ...tool.projects.map(id => ({ type: 'relatedTo' as const, target: 'project:' + id })),
       ...tool.papers.map(key => ({ type: 'relatedTo' as const, target: 'paper:' + key })),
       ...tool.datasets.map(id => ({ type: 'relatedTo' as const, target: 'dataset:' + id })),
     ],
-    provenance: { source: tool.repository, snapshot: tool.revision ? tool.repository + '/tree/' + tool.revision : undefined },
+    provenance: { source: tool.repository },
   }));
   const products: CatalogRecord[] = researchProducts.map(product => ({
     id: product.id, kind: product.kind, title: product.title, url: product.url,
@@ -312,8 +321,14 @@ export function getCatalog(): CatalogRecord[] {
 
 const typeLabels = { person: 'Person', project: 'Project', paper: 'Paper', talk: 'Talk', software: 'Code', dataset: 'Dataset', explorer: 'Explorer' };
 
-export function getSearchItems(): SearchItem[] {
-  const records = getCatalog().filter(record => record.kind !== 'software').map(record => ({
+export const searchRecordFields = [
+  'description', 'abstract', 'category', 'status', 'license', 'topics', 'funding', 'methods',
+  'identifiers', 'contributors', 'role', 'year', 'venue',
+] as const satisfies readonly (keyof CatalogRecord)[];
+type SearchRecord = Pick<CatalogRecord, 'id' | 'kind' | 'title' | 'url' | typeof searchRecordFields[number]>;
+
+export function getSearchItems(catalogue: SearchRecord[]): SearchItem[] {
+  const records = catalogue.filter(record => record.kind !== 'software').map(record => ({
     type: typeLabels[record.kind], title: record.title, url: record.url.replace(labSite, ''),
     description: [record.role, record.contributors?.map(person => person.name).join(', '), record.year, record.venue].filter(Boolean).join(' / ') || record.description,
     keywords: [record.description, record.abstract, record.category, record.status, record.license, record.topics?.join(' '), record.funding?.map(item => [item.name, item.program, item.award].filter(Boolean).join(' ')).join(' '), record.methods?.join(' '), record.identifiers?.map(item => item.value).join(' ')].filter(Boolean).join(' '),

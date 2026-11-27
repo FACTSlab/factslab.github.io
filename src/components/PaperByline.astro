@@ -1,0 +1,9 @@
+---
+import { personForAuthor } from '../lib/lab';
+interface Props { authors: readonly string[] }
+const { authors } = Astro.props;
+---
+{authors.map((name, index) => {
+  const person = personForAuthor(name);
+  return <Fragment>{index > 0 && ', '}{person ? <a href={person.path}>{name}</a> : name}</Fragment>;
+})}
