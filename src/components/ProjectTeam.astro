@@ -1,0 +1,112 @@
+---
+import { labAuthorsFor, peopleFor, type Paper, type Project } from '../lib/lab';
+import type { SoftwareTool } from '../lib/software';
+
+interface Props { project: Project; papers: Paper[]; software: SoftwareTool[] }
+const { project, papers, software } = Astro.props;
+const papersByAuthor = new Map<string, Paper[]>();
+for (const paper of papers) {
+  for (const author of labAuthorsFor(paper)) {
+    const authored = papersByAuthor.get(author.id) ?? [];
+    authored.push(paper);
+    papersByAuthor.set(author.id, authored);
+  }
+}
+const team = peopleFor(project.id).map(person => {
+  const authored = papersByAuthor.get(person.id) ?? [];
+  const paperCount = authored.length + (authored.length === 1 ? ' paper' : ' papers');
+  const repositories = software.flatMap(tool => {
+    const credit = tool.credits.find(credit => credit.person === person.id);
+    return credit ? [{ label: tool.repo, url: tool.repository, detail: credit.role }] : [];
+  });
+  const credits = [
+    {
+      id: 'papers', label: paperCount, description: paperCount + ' coauthored on ' + project.title,
+      links: authored.map(paper => ({ label: paper.title, url: paper.path, detail: paper.year?.toString() })),
+    },
+    {
+      id: 'software', label: 'Software contributor', description: 'Repository contributions on ' + project.title,
+      links: repositories,
+    },
+  ].filter(credit => credit.links.length > 0);
+  return { person, credits };
+});
+---
+{team.length > 0 && <section class="split-section">
+  <h2>Lab team</h2>
+  <div>
+    <ul class="project-team" role="list">
+      {team.map(({ person, credits }) => <li class="project-team-member">
+        <a class="project-team-profile" href={person.path}>
+          {person.image ? <img src={person.image} width="40" height="44" alt="" loading="lazy" />
+            : <span class="project-avatar" aria-hidden="true">{person.name.split(' ').map(name => name[0]).slice(0, 2).join('')}</span>}
+          {person.name}
+        </a>
+        {credits.length > 0 && <div class="project-team-credits">
+          {credits.map(credit => {
+            const id = 'project-credit-' + person.id + '-' + credit.id;
+            return <>
+              <button type="button" data-project-credit={id} aria-haspopup="dialog" aria-controls={id}
+                aria-label={credit.label + ' for ' + person.name}>{credit.label}</button>
+              <dialog id={id} aria-labelledby={id + '-name'} aria-describedby={id + '-description'}>
+                <div class="credit-header">
+                  <div>
+                    <h3 id={id + '-name'}>{person.name}</h3>
+                    <p id={id + '-description'}>{credit.description}</p>
+                  </div>
+                  <form method="dialog"><button class="credit-close" type="submit" autofocus>Close</button></form>
+                </div>
+                <ul class="credit-links" role="list">
+                  {credit.links.map(link => <li class:list={{ 'credit-paper': credit.id === 'papers' }}>
+                    <a href={link.url}>{link.label}</a>
+                    {link.detail && <small>{link.detail}</small>}
+                  </li>)}
+                </ul>
+              </dialog>
+            </>;
+          })}
+        </div>}
+      </li>)}
+    </ul>
+  </div>
+</section>}
+<script>
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const trigger = event.target.closest<HTMLButtonElement>('button[data-project-credit]');
+    if (!trigger) return;
+    const dialog = document.getElementById(trigger.dataset.projectCredit!);
+    if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+  });
+</script>
+<style>
+  .project-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .85rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .project-team-member { position: relative; min-width: 0; min-height: 44px; padding-inline-start: calc(40px + .65rem); }
+  .project-team-profile { display: block; width: fit-content; max-width: 100%; text-decoration: none; overflow-wrap: anywhere; }
+  .project-team-profile:hover { text-decoration: underline; }
+  .project-team-profile img, .project-avatar { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 40px; height: 44px; border-radius: 2px; }
+  .project-team-profile img { object-fit: cover; object-position: center 35%; }
+  .project-avatar { display: grid; place-items: center; background: var(--plate); color: var(--muted); font-size: .8rem; }
+  .project-team-credits { display: flex; flex-wrap: wrap; column-gap: .65rem; }
+  .project-team-credits > button {
+    min-height: 24px; padding: 0; border: 0; background: transparent; color: var(--green); text-align: start;
+    font-size: .79rem; line-height: 1.32; text-decoration: underline; text-underline-offset: .18em;
+  }
+  dialog {
+    width: min(35rem, calc(100% - 2rem)); max-height: min(43rem, calc(100dvh - 2rem));
+    padding: clamp(.9rem, 4vw, 1.5rem); border: 1px solid var(--control-rule); border-radius: 4px;
+    background: var(--paper); color: var(--ink); overflow: hidden;
+  }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: rgb(20 26 22 / .55); }
+  .credit-header { display: flex; justify-content: space-between; align-items: start; gap: .75rem; }
+  .credit-header > div { min-width: 0; }
+  .credit-header h3 { margin: 0; font: 650 clamp(1.12rem, 3.6vw, 1.5rem)/1.2 var(--sans); overflow-wrap: anywhere; }
+  .credit-header p { margin: .3rem 0 0; color: var(--muted); font-size: .9rem; }
+  .credit-close { min-height: 44px; padding: .45rem .65rem; border: 1px solid var(--control-rule); border-radius: 2px; background: var(--plate); font-size: .89rem; }
+  .credit-links { display: grid; flex: 1; gap: .65rem; overflow: auto; overscroll-behavior: contain; margin: .85rem 0 0; padding: .4rem .35rem; list-style: none; }
+  .credit-links a { overflow-wrap: anywhere; }
+  .credit-links small { display: block; margin-block-start: .16rem; color: var(--muted); font-size: .81rem; }
+  .credit-paper { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: baseline; }
+  .credit-paper small { margin: 0; font-variant-numeric: tabular-nums; }
+</style>

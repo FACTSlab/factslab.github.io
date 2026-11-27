@@ -3,11 +3,12 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import PaperRows from '../../components/PaperRows.astro';
 import ProductRows from '../../components/ProductRows.astro';
+import ProjectTeam from '../../components/ProjectTeam.astro';
 import FundingSources from '../../components/FundingSources.astro';
 import { connectionsUrl } from '../../lib/connections';
 import { fundingFor } from '../../lib/funding';
 import { softwareTools } from '../../lib/software';
-import { datasetsFor, labAuthorsFor, labSite, peopleFor, papersFor, projects, projectsFor, softwareForProject, renderMarkdown, getProducts, type Project } from '../../lib/lab';
+import { datasetsFor, labSite, papersFor, projects, projectsFor, softwareForProject, renderMarkdown, getProducts, type Project } from '../../lib/lab';
 export function getStaticPaths() {
   return [
     ...projects.map(project => ({ params: { slug: project.slug }, props: { project } })),
@@ -23,21 +24,6 @@ const products = getProducts(papers);
 const linkedData = products.filter(product => product.kind === 'dataset');
 const datasets = datasetsFor('productOf', 'project:' + project.id);
 const software = softwareForProject(project.id);
-const paperCounts = new Map<string, number>();
-for (const paper of papers) {
-  for (const author of labAuthorsFor(paper)) {
-    paperCounts.set(author.id, (paperCounts.get(author.id) ?? 0) + 1);
-  }
-}
-const softwareContributors = new Set(software.flatMap(tool => tool.credits.map(credit => credit.person)));
-const team = peopleFor(project.id).map(person => {
-  const count = paperCounts.get(person.id) ?? 0;
-  const credit = [
-    count > 0 ? `${count} ${count === 1 ? 'paper' : 'papers'}` : '',
-    softwareContributors.has(person.id) ? 'Software contributor' : '',
-  ].filter(Boolean).join(' · ');
-  return { person, credit };
-});
 const related = projectsFor(project.related);
 const hasConnections = papers.length || datasets.length || linkedData.length || software.length;
 const body = await renderMarkdown(project.text);
@@ -53,13 +39,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject',
     </div>}
   </PageIntro>
   <div class="frame">
-    {team.length > 0 && <section class="split-section"><h2>Lab team</h2><div>
-      <ul class="project-team">{team.map(({ person, credit }) => <li><a href={person.path}>
-        {person.image ? <img src={person.image} width="40" height="44" alt="" loading="lazy" />
-          : <span class="project-avatar" aria-hidden="true">{person.name.split(' ').map(name => name[0]).slice(0, 2).join('')}</span>}
-        <span class="project-team-label">{person.name}{credit && <small>{credit}</small>}</span>
-      </a></li>)}</ul>
-    </div></section>}
+    <ProjectTeam {project} {papers} {software} />
     {papers.length > 0 && <section class="split-section"><h2>Papers</h2><div><PaperRows papers={papers} /></div></section>}
     {(datasets.length > 0 || linkedData.length > 0) && <section class="split-section"><h2>Datasets</h2><div>
       {datasets.length > 0 && <ul class="row-list">{datasets.map(dataset => <li><h3><a class="record-title" href={dataset.url.replace(labSite, '')}>{dataset.title}</a></h3><p>{dataset.description}</p></li>)}</ul>}
@@ -81,13 +61,3 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject',
     </div></section>}
   </div>
 </Base>
-<style>
-  .project-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .85rem 1.5rem; margin: 0; padding: 0; list-style: none; }
-  .project-team a { display: flex; align-items: flex-start; gap: .65rem; height: 100%; min-height: 44px; text-decoration: none; }
-  .project-team a:hover { text-decoration: underline; }
-  .project-team img, .project-avatar { flex: none; width: 40px; height: 44px; border-radius: 2px; }
-  .project-team img { object-fit: cover; object-position: center 35%; }
-  .project-avatar { display: grid; place-items: center; background: var(--plate); color: var(--muted); font-size: .8rem; }
-  .project-team-label { display: flex; flex-direction: column; gap: .125rem; }
-  .project-team small { color: var(--muted); line-height: 1.32; font-size: .79rem; }
-</style>
