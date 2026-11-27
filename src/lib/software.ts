@@ -4,7 +4,7 @@ import snapshot from '../data/software-metadata.json';
 interface SoftwareEntry {
   id: string;
   title: string;
-  kind: 'Application' | 'Library';
+  kind: 'Application' | 'Library' | 'Side project';
   repo: string;
   website?: string;
   description: string;

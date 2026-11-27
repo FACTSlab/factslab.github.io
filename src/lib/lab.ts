@@ -171,7 +171,8 @@ export const labAuthorsFor = (paper: Paper) => paper.authors.flatMap(name => {
   return person ? [person] : [];
 });
 export const softwareForProject = (id: string) => softwareTools.filter(tool => tool.projects.includes(id));
-export const softwareForPerson = (id: string) => softwareTools.filter(tool => tool.credits.some(credit => credit.person === id));
+export const softwareForPerson = (id: string) => softwareTools.filter(tool =>
+  tool.kind !== 'Side project' && tool.credits.some(credit => credit.person === id));
 export const softwareCredits = (tool: SoftwareTool) => tool.credits.map(credit => {
   const person = people.find(item => item.id === credit.person);
   if (!person) throw new Error('Unknown contributor ' + credit.person + ' for ' + tool.title);

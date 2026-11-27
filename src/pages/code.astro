@@ -6,21 +6,22 @@ import RecordFilter from '../components/RecordFilter.astro';
 import { projectsFor, softwareCredits } from '../lib/lab';
 import { softwareTools } from '../lib/software';
 const groups = [
-  { kind: 'Application', title: 'Applications' },
-  { kind: 'Library', title: 'Libraries' },
+  { id: 'application', kind: 'Application', title: 'Applications' },
+  { id: 'library', kind: 'Library', title: 'Libraries' },
+  { id: 'side-project', kind: 'Side project', title: 'Side projects' },
 ] as const;
 ---
 <Base title="Code" activeNav="code" description="Research software from FACTS.lab and collaborators.">
   <PageIntro>
     <h1>Code</h1>
-    <p>Research software from our lab and collaborators.</p>
+    <p>Research software and side projects.</p>
   </PageIntro>
   <div class="frame">
     <CodeNav active="catalogue" />
     <RecordFilter field="Type" options={groups.map(group => group.kind)} subject="software" target="lab-code-results" />
     <div id="lab-code-results" class="software-groups">
-      {groups.map(({ kind, title }) => <section data-filter-section aria-labelledby={kind.toLowerCase() + '-heading'}>
-        <h2 id={kind.toLowerCase() + '-heading'}>{title}</h2>
+      {groups.map(({ id, kind, title }) => <section data-filter-section aria-labelledby={id + '-heading'}>
+        <h2 id={id + '-heading'}>{title}</h2>
         <ul class="software-list">
           {softwareTools.filter(tool => tool.kind === kind).map(tool => {
             const credits = softwareCredits(tool);

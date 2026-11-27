@@ -34,7 +34,8 @@ export function buildConnections(records: CatalogRecord[], site: string): Connec
     const { id, title, kind, year } = record;
     if (kind === 'talk' || kind === 'explorer') return [];
     const url = localUrl(record.url);
-    if (kind === 'software' && !(url.startsWith('/code/') && record.identifiers?.some(identifier => identifier.scheme === 'github'))) return [];
+    if (kind === 'software' && (record.category === 'Side project' || !url.startsWith('/code/') ||
+      !record.identifiers?.some(identifier => identifier.scheme === 'github'))) return [];
     return [{ id, title, kind, url, year }];
   });
   const byNode = new Map(nodes.map(node => [node.id, node]));

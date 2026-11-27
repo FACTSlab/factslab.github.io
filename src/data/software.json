@@ -1,9 +1,7 @@
 [
   {
-    "id": "chive", "title": "Chive", "kind": "Application", "repo": "chive-pub/chive", "website": "https://chive.pub/",
+    "id": "chive", "title": "Chive", "kind": "Side project", "repo": "chive-pub/chive", "website": "https://chive.pub/",
     "description": "A decentralized eprint service on AT Protocol.",
-    "context": "The lab links to eprints by their AT Protocol record identifiers.",
-    "papers": ["white_aspect_2026"],
     "credits": [{"person": "aswhite", "role": "Repository contributor"}]
   },
   {

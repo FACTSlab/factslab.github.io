@@ -13,6 +13,7 @@ export function getStaticPaths() {
 }
 
 const { tool }: { tool: SoftwareTool } = Astro.props;
+const sideProject = tool.kind === 'Side project';
 const record = 'software:' + tool.id;
 const credits = softwareCredits(tool);
 const projects = projectsFor(tool.projects);
@@ -33,11 +34,11 @@ const metadata = {
     <div class="link-row">
       <a href={tool.repository}>Source on GitHub</a>
       {tool.website && <a href={tool.website}>Software website</a>}
-      <a href={connectionsUrl('software:' + tool.id)}>Research connections</a>
+      {!sideProject && <a href={connectionsUrl('software:' + tool.id)}>Research connections</a>}
     </div>
   </PageIntro>
   <div class="frame">
-    {(tool.context || credits.length > 0 || projects.length > 0 || relatedData.length > 0) && <section class="split-section"><h2>At FACTS.lab</h2><div class="prose">
+    {(tool.context || credits.length > 0 || projects.length > 0 || relatedData.length > 0) && <section class="split-section"><h2>{sideProject ? 'Contributors' : 'At FACTS.lab'}</h2><div class="prose">
       {tool.context && <p>{tool.context}</p>}
       {credits.length > 0 && <dl class="metadata">
         {credits.map(credit => <Fragment><dt><a href={credit.path}>{credit.name}</a></dt><dd>{credit.role}</dd></Fragment>)}
