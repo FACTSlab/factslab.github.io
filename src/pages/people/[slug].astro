@@ -20,7 +20,6 @@ const sections = [
 ].filter(section => section.records.length);
 const memberships = profileProjects(person, contributions);
 const affiliation = affiliationFor(person);
-const personalWebsite = person.website?.replace(/\/$/, '') !== affiliation?.source.replace(/\/$/, '') ? person.website : undefined;
 const metadata = {
   '@context': 'https://schema.org', '@type': 'Person', name: person.name,
   jobTitle: affiliation?.role ?? person.position,
@@ -35,14 +34,12 @@ const metadata = {
       <a class="back-link" href="/people/">All people</a>
       <h1>{person.name}</h1>
       {affiliation
-        ? <p class="profile-affiliation">{affiliation.role}{affiliation.organization && <Fragment> · {affiliation.organization}</Fragment>}
-            <a class="affiliation-source" href={affiliation.source} aria-label="Source for current affiliation">Source</a>
-          </p>
+        ? <p>{affiliation.role}{affiliation.organization && <Fragment> · {affiliation.organization}</Fragment>}</p>
         : <p>{person.position ?? person.category}</p>}
       {person.description && <p class="profile-description" set:html={person.description} />}
-      {(memberships.length > 0 || sections.length > 0 || personalWebsite) && <div class="link-row">
+      {(memberships.length > 0 || sections.length > 0 || person.website) && <div class="link-row">
         {(memberships.length > 0 || sections.length > 0) && <a href={connectionsUrl('person:' + person.id)}>Research connections</a>}
-        {personalWebsite && <a href={personalWebsite}>Personal website</a>}
+        {person.website && <a href={person.website}>Personal website</a>}
       </div>}
     </div>
     {person.image && <div class="profile-image"><img class="portrait" width="300" height="360" src={person.image} alt={person.name} /></div>}
@@ -75,7 +72,6 @@ const metadata = {
   </div>
 </Base>
 <style>
-  .profile-affiliation .affiliation-source { font-size: .78em; margin-inline-start: .6em; }
   .profile-records > li { border: 0; padding: 0; }
   .profile-records { display: grid; gap: 1.2rem; }
   .contribution-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .9rem; font-size: .82rem; }
