@@ -14,6 +14,8 @@ people:
     - zulu
     - connotate
     papers:
+    - kriz_multivent-raw_2026
+    - zong_large-scale_2026
     - walden_cross-document_2025
     - cao_cause_2025
     - cao_generating_2024
@@ -111,6 +113,7 @@ people:
     - supermereo
     - cdae
     papers:
+    - kriz_multivent-raw_2026
     - walden_cross-document_2025
     - gantt_event_2024
     - gantt_small_2024
@@ -305,7 +308,8 @@ people:
     image: /assets/images/people/leon-zong.jpg
     projects:
     - zulu
-    papers: null
+    papers:
+    - zong_large-scale_2026
     description: Leon completed his BS in Computational Biology and BA in Computer Science in 2025. While in the FACTS.lab, his research focused on natural language processing tools and methods.
   rchen:
     name: Robert Chen
