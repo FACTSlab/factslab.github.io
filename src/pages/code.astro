@@ -1,35 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
-import { codeConnections, labLibraries } from '../lib/code-libraries';
+import { codeConnections, labApplications, labLibraries } from '../lib/code-libraries';
+const groups = [
+  { title: 'Applications', items: labApplications },
+  { title: 'Libraries', items: labLibraries },
+];
 ---
-<Base title="Code" activeNav="code" description="Reusable software libraries from FACTS.lab and collaborators.">
+<Base title="Code" activeNav="code" description="Research software from FACTS.lab and collaborators.">
   <PageIntro>
     <h1>Code</h1>
-    <p>Open-source libraries, frameworks, and schemas for language research.</p>
+    <p>Open-source software for research.</p>
   </PageIntro>
   <div class="frame">
     <nav class="library-links" aria-label="Explore code">
       <a href={codeConnections()}>Connections</a>
       <a href="https://aaronstevenwhite.io/code/languages/">Languages</a>
-      <a href="https://aaronstevenwhite.io/code/">Full library catalogue</a>
+      <a href="https://aaronstevenwhite.io/code/">Full code catalogue</a>
     </nav>
-    <ul class="library-list">
-      {labLibraries.map(library => <li>
-        <h2><a href={library.path}>{library.title}</a></h2>
-        <p>{library.description}</p>
-      </li>)}
-    </ul>
+    {groups.map(({ title, items }) => <section class="software-group">
+      <h2>{title}</h2>
+      <ul class="software-list">
+        {items.map(item => <li>
+          <h3><a href={item.path}>{item.title}</a></h3>
+          <p>{item.description}</p>
+        </li>)}
+      </ul>
+    </section>)}
   </div>
 </Base>
 <style>
   .library-links { display: flex; gap: .25rem clamp(1rem, 4vw, 2rem); flex-wrap: wrap; margin-block: -.4rem 1.25rem; }
   .library-links a { display: inline-flex; min-height: 44px; align-items: center; font-size: .93rem; }
-  .library-list { display: grid; margin: clamp(1.7rem, 4.4vw, 3.5rem) 0 0; padding: 0; list-style: none; gap: clamp(1.3rem, 3vw, 2.5rem); }
+  .software-group { margin-block-start: clamp(1.8rem, 4vw, 3.25rem); }
+  .software-list { display: grid; margin: 0; padding: 0; list-style: none; gap: clamp(1rem, 2.4vw, 1.85rem); }
   li { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.8fr); align-items: baseline; gap: .4rem clamp(1.4rem, 5vw, 5rem); }
-  h2 { margin: 0; font: 650 clamp(1.15rem, 2vw, 1.45rem)/1.2 var(--sans); }
-  h2 a { text-decoration: none; }
-  h2 a:hover { text-decoration: underline; }
+  h2 { margin: 0 0 .9rem; font: 650 1.3rem/1.2 var(--sans); }
+  h3 { margin: 0; font: 600 clamp(1.04rem, 1.8vw, 1.25rem)/1.2 var(--sans); }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
   p { margin: 0; max-width: var(--measure); }
   @media (max-width: 43rem) { li { grid-template-columns: 1fr; } }
 </style>

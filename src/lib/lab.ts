@@ -5,7 +5,7 @@ import { entries } from 'bibtex-parse';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { webUrl, type CatalogRecord, type Funding, type RecordLink } from './catalog';
 import { aspect, infrastructure } from './research-stack';
-import { codeConnections, labLibraries } from './code-libraries';
+import { codeConnections, labApplications, labLibraries } from './code-libraries';
 import { chiveMetadata, paperMetadata } from './paper-metadata';
 import aspectRecords from '../data/aspect-record-content.json';
 import type { SearchItem } from './site-search';
@@ -219,10 +219,14 @@ export function getCatalog(): CatalogRecord[] {
   }));
   const catalogSoftware: CatalogRecord[] = softwareTools.map(tool => ({
     id: 'software:' + tool.id, kind: 'software', title: tool.title,
-    url: absolute(tool.path), description: tool.description, category: 'Research infrastructure',
+    url: absolute(tool.path), description: tool.description, category: tool.id === 'chive' ? 'Application' : 'Research infrastructure',
     links: [{ label: 'Website', url: tool.website }, { label: 'Source code', url: tool.repository }],
     relations: tool.id === 'layers' ? [{ type: 'relatedTo', target: datasetRecord.id }] : undefined,
   }));
+  for (const app of labApplications.filter(item => item.id !== 'chive')) catalogSoftware.push({
+    id: 'software:' + app.id, kind: 'software', title: app.title, url: app.path, description: app.description, category: 'Application',
+    links: [{ label: 'Source code', url: app.repository }],
+  });
   const products: CatalogRecord[] = researchProducts.map(product => ({
     id: product.id, kind: product.kind, title: product.title, url: product.url,
     relations: [
@@ -246,8 +250,7 @@ export function getSearchItems(): SearchItem[] {
   return [
     ...[['Home', '/'], ['People', '/people/'], ['Research projects', '/projects/'], ['Papers', '/papers/'], ['Code', '/code/'], ['Dataset catalogue', '/data/'], ['Aaron Steven White’s website', 'https://aaronstevenwhite.io/']].map(([title, url]) => ({ type: 'Page', title, url })),
     ...records,
-    ...labLibraries.map(library => ({ type: 'Code', title: library.title, description: library.description, url: library.path })),
-    { type: 'Page', title: 'Chive', description: 'Decentralized eprints on AT Protocol', url: '/code/chive/' },
+    ...[...labLibraries, ...labApplications].map(item => ({ type: 'Code', title: item.title, description: item.description, url: item.path })),
     { type: 'Explorer', title: 'Code connections', url: codeConnections() },
   ];
 }
