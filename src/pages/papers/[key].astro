@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import { papers, people, projects, type Paper } from '../../lib/lab';
-import aspectRecords from '../../data/aspect-record-content.json';
 export function getStaticPaths() { return papers.map(paper => ({ params: { key: paper.key }, props: { paper } })); }
 const { paper }: { paper: Paper } = Astro.props;
 const authors = paper.authors.map(name => ({
@@ -10,7 +9,7 @@ const authors = paper.authors.map(name => ({
 }));
 const related = projects.filter(project => project.papers.includes(paper.key));
 const aspect = paper.key === 'white_aspect_2026';
-const metadata = { '@context': 'https://schema.org', '@type': 'ScholarlyArticle', name: paper.title, author: authors.map(author => ({ '@type': 'Person', name: author.name })), datePublished: paper.year?.toString(), identifier: paper.doi, abstract: paper.abstract, url: new URL(paper.path, Astro.site) };
+const metadata = { '@context': 'https://schema.org', '@type': 'ScholarlyArticle', name: paper.title, author: authors.map(author => ({ '@type': 'Person', name: author.name })), datePublished: paper.date || paper.year?.toString(), identifier: paper.doi, abstract: paper.abstract, url: new URL(paper.path, Astro.site) };
 ---
 <Base title={paper.title} activeNav="papers" description={paper.abstract?.slice(0, 180) || paper.title} structuredData={metadata}>
   <PageIntro>
@@ -28,7 +27,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ScholarlyArticle'
       {paper.chive ? <details class="disclosure">
         <summary>Read the abstract from Chive</summary>
         <p>{paper.abstract}</p>
-        {aspect && <p>Keywords · {aspectRecords.chive.keywords.join(', ')}</p>}
+        {paper.keywords?.length && <p>Keywords · {paper.keywords.join(', ')}</p>}
         <p><a href={paper.chive.web}>Open on Chive</a></p>
       </details> : <p>{paper.abstract}</p>}
     </div></section>}
@@ -44,7 +43,8 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ScholarlyArticle'
       <details class="disclosure">
         <summary>Bibliographic metadata</summary>
         <dl class="metadata">
-          {Object.entries({ DOI: paper.doi, Year: paper.year, Venue: paper.venue, Publisher: paper.bibliographic.publisher, Volume: paper.bibliographic.volume, Issue: paper.bibliographic.issue, Pages: paper.bibliographic.pages, License: paper.license, 'AT URI': paper.chive?.uri }).map(([label, value]) => value && <Fragment><dt>{label}</dt><dd>{value}</dd></Fragment>)}
+          {Object.entries({ DOI: paper.doi, Year: paper.year, 'Publication date': paper.date, Venue: paper.venue, Publisher: paper.bibliographic.publisher, Volume: paper.bibliographic.volume, Issue: paper.bibliographic.issue, Pages: paper.bibliographic.pages, License: paper.license, 'AT URI': paper.chive?.uri }).map(([label, value]) => value && <Fragment><dt>{label}</dt><dd>{value}</dd></Fragment>)}
+          {paper.source && <><dt>Source</dt><dd><a href={paper.source}>DOI registry record</a></dd></>}
         </dl>
       </details>
       {paper.bib && <details class="disclosure">

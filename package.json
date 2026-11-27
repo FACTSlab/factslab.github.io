@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "metadata:refresh": "node --experimental-strip-types scripts/refresh-paper-metadata.mjs",
+    "metadata:check": "node --experimental-strip-types scripts/refresh-paper-metadata.mjs --check",
     "preview": "astro preview"
   },
   "dependencies": {

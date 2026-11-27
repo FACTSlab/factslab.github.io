@@ -3,9 +3,10 @@ import { join } from 'node:path';
 import { load } from 'js-yaml';
 import { entries } from 'bibtex-parse';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import { citeChive, webUrl, type CatalogRecord, type Funding, type RecordLink } from './catalog';
+import { webUrl, type CatalogRecord, type Funding, type RecordLink } from './catalog';
 import { aspect, infrastructure } from './research-stack';
 import { codeConnections, labLibraries } from './code-libraries';
+import { chiveMetadata, paperMetadata } from './paper-metadata';
 import aspectRecords from '../data/aspect-record-content.json';
 import type { SearchItem } from './site-search';
 
@@ -100,24 +101,28 @@ const legacyPapers = [...new Map(configured.map(paper => [paper.bib_key, paper])
   }
   const authors = (entry?.AUTHOR || '').split(/\s+and\s+/i).map(authorName).filter(Boolean);
   const year = Number(entry?.YEAR || paper.bib_key.match(/\d{4}(?!.*\d)/)?.[0]) || undefined;
-  const doi = entry?.DOI?.replace(/^https?:\/\/doi\.org\//i, '');
+  const { doi, publication, source } = paperMetadata(entry?.DOI, paper.links);
   const links = linksFor(paper);
   if (doi && !links.some(link => link.label === 'DOI')) links.push({ label: 'DOI', url: 'https://doi.org/' + doi });
-  const chive = citeChive(paper.chive_uri);
+  const { chive, abstract, keywords } = chiveMetadata(paper.chive_uri);
   return [{
     key: paper.bib_key, path: '/papers/' + paper.bib_key + '/', title, authors, year, doi, bib,
-    bibUrl: bib ? filename : undefined, venue: bibText(entry?.JOURNAL || entry?.BOOKTITLE),
-    abstract: bibText(entry?.ABSTRACT), citation: paper.citation === 'bib' ? undefined : plain(paper.citation),
+    bibUrl: bib ? filename : undefined, venue: bibText(entry?.JOURNAL || entry?.BOOKTITLE) || publication?.venue,
+    date: publication?.date, source, keywords,
+    abstract: abstract || bibText(entry?.ABSTRACT), citation: paper.citation === 'bib' ? undefined : plain(paper.citation),
     license: bibText(entry?.LICENSE), links, chive,
-    bibliographic: { key: paper.bib_key, type: entry?.type, volume: entry?.VOLUME, issue: entry?.NUMBER, pages: bibText(entry?.PAGES)?.replace(/--/g, '–'), publisher: bibText(entry?.PUBLISHER) },
+    bibliographic: { key: paper.bib_key, type: entry?.type, volume: entry?.VOLUME || publication?.volume, issue: entry?.NUMBER || publication?.issue, pages: bibText(entry?.PAGES)?.replace(/--/g, '–') || publication?.pages, publisher: bibText(entry?.PUBLISHER) || publication?.publisher },
   }];
 }).sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 
 export type Paper = typeof legacyPapers[number];
-const aspectEprint = { ...citeChive(aspect.chiveUri)!, cid: aspect.chiveCid, pds: aspect.chivePds };
+const aspectMetadata = chiveMetadata(aspect.chiveUri, { cid: aspect.chiveCid, pds: aspect.chivePds });
+const aspectEprint = aspectMetadata.chive!;
 export const papers: Paper[] = [{
   key: aspectKey, path: '/papers/' + aspectKey + '/', title: aspect.title, authors: [...aspect.authors],
-  year: aspect.year, venue: aspect.venue, doi: undefined, bib: '', bibUrl: undefined, abstract: aspectRecords.chive.abstract,
+  year: aspect.year, venue: aspect.venue, doi: undefined, bib: '', bibUrl: undefined,
+  abstract: aspectMetadata.abstract || aspectRecords.chive.abstract,
+  date: undefined, source: undefined, keywords: aspectMetadata.keywords || aspectRecords.chive.keywords,
   citation: undefined, license: undefined, links: [{ label: 'Source data', url: aspect.source }], chive: aspectEprint,
   bibliographic: { key: aspectKey, type: 'inproceedings', volume: undefined, issue: undefined, pages: undefined, publisher: undefined },
 }, ...legacyPapers];
@@ -198,6 +203,7 @@ export function getCatalog(): CatalogRecord[] {
   const catalogPapers: CatalogRecord[] = papers.map(paper => ({
     id: 'paper:' + paper.key, kind: 'paper', title: paper.title, url: absolute(paper.path),
     description: paper.citation, abstract: paper.abstract, year: paper.year, venue: paper.venue, license: paper.license,
+    date: paper.date, topics: paper.keywords,
     bibliographic: paper.bibliographic, links: paper.links,
     identifiers: [
       { scheme: 'bibtex', value: paper.key },
@@ -209,7 +215,7 @@ export function getCatalog(): CatalogRecord[] {
       return { name, role: 'author', record: person ? 'person:' + person.id : undefined };
     }),
     relations: projects.filter(project => project.papers.includes(paper.key)).map(project => ({ type: 'productOf', target: 'project:' + project.id })),
-    provenance: paper.chive ? { chive: paper.chive } : undefined,
+    provenance: paper.chive || paper.source ? { chive: paper.chive, source: paper.source } : undefined,
   }));
   const catalogSoftware: CatalogRecord[] = softwareTools.map(tool => ({
     id: 'software:' + tool.id, kind: 'software', title: tool.title,
