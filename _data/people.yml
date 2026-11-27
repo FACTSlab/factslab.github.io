@@ -105,8 +105,8 @@ people:
     - vashishtha_fine-grained_2019
     description: Sid's 2024 dissertation focused on extracting information about events from document collections. At the FACTS.lab, he led the <a href="https://github.com/FACTSlab/FAMuS">Frames Across Multiple Sources</a> project and contributed to projects on temporal relation extraction, including <a href="https://decomp.io/projects/time/">UDS-Time</a>.
   wgantt:
-    name: William Gantt Walden
-    website: https://wgantt.github.io/
+    name: Will Walden
+    website: https://wgantt.github.io/personal-website/
     image: /assets/images/people/william-gantt-walden.jpg
     projects:
     - megaattitude
@@ -124,7 +124,7 @@ people:
     - chen_iterative_2023
     - gantt_decomposing_2022
     - gantt_natural_2020
-    description: Will's 2024 dissertation, advised by Aaron Steven White, focused on decomposing and describing event structure. He contributed to Decomp and MegaAttitude during his PhD.
+    description: Will's 2024 dissertation, advised by Aaron Steven White, focused on decomposing and describing event structure. He contributed to Decomp and MegaAttitude during his PhD. His earlier papers appeared under the name William Gantt.
   han:
     name: Hannah An
     website: https://anyhannah.github.io/
@@ -149,7 +149,7 @@ people:
     description: Ben's 2024 dissertation, advised by <a href="https://www.cs.rochester.edu/~schubert/">Len Schubert</a>, focused on plan-based dialogue systems. He contributed to several FACTS.lab projects during his PhD, including MegaAttitude.
   srichter:
     name: Stephanie N. Richter
-    website: http://stephrichter.github.io
+    website: https://stephrichter.github.io/
     image: /assets/images/people/stephanie-richter.jpg
     projects:
     - megaattitude
@@ -158,7 +158,8 @@ people:
     description: While in the FACTS.lab, Stephanie's research focused on statistical models of acceptability, prototypicality, and word sense.
   jvalinsky:
     name: Jack Valinsky
-    website: https://jackvalinsky.com
+    website: https://github.com/jvalinsky
+    websiteLabel: GitHub profile
     image: /assets/images/people/jack-valinsky.jpg
     projects: null
     papers: null
@@ -232,7 +233,7 @@ people:
     description: While in the FACTS.lab, Samantha's research focused on historical, anthropological, socio-economic, and etymological linguistic topics.
   ohai:
     name: Steven Oufan Hai
-    website: https://www.linkedin.com/in/stevenoufanhai/
+    website: https://stevenoufanhai.github.io/
     image: /assets/images/people/steven-hai.jpg
     projects:
     - connotate
@@ -241,6 +242,7 @@ people:
   aimtiaz:
     name: Arsal Imtiaz
     website: https://www.linkedin.com/in/arsalimtiaz/
+    websiteLabel: LinkedIn
     image: /assets/images/people/arsal-imtiaz.jpg
     projects:
     - connotate
@@ -257,6 +259,7 @@ people:
   cnair:
     name: Chandrashekar Nair
     website: https://www.linkedin.com/in/chandrashekar-nair-47a034179/
+    websiteLabel: LinkedIn
     image: /assets/images/people/chandrashekar-nair.jpg
     projects:
     - connotate
@@ -281,7 +284,7 @@ people:
     description: At the FACTS.lab, Weiwei studied document-level information extraction and question answering.
   emoon:
     name: Ellise Moon
-    website: https://eclairemoon.github.io/
+    website: https://ellisemoon.github.io/
     image: /assets/images/people/ellise-moon.jpg
     projects:
     - megaattitude
@@ -301,6 +304,7 @@ people:
   rhamelburg:
     name: Rachel Hamelburg
     website: https://www.linkedin.com/in/rachel-hamelburg/
+    websiteLabel: LinkedIn
     image: /assets/images/people/rachel-hamelburg.jpg
     projects:
     - ellipsis
@@ -325,7 +329,7 @@ people:
     description: While in the FACTS.lab, Robert's research focused on computational phonetics and automatic speech recognition.
   pkuchmiichuk:
     name: Pavlo Kuchmiichuk
-    website: https://www.linkedin.com/in/pkuchmiichuk/
+    website: https://www.cs.rochester.edu/u/pkuchmii/
     image: /assets/images/people/pavlo-kuchmiichuk.jpg
     projects:
     - lofi

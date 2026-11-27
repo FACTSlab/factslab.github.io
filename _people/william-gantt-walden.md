@@ -1,6 +1,6 @@
 ---
 layout: person  
-title: William Gantt Walden
+title: Will Walden
 person_id: wgantt
 category: PhD Alumni 
 position: PhD Alumnus 

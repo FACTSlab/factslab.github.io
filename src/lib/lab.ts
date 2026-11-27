@@ -13,7 +13,7 @@ import aspectRecords from '../data/aspect-record-content.json';
 import type { SearchItem } from './site-search';
 
 export const labSite = 'https://factslab.io';
-type ProfileData = { name?: string; description?: string; image?: string; website?: string; projects?: string[]; papers?: string[] };
+type ProfileData = { name?: string; description?: string; image?: string; website?: string; websiteLabel?: string; projects?: string[]; papers?: string[] };
 type ProfilePage = { person_id: string; title: string; category: string; published?: boolean; order?: number; position?: string; description?: string; image?: string; website?: string };
 type ProjectPage = {
   topics?: string[]; project_id: string; title: string;
@@ -56,6 +56,7 @@ export const people = frontmatter<ProfilePage>('_people').map(({ slug, fields })
     currentAffiliation: alumni[fields.person_id],
     image: publicFile(fields.image?.trim()) || publicFile(info.image?.trim()),
     website: webUrl(info.website || fields.website, labSite),
+    websiteLabel: info.websiteLabel ?? 'Personal website',
     description: info.description || fields.description || '',
     projects: info.projects || [], papers: [...(info.papers || []), ...(fields.person_id === 'aswhite' ? ['white_aspect_2026'] : [])],
   };
@@ -85,7 +86,7 @@ export const projects = frontmatter<ProjectPage>('_projects').map(({ slug, field
     papers: [...(associations[fields.project_id]?.papers || []), ...(fields.project_id === 'supermereo' ? ['white_aspect_2026'] : [])],
   })).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 
-const NAME_ALIASES: Record<string, string> = { 'Aaron White': 'Aaron Steven White', 'Aaron S. White': 'Aaron Steven White', 'William Gantt': 'William Gantt Walden', 'William Walden': 'William Gantt Walden' };
+const NAME_ALIASES: Record<string, string> = { 'Aaron White': 'Aaron Steven White', 'Aaron S. White': 'Aaron Steven White' };
 const authorName = (raw: string) => {
   const pieces = (bibText(raw) || '').split(',').map(part => part.trim());
   const name = pieces.length >= 2 ? pieces.slice(1).concat(pieces[0]).join(' ') : pieces[0];
@@ -146,6 +147,10 @@ export type Project = typeof projects[number];
 const profileNames: Record<string, string> = {
   'Gene Louis Kim': 'Gene Kim',
   'Venkata Subrahmanyan Govindarajan': 'Venkata Govindarajan',
+  'Will Gantt': 'Will Walden',
+  'William Gantt': 'Will Walden',
+  'William Gantt Walden': 'Will Walden',
+  'William Walden': 'Will Walden',
 };
 export const personForAuthor = (name: string) => people.find(person => person.name === (profileNames[name] ?? name));
 
@@ -163,15 +168,16 @@ const datasetReleases = new Map(Object.entries(datasetCredits).map(([url, { titl
     if (!paper) throw new Error('Unknown dataset citation ' + key + ' for ' + url);
     return paper.authors;
   }));
-  const contributors = [...names].map(name => {
+  const credits = new Map([...names].map(name => {
     const person = personForAuthor(name);
-    return {
-      name,
+    const record = person ? 'person:' + person.id : undefined;
+    return [record ?? name, {
+      name: person?.name ?? name,
       role: (person && roles?.[person.id]) || 'Dataset paper coauthor',
-      record: person ? 'person:' + person.id : undefined,
-    };
-  });
-  return [url, { title, contributors, sourceFor }] as const;
+      record,
+    }] as const;
+  }));
+  return [url, { title, contributors: [...credits.values()], sourceFor }] as const;
 }));
 
 export function getProducts(source = papers): ResearchProduct[] {

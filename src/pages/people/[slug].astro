@@ -39,7 +39,7 @@ const metadata = {
       {person.description && <p class="profile-description" set:html={person.description} />}
       {(memberships.length > 0 || sections.length > 0 || person.website) && <div class="link-row">
         {(memberships.length > 0 || sections.length > 0) && <a href={connectionsUrl('person:' + person.id)}>Research connections</a>}
-        {person.website && <a href={person.website}>Personal website</a>}
+        {person.website && <a href={person.website}>{person.websiteLabel}</a>}
       </div>}
     </div>
     {person.image && <div class="profile-image"><img class="portrait" width="300" height="360" src={person.image} alt={person.name} /></div>}
