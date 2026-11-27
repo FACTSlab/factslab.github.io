@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { load } from 'js-yaml';
 import { entries } from 'bibtex-parse';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import { webUrl, type CatalogRecord, type RecordLink } from './catalog';
+import { webUrl, type CatalogRecord, type CurrentAffiliation, type RecordLink } from './catalog';
 import { fundingFor } from './funding';
 import { aspect, multivent } from './research-stack';
 import { connectionsPath } from './connections';
@@ -26,6 +26,7 @@ type BibFields = { key: string; type?: string; [field: string]: string | undefin
 const root = process.cwd();
 const yaml = <T>(filename: string) => load(readFileSync(join(root, filename), 'utf8')) as T;
 const data = yaml<{ people: Record<string, ProfileData> }>('_data/people.yml').people;
+const alumni = yaml<Record<string, CurrentAffiliation>>('_data/alumni-affiliations.yml');
 const associations = yaml<LegacyResearch>('_data/research.yml');
 const nav = yaml<{ nav: { children?: { page_id: string }[] }[] }>('_data/navigation.yml');
 const order = nav.nav.flatMap(entry => (entry.children || []).map(child => child.page_id.toLowerCase()));
@@ -47,17 +48,24 @@ function frontmatter<T extends { published?: boolean }>(dir: string): { slug: st
 
 export const people = frontmatter<ProfilePage>('_people').map(({ slug, fields }) => {
   const info = data[fields.person_id] || {};
+  const status = /Alumni/i.test(fields.category) ? 'alumni' as const : 'current' as const;
   return {
     id: fields.person_id, slug, path: '/people/' + slug + '/', name: info.name || fields.title,
     category: fields.category.replace('Undergrad Alumni', 'Undergraduate Alumni').trim(),
-    status: (/Alumni/i.test(fields.category) ? 'alumni' : 'current') as 'alumni' | 'current',
-    position: fields.position?.trim(), order: fields.order ?? 99,
+    status, position: status === 'current' ? fields.position?.trim() : undefined, order: fields.order ?? 99,
+    currentAffiliation: alumni[fields.person_id],
     image: publicFile(fields.image?.trim()) || publicFile(info.image?.trim()),
     website: webUrl(info.website || fields.website, labSite),
     description: info.description || fields.description || '',
     projects: info.projects || [], papers: [...(info.papers || []), ...(fields.person_id === 'aswhite' ? ['white_aspect_2026'] : [])],
   };
 }).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+
+for (const id of Object.keys(alumni)) {
+  if (!people.some(person => person.id === id && person.status === 'alumni')) {
+    throw new Error('Unknown alumnus in affiliation data: ' + id);
+  }
+}
 
 const summaries: Record<string, string> = {
   cdae: 'Event extraction and argument structure across documents.',
@@ -243,6 +251,7 @@ export function getCatalog(): CatalogRecord[] {
   const catalogPeople: CatalogRecord[] = people.map(person => ({
     id: 'person:' + person.id, kind: 'person', title: person.name, url: absolute(person.path),
     description: plain(person.description), status: person.status, category: person.category, role: person.position,
+    currentAffiliation: person.currentAffiliation,
     links: person.website ? [{ label: 'Website', url: person.website }] : undefined,
     relations: [
       ...projectsFor(person.projects).map(project => ({ type: 'memberOf' as const, target: 'project:' + project.id })),
@@ -323,14 +332,14 @@ const typeLabels = { person: 'Person', project: 'Project', paper: 'Paper', talk:
 
 export const searchRecordFields = [
   'description', 'abstract', 'category', 'status', 'license', 'topics', 'funding', 'methods',
-  'identifiers', 'contributors', 'role', 'year', 'venue',
+  'identifiers', 'contributors', 'role', 'currentAffiliation', 'year', 'venue',
 ] as const satisfies readonly (keyof CatalogRecord)[];
 type SearchRecord = Pick<CatalogRecord, 'id' | 'kind' | 'title' | 'url' | typeof searchRecordFields[number]>;
 
 export function getSearchItems(catalogue: SearchRecord[]): SearchItem[] {
   const records = catalogue.filter(record => record.kind !== 'software').map(record => ({
     type: typeLabels[record.kind], title: record.title, url: record.url.replace(labSite, ''),
-    description: [record.role, record.contributors?.map(person => person.name).join(', '), record.year, record.venue].filter(Boolean).join(' / ') || record.description,
+    description: [record.role, record.currentAffiliation?.role, record.currentAffiliation?.organization, record.contributors?.map(person => person.name).join(', '), record.year, record.venue].filter(Boolean).join(' / ') || record.description,
     keywords: [record.description, record.abstract, record.category, record.status, record.license, record.topics?.join(' '), record.funding?.map(item => [item.name, item.program, item.award].filter(Boolean).join(' ')).join(' '), record.methods?.join(' '), record.identifiers?.map(item => item.value).join(' ')].filter(Boolean).join(' '),
   }));
   return [

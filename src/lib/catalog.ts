@@ -18,6 +18,12 @@ export interface Funding {
   spendingUrl?: string;
 }
 export interface RecordLink { label: string; url: string; mediaType?: string }
+export interface CurrentAffiliation {
+  role: string;
+  organization?: string;
+  source: string;
+  checked: string;
+}
 export interface CatalogRelation { type: 'memberOf' | 'hasMember' | 'hasProduct' | 'productOf' | 'authored' | 'cites' | 'describedBy' | 'sourceOf' | 'exploredBy' | 'relatedTo'; target: string }
 export interface CatalogRecord {
   id: string;
@@ -31,6 +37,7 @@ export interface CatalogRecord {
   venue?: string;
   status?: 'current' | 'alumni' | 'archived' | 'released' | 'in-development';
   role?: string;
+  currentAffiliation?: CurrentAffiliation;
   category?: string;
   license?: string;
   funding?: Funding[];

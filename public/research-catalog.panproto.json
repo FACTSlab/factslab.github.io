@@ -311,6 +311,20 @@
     [
       [
         "root:$defs/record",
+        "root:$defs/record.currentAffiliation"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "currentAffiliation",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.currentAffiliation"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
         "root:$defs/record.date"
       ],
       [
@@ -753,6 +767,62 @@
           "name": "role",
           "src": "root:$defs/record.contributors:items",
           "tgt": "root:$defs/record.contributors:items.role"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.currentAffiliation",
+        "root:$defs/record.currentAffiliation.checked"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "checked",
+          "src": "root:$defs/record.currentAffiliation",
+          "tgt": "root:$defs/record.currentAffiliation.checked"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.currentAffiliation",
+        "root:$defs/record.currentAffiliation.organization"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "organization",
+          "src": "root:$defs/record.currentAffiliation",
+          "tgt": "root:$defs/record.currentAffiliation.organization"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.currentAffiliation",
+        "root:$defs/record.currentAffiliation.role"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "role",
+          "src": "root:$defs/record.currentAffiliation",
+          "tgt": "root:$defs/record.currentAffiliation.role"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.currentAffiliation",
+        "root:$defs/record.currentAffiliation.source"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "source",
+          "src": "root:$defs/record.currentAffiliation",
+          "tgt": "root:$defs/record.currentAffiliation.source"
         }
       ]
     ],
@@ -1365,6 +1435,36 @@
         "value": "uri"
       }
     ],
+    "root:$defs/record.currentAffiliation": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/record.currentAffiliation.checked": [
+      {
+        "sort": "format",
+        "value": "date"
+      }
+    ],
+    "root:$defs/record.currentAffiliation.organization": [
+      {
+        "sort": "minLength",
+        "value": "1"
+      }
+    ],
+    "root:$defs/record.currentAffiliation.role": [
+      {
+        "sort": "minLength",
+        "value": "1"
+      }
+    ],
+    "root:$defs/record.currentAffiliation.source": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
     "root:$defs/record.date": [
       {
         "sort": "format",
@@ -1713,6 +1813,15 @@
     [
       {
         "kind": "prop",
+        "name": "currentAffiliation",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.currentAffiliation"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
         "name": "date",
         "src": "root:$defs/record",
         "tgt": "root:$defs/record.date"
@@ -1995,6 +2104,42 @@
         "name": "role",
         "src": "root:$defs/record.contributors:items",
         "tgt": "root:$defs/record.contributors:items.role"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "checked",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.checked"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "organization",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.organization"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "role",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.role"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "source",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.source"
       },
       "prop"
     ],
@@ -2619,6 +2764,46 @@
         "tgt": "root:$defs/record.contributors:items.role"
       }
     ],
+    "root:$defs/record.currentAffiliation": [
+      {
+        "kind": "prop",
+        "name": "currentAffiliation",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.currentAffiliation"
+      }
+    ],
+    "root:$defs/record.currentAffiliation.checked": [
+      {
+        "kind": "prop",
+        "name": "checked",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.checked"
+      }
+    ],
+    "root:$defs/record.currentAffiliation.organization": [
+      {
+        "kind": "prop",
+        "name": "organization",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.organization"
+      }
+    ],
+    "root:$defs/record.currentAffiliation.role": [
+      {
+        "kind": "prop",
+        "name": "role",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.role"
+      }
+    ],
+    "root:$defs/record.currentAffiliation.source": [
+      {
+        "kind": "prop",
+        "name": "source",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.source"
+      }
+    ],
     "root:$defs/record.date": [
       {
         "kind": "prop",
@@ -3202,6 +3387,12 @@
       },
       {
         "kind": "prop",
+        "name": "currentAffiliation",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.currentAffiliation"
+      },
+      {
+        "kind": "prop",
         "name": "date",
         "src": "root:$defs/record",
         "tgt": "root:$defs/record.date"
@@ -3397,6 +3588,32 @@
         "name": "role",
         "src": "root:$defs/record.contributors:items",
         "tgt": "root:$defs/record.contributors:items.role"
+      }
+    ],
+    "root:$defs/record.currentAffiliation": [
+      {
+        "kind": "prop",
+        "name": "checked",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.checked"
+      },
+      {
+        "kind": "prop",
+        "name": "organization",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.organization"
+      },
+      {
+        "kind": "prop",
+        "name": "role",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.role"
+      },
+      {
+        "kind": "prop",
+        "name": "source",
+        "src": "root:$defs/record.currentAffiliation",
+        "tgt": "root:$defs/record.currentAffiliation.source"
       }
     ],
     "root:$defs/record.funding": [
@@ -3836,6 +4053,31 @@
     },
     "root:$defs/record.contributors:items.role": {
       "id": "root:$defs/record.contributors:items.role",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.currentAffiliation": {
+      "id": "root:$defs/record.currentAffiliation",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.currentAffiliation.checked": {
+      "id": "root:$defs/record.currentAffiliation.checked",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.currentAffiliation.organization": {
+      "id": "root:$defs/record.currentAffiliation.organization",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.currentAffiliation.role": {
+      "id": "root:$defs/record.currentAffiliation.role",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.currentAffiliation.source": {
+      "id": "root:$defs/record.currentAffiliation.source",
       "kind": "string",
       "nsid": null
     },

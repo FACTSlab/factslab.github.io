@@ -61,12 +61,21 @@ export function validatedCatalogue() {
 }
 
 type CoreField = typeof coreFields[number];
-export async function projectCatalogue<const Field extends keyof CatalogRecord>(fields: readonly Field[]) {
+type FieldMapping = Readonly<Record<string, keyof CatalogRecord>>;
+type ProjectedRecord<Fields extends FieldMapping> = Pick<CatalogRecord, CoreField> &
+  { [Key in keyof Fields]?: CatalogRecord[Fields[Key]] };
+
+export function projectCatalogue<const Field extends keyof CatalogRecord>(fields: readonly Field[]) {
+  const mapping = Object.fromEntries(fields.map(field => [field, field])) as { [Key in Field]: Key };
+  return mapCatalogue(mapping) as Promise<Pick<CatalogRecord, Field | CoreField>[]>;
+}
+
+export async function mapCatalogue<const Fields extends FieldMapping>(fields: Fields) {
   const catalogue = await validatedCatalogue();
-  const properties = Object.fromEntries([...coreFields, ...fields].map(field => {
+  const properties = Object.fromEntries([...coreFields.map(field => [field, field] as const), ...Object.entries(fields)].map(([alias, field]) => {
     const property = recordSchema.properties![field];
     if (!property) throw new Error('Unknown catalogue field in projection: ' + field);
-    return [field, property];
+    return [alias, property];
   }));
   const projection = {
     ...fullSchema,
@@ -79,17 +88,27 @@ export async function projectCatalogue<const Field extends keyof CatalogRecord>(
   return withCatalogueSchema((engine, source, handles) => {
     const target = engine.parseSchemaDocument('json-schema', projection);
     handles.push(target);
+    const recordVertex = 'root.records:items';
+    const sourceVertex = (id: string) => id.replace(/^root\.records:items\.([^.:]+)/, (prefix, field: string) =>
+      Object.hasOwn(fields, field) ? recordVertex + '.' + fields[field] : prefix);
     let builder = engine.migration(source, target);
-    for (const id of Object.keys(target.vertices)) builder = builder.map(id, id);
+    for (const id of Object.keys(target.vertices)) builder = builder.map(sourceVertex(id), id);
     const sourceEdges = new Map(source.edges.map(edge => [edgeKey(edge), edge]));
     for (const edge of target.edges) {
-      const original = sourceEdges.get(edgeKey(edge));
+      const original = sourceEdges.get(edgeKey({
+        ...edge,
+        src: sourceVertex(edge.src),
+        tgt: sourceVertex(edge.tgt),
+        name: edge.src === recordVertex && edge.name && Object.hasOwn(fields, edge.name) ? fields[edge.name] : edge.name,
+      }));
       if (!original) throw new Error('Catalogue projection has no source edge for ' + edgeKey(edge));
       builder = builder.mapEdge(original, edge);
     }
     const migration = builder.compile();
     handles.push(migration);
-    const view = migration.liftJson(catalogue, 'root') as { records: Pick<CatalogRecord, Field | CoreField>[] };
+    const view = migration.liftJson(catalogue, 'root') as { records: ProjectedRecord<Fields>[] };
+    const validation = engine.parseJson(target, JSON.stringify(view)).validate();
+    if (!validation.isValid) throw new Error('Invalid research catalogue projection: ' + validation.errors.join(', '));
     return view.records;
   });
 }

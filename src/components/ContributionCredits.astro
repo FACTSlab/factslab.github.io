@@ -30,7 +30,7 @@ const credits = [
         </div>
         <ul class="credit-links" role="list">
           {credit.links.map(link => <li class:list={{ 'credit-paper': credit.id === 'papers' }}>
-            <a href={link.url}>{link.label}</a>
+            <a href={link.repository?.url ?? link.url}>{link.repository?.label ?? link.label}</a>
             {(link.role || link.year) && <small>{[link.role, link.year].filter(Boolean).join(' · ')}</small>}
           </li>)}
         </ul>

@@ -86,6 +86,17 @@
         "role": {
           "type": "string"
         },
+        "currentAffiliation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "source", "checked"],
+          "properties": {
+            "role": { "type": "string", "minLength": 1 },
+            "organization": { "type": "string", "minLength": 1 },
+            "source": { "type": "string", "format": "uri" },
+            "checked": { "type": "string", "format": "date" }
+          }
+        },
         "category": {
           "type": "string"
         },

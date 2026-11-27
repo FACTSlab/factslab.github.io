@@ -1,0 +1,100 @@
+# Each date records when the public source was checked.
+acao:
+  role: PhD Student in Cognition and Perception
+  organization: New York University
+  source: https://caplabnyu.github.io/
+  checked: '2026-11-27'
+aimtiaz:
+  role: Software Engineer
+  organization: Everlaw
+  source: https://www.linkedin.com/in/arsalimtiaz/
+  checked: '2026-11-27'
+amartin:
+  role: PhD Student in Computer Science
+  organization: Johns Hopkins University
+  source: https://alexmartin1722.github.io/assets/pdf/CV.pdf
+  checked: '2026-11-27'
+bkane:
+  role: Research Scientist
+  organization: Openstream.AI
+  source: https://www.linkedin.com/in/bkane2
+  checked: '2026-11-27'
+cjin:
+  role: AI Engineer
+  organization: Vibe
+  source: https://chihshengj.github.io/
+  checked: '2026-11-27'
+emoon:
+  role: PhD Student in Linguistics and Philosophy
+  organization: University of Rochester
+  source: https://www.sas.rochester.edu/phl/people/graduate/index.html
+  checked: '2026-11-27'
+gkim:
+  role: Assistant Professor
+  organization: University of South Florida
+  source: https://cse.usf.edu/~genekim/
+  checked: '2026-11-27'
+han:
+  role: NLP Engineer
+  source: https://anyhannah.github.io/
+  checked: '2026-11-27'
+jgrove:
+  role: Assistant Professor of Linguistics
+  organization: University of Florida
+  source: https://juliangrove.github.io/
+  checked: '2026-11-27'
+lzong:
+  role: Research Assistant
+  organization: University of Pennsylvania
+  source: https://leonzong.com/
+  checked: '2026-11-27'
+ohai:
+  role: PhD Student in Industrial Engineering
+  organization: University of Toronto
+  source: https://www.linkedin.com/in/stevenoufanhai/
+  checked: '2026-11-27'
+pliu:
+  role: Member of Technical Staff
+  organization: Rhoda AI
+  source: https://andypinxinliu.github.io/
+  checked: '2026-11-27'
+rchen:
+  role: Scientific Programmer
+  organization: University of Rochester, Center for Integrated Research Computing
+  source: https://www.linkedin.com/in/robert-chen-86878a202
+  checked: '2026-11-27'
+sedinberg:
+  role: AmeriCorps Member
+  organization: Blatchley Middle School
+  source: https://bms.sitkaschools.org/en-US/staff
+  checked: '2026-11-27'
+svashishtha:
+  role: Software Engineer
+  organization: Google DeepMind
+  source: https://sidvash.com/
+  checked: '2026-11-27'
+vgovindarajan:
+  role: Assistant Professor of Computer Science
+  organization: Ithaca College
+  source: https://www.ithaca.edu/faculty/vgovindarajan
+  checked: '2026-11-27'
+vthikekar:
+  role: Senior IT Analyst, Data Engineering
+  organization: Johnson & Johnson
+  source: https://www.linkedin.com/in/varad-thikekar
+  checked: '2026-11-27'
+wgantt:
+  role: Research Scientist
+  organization: Johns Hopkins University, Human Language Technology Center of Excellence
+  source: https://www.cs.jhu.edu/research/machine-learning-ai-and-data-science/
+  checked: '2026-11-27'
+wgu:
+  role: PhD Student in Computer Science
+  organization: Arizona State University
+  source: https://weiweigu1998.github.io/
+  checked: '2026-11-27'
+zliu:
+  role: PhD Candidate in Linguistics
+  organization: University of Southern California
+  source: https://zhendongliu.com/
+  checked: '2026-11-27'
