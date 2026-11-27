@@ -1,23 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
-import ProductRows from '../components/ProductRows.astro';
-import RecordFilter from '../components/RecordFilter.astro';
-import { getProducts, softwareTools } from '../lib/lab';
-const software = getProducts().filter(product => product.kind === 'software');
+import { codeConnections, labLibraries } from '../lib/code-libraries';
 ---
-<Base title="Code" activeNav="code" description="Research software and code from FACTS.lab.">
+<Base title="Code" activeNav="code" description="Reusable software libraries from FACTS.lab and collaborators.">
   <PageIntro>
     <h1>Code</h1>
-    <p>Research software and implementations linked from FACTS.lab publications.</p>
+    <p>Open-source libraries, frameworks, and schemas for language research.</p>
   </PageIntro>
   <div class="frame">
-    <section class="split-section"><h2>Infrastructure</h2><div>
-      <ul class="row-list">{softwareTools.map(tool => <li><h3><a class="record-title" href={tool.path}>{tool.title}</a></h3><p>{tool.description}</p></li>)}</ul>
-    </div></section>
-    <section class="split-section"><h2>Research code</h2><div>
-      <RecordFilter field="Type" options={['Code']} subject="code" target="software-results" />
-      <div id="software-results"><ProductRows products={software} indexed /></div>
-    </div></section>
+    <nav class="library-links" aria-label="Explore code">
+      <a href={codeConnections()}>Connections</a>
+      <a href="https://aaronstevenwhite.io/code/languages/">Languages</a>
+      <a href="https://aaronstevenwhite.io/code/">Full library catalogue</a>
+    </nav>
+    <ul class="library-list">
+      {labLibraries.map(library => <li>
+        <h2><a href={library.path}>{library.title}</a></h2>
+        <p>{library.description}</p>
+      </li>)}
+    </ul>
   </div>
 </Base>
+<style>
+  .library-links { display: flex; gap: .25rem clamp(1rem, 4vw, 2rem); flex-wrap: wrap; margin-block: -.4rem 1.25rem; }
+  .library-links a { display: inline-flex; min-height: 44px; align-items: center; font-size: .93rem; }
+  .library-list { display: grid; margin: clamp(1.7rem, 4.4vw, 3.5rem) 0 0; padding: 0; list-style: none; gap: clamp(1.3rem, 3vw, 2.5rem); }
+  li { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.8fr); align-items: baseline; gap: .4rem clamp(1.4rem, 5vw, 5rem); }
+  h2 { margin: 0; font: 650 clamp(1.15rem, 2vw, 1.45rem)/1.2 var(--sans); }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; }
+  p { margin: 0; max-width: var(--measure); }
+  @media (max-width: 43rem) { li { grid-template-columns: 1fr; } }
+</style>

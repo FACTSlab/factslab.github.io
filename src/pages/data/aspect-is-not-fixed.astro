@@ -28,7 +28,6 @@ const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: a
         <dl class="metadata">
           {aspectRecords.layers.fields.map(([label, value]) => <Fragment><dt>{label}</dt><dd>{typeof value === 'number' ? value.toLocaleString('en-US') : value}</dd></Fragment>)}
         </dl>
-        <p class="link-row"><a href="https://aaronstevenwhite.io/papers/reading-paths/?node=dataset%3Aaspect-is-not-fixed">Explore connections</a></p>
         <details class="disclosure"><summary>Record identifiers</summary>
         <dl class="metadata">
           <dt>Paper AT URI</dt><dd>{eprint.uri}</dd>

@@ -24,6 +24,8 @@ papers:
 - citation: "bib"
   bib_key: "grove_factivity_2025"
   links:
+  - label: "Analysis code"
+    href: "https://github.com/FACTSlab/grove-white-factivity"
   - label: "pdf"
     href: "https://link.springer.com/article/10.1007/s11050-025-09244-9"
   - label: "doi"
@@ -46,6 +48,8 @@ papers:
 - citation: "bib"
   bib_key: "cao_generating_2024"
   links:
+  - label: "Analysis code"
+    href: "https://github.com/SuperMereo/generating-event-descriptions"
   - label: "pdf"
     href: "https://ling.auf.net/lingbuzz/008208/current.pdf"
   - label: "bib"

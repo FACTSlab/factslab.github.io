@@ -5,6 +5,7 @@ import { entries } from 'bibtex-parse';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { citeChive, webUrl, type CatalogRecord, type Funding, type RecordLink } from './catalog';
 import { aspect, infrastructure } from './research-stack';
+import { codeConnections, labLibraries } from './code-libraries';
 import aspectRecords from '../data/aspect-record-content.json';
 import type { SearchItem } from './site-search';
 
@@ -231,7 +232,7 @@ export function getCatalog(): CatalogRecord[] {
 const typeLabels = { person: 'Person', project: 'Project', paper: 'Paper', talk: 'Talk', software: 'Code', dataset: 'Dataset', explorer: 'Explorer' };
 
 export function getSearchItems(): SearchItem[] {
-  const records = getCatalog().map(record => ({
+  const records = getCatalog().filter(record => record.kind !== 'software').map(record => ({
     type: typeLabels[record.kind], title: record.title, url: record.url.replace(labSite, ''),
     description: [record.role, record.contributors?.map(person => person.name).join(', '), record.year, record.venue].filter(Boolean).join(' / ') || record.description,
     keywords: [record.description, record.abstract, record.category, record.status, record.license, record.topics?.join(' '), record.funding?.map(item => [item.name, item.program, item.award].filter(Boolean).join(' ')).join(' '), record.methods?.join(' '), record.identifiers?.map(item => item.value).join(' ')].filter(Boolean).join(' '),
@@ -239,5 +240,8 @@ export function getSearchItems(): SearchItem[] {
   return [
     ...[['Home', '/'], ['People', '/people/'], ['Research projects', '/projects/'], ['Papers', '/papers/'], ['Code', '/code/'], ['Dataset catalogue', '/data/'], ['Aaron Steven White’s website', 'https://aaronstevenwhite.io/']].map(([title, url]) => ({ type: 'Page', title, url })),
     ...records,
+    ...labLibraries.map(library => ({ type: 'Code', title: library.title, description: library.description, url: library.path })),
+    { type: 'Page', title: 'Chive', description: 'Decentralized eprints on AT Protocol', url: '/code/chive/' },
+    { type: 'Explorer', title: 'Code connections', url: codeConnections() },
   ];
 }
