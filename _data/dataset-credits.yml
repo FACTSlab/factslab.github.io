@@ -1,4 +1,5 @@
 # Match the data links in papers.yml. List the papers cited for the dataset release.
+# sourceFor maps downstream dataset URLs to how they use this dataset.
 http://decomp.io/projects/event-structure/:
   title: UDS Event Structure
   citations: [gantt_decomposing_2022]
@@ -28,23 +29,38 @@ http://megaattitude.io/projects/mega-intensionality/:
 http://megaattitude.io/projects/mega-negraising/:
   title: MegaNegRaising
   citations: [an_lexical_2020]
+  sourceFor:
+    http://megaattitude.io/projects/mega-intensionality/: MegaIntensionality uses MegaNegRaising scores to balance its experimental item lists
 http://megaattitude.io/projects/mega-orientation/:
   title: MegaOrientation
   citations: [moon_source_2020]
 http://megaattitude.io/projects/mega-veridicality/:
   title: MegaVeridicality
   citations: [white_lexicosyntactic_2018, white_role_2018]
+  sourceFor:
+    http://megaattitude.io/projects/mega-intensionality/: MegaIntensionality uses MegaVeridicality scores to balance its experimental item lists
 http://megaattitude.io/projects/mega-acceptability/:
   title: MegaAcceptability
   citations: [white_computational_2016, white_frequency_2020, an_lexical_2020]
+  sourceFor:
+    http://megaattitude.io/projects/mega-veridicality/: MegaVeridicality uses MegaAcceptability judgments to select verbs for its experiments
+    http://megaattitude.io/projects/mega-negraising/: MegaNegRaising uses MegaAcceptability judgments to construct acceptable experimental items
+    http://megaattitude.io/projects/mega-intensionality/: MegaIntensionality uses MegaAcceptability judgments to select experimental predicates
 https://github.com/wgantt/SEAMuS:
   title: SEAMuS
   citations: [walden_cross-document_2025]
 https://github.com/FACTSlab/FAMuS:
   title: FAMuS
   citations: [vashishtha_famus_2024]
+  sourceFor:
+    https://github.com/wgantt/SEAMuS: SEAMuS draws on expert reannotations of FAMuS examples
   roles:
     svashishtha: FAMuS project lead
+https://huggingface.co/datasets/hltcoe/megawika:
+  title: MegaWika
+  citations: [barham_megawika_2023]
+  sourceFor:
+    https://github.com/FACTSlab/FAMuS: FAMuS annotates report and source pairs drawn from MegaWika
 https://github.com/wgantt/eks:
   title: MUCSUM
   citations: [gantt_event_2024]

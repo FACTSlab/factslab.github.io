@@ -38,7 +38,13 @@ const starts = [
         </div>
       </div>
       <div class="connection-plot" id="connection-plot" role="group" aria-label="Interactive research network" data-plot>
-        <svg aria-hidden="true" data-edges></svg>
+        <svg aria-hidden="true" data-edges>
+          <defs>
+            <marker id="dataset-lineage-arrow" viewBox="0 0 8 8" refX="5.5" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M1 1 L6 4 L1 7" />
+            </marker>
+          </defs>
+        </svg>
         <div class="network-nodes" data-marks></div>
         <div class="connection-tooltip" data-connection-tooltip aria-hidden="true" hidden>
           <strong></strong>
@@ -65,15 +71,17 @@ const starts = [
   [data-connections] {
     --document-edge: var(--green);
     --data-edge: #4b6478;
+    --lineage-edge: #614786;
     --software-edge: #92523d;
     --research-edge: #626a5f;
   }
-  :root[data-theme="dark"] [data-connections] { --data-edge: #9db7ce; --software-edge: #e39b7d; --research-edge: #a9b4a6; }
+  :root[data-theme="dark"] [data-connections] { --data-edge: #9db7ce; --lineage-edge: #c5ade8; --software-edge: #e39b7d; --research-edge: #a9b4a6; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) [data-connections] { --data-edge: #9db7ce; --software-edge: #e39b7d; --research-edge: #a9b4a6; }
+    :root:not([data-theme="light"]) [data-connections] { --data-edge: #9db7ce; --lineage-edge: #c5ade8; --software-edge: #e39b7d; --research-edge: #a9b4a6; }
   }
   [data-connections] [data-kind="paper"], .network-node[data-node-kind="paper"] { --edge: var(--document-edge); }
   [data-connections] [data-kind="dataset"], .network-node[data-node-kind="dataset"] { --edge: var(--data-edge); }
+  [data-connections] [data-kind="lineage"] { --edge: var(--lineage-edge); }
   [data-connections] [data-kind="software"], .network-node[data-node-kind="software"] { --edge: var(--software-edge); }
   [data-connections] [data-kind="research"],
   .network-node:is([data-node-kind="person"], [data-node-kind="project"]) { --edge: var(--research-edge); }
@@ -85,16 +93,22 @@ const starts = [
   .connection-filters input { accent-color: var(--edge); margin: 0; }
   .edge-key { inline-size: 1.05rem; border-block-start: 2px solid var(--edge); }
   [data-kind="dataset"] .edge-key { border-block-start-style: dashed; }
+  [data-kind="lineage"] .edge-key { position: relative; }
+  [data-kind="lineage"] .edge-key::after {
+    content: ""; position: absolute; inset-inline-end: 1px; inset-block-start: -.31rem;
+    width: .31rem; height: .31rem; border: solid var(--edge); border-width: 2px 2px 0 0; transform: rotate(45deg);
+  }
   [data-kind="software"] .edge-key { border-block-start-style: dotted; }
   [data-kind="research"] .edge-key { border-block-start-width: 1px; }
   .connection-plot { position: relative; height: clamp(385px, 43vw, 470px); background: var(--plate); border-radius: 3px; }
   .connection-plot > svg, .network-nodes { position: absolute; inset: 0; width: 100%; height: 100%; }
   .connection-plot > svg { pointer-events: none; }
-  .connection-plot line { stroke: var(--edge); stroke-width: 1.45; }
-  .connection-plot line[data-kind="dataset"] { stroke-dasharray: 5 4; }
-  .connection-plot line[data-kind="software"] { stroke-dasharray: 1 4; stroke-linecap: round; }
-  .connection-plot line[data-kind="research"] { stroke-width: 1; }
-  .connection-plot line[data-context] { opacity: .37; }
+  .connection-edge { fill: none; stroke: var(--edge); stroke-width: 1.45; }
+  .connection-edge[data-kind="dataset"] { stroke-dasharray: 5 4; }
+  .connection-edge[data-kind="software"] { stroke-dasharray: 1 4; stroke-linecap: round; }
+  .connection-edge[data-kind="research"] { stroke-width: 1; }
+  .connection-edge[data-kind="lineage"] { stroke-width: 1.8; }
+  #dataset-lineage-arrow path { fill: none; stroke: var(--lineage-edge); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .network-node { position: absolute; transform: translate(-50%, -17px); width: var(--node-width); min-height: 48px; padding: 30px .2rem .15rem; border: 0; border-radius: 2px; background: transparent; text-align: center; }
   .network-node .network-mark { position: absolute; left: 50%; top: 17px; transform: translate(-50%, -50%); width: 13px; height: 13px; border: 2px solid var(--plate); border-radius: 50%; background: var(--edge); }
   .network-node:is([data-node-kind="project"], [data-node-kind="dataset"], [data-node-kind="software"]) .network-mark { border-radius: 2px; }

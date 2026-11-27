@@ -3,6 +3,7 @@ import type { CatalogRecord } from './catalog';
 export const connectionKinds = [
   { id: 'paper', label: 'Papers' },
   { id: 'dataset', label: 'Datasets' },
+  { id: 'lineage', label: 'Dataset lineage' },
   { id: 'software', label: 'Software' },
   { id: 'research', label: 'People and projects' },
 ] as const;
@@ -75,6 +76,9 @@ export function buildConnections(records: CatalogRecord[], site: string): Connec
       }
       if (node.kind === 'dataset' && relation.type === 'describedBy' && target.kind === 'paper') {
         link(node.id, target.id, 'dataset', 'Dataset described in this paper');
+      }
+      if (node.kind === 'dataset' && relation.type === 'sourceOf' && target.kind === 'dataset') {
+        link(node.id, target.id, 'lineage', relation.description || target.title + ' builds on ' + node.title);
       }
       if (node.kind === 'software' && relation.type === 'relatedTo') {
         if (target.kind === 'paper') link(node.id, target.id, 'paper', 'Paper related to this software');

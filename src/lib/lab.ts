@@ -152,11 +152,12 @@ export const personForAuthor = (name: string) => people.find(person => person.na
 export interface ResearchProduct extends Pick<CatalogRecord, 'id' | 'title' | 'url' | 'contributors'> {
   kind: 'dataset' | 'software';
   papers: Paper[];
+  sourceFor?: Record<string, string>;
 }
 
-type DatasetCredit = { title: string; citations: string[]; roles?: Record<string, string> };
+type DatasetCredit = { title: string; citations: string[]; roles?: Record<string, string>; sourceFor?: ResearchProduct['sourceFor'] };
 const datasetCredits = yaml<Record<string, DatasetCredit>>('_data/dataset-credits.yml');
-const datasetReleases = new Map(Object.entries(datasetCredits).map(([url, { title, citations, roles }]) => {
+const datasetReleases = new Map(Object.entries(datasetCredits).map(([url, { title, citations, roles, sourceFor }]) => {
   const names = new Set(citations.flatMap(key => {
     const paper = papers.find(paper => paper.key === key);
     if (!paper) throw new Error('Unknown dataset citation ' + key + ' for ' + url);
@@ -170,7 +171,7 @@ const datasetReleases = new Map(Object.entries(datasetCredits).map(([url, { titl
       record: person ? 'person:' + person.id : undefined,
     };
   });
-  return [url, { title, contributors }] as const;
+  return [url, { title, contributors, sourceFor }] as const;
 }));
 
 export function getProducts(source = papers): ResearchProduct[] {
@@ -317,6 +318,7 @@ export function getCatalog(): CatalogRecord[] {
     contributors: product.contributors,
     relations: [
       ...product.papers.map(paper => ({ type: 'describedBy' as const, target: 'paper:' + paper.key })),
+      ...Object.entries(product.sourceFor ?? {}).map(([url, description]) => ({ type: 'sourceOf' as const, target: 'dataset:' + url, description })),
       ...projects.filter(project => product.papers.some(paper => project.papers.includes(paper.key)))
         .map(project => ({ type: 'productOf' as const, target: 'project:' + project.id })),
     ],

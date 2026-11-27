@@ -24,7 +24,7 @@ export interface CurrentAffiliation {
   source: string;
   checked: string;
 }
-export interface CatalogRelation { type: 'memberOf' | 'hasMember' | 'hasProduct' | 'productOf' | 'authored' | 'cites' | 'describedBy' | 'sourceOf' | 'exploredBy' | 'relatedTo'; target: string }
+export interface CatalogRelation { type: 'memberOf' | 'hasMember' | 'hasProduct' | 'productOf' | 'authored' | 'cites' | 'describedBy' | 'sourceOf' | 'exploredBy' | 'relatedTo'; target: string; description?: string }
 export interface CatalogRecord {
   id: string;
   kind: RecordKind;
@@ -70,9 +70,12 @@ export function webUrl(value: string | undefined | null, base: string): string |
 export function validateCatalogReferences(records: CatalogRecord[]) {
   const byId = new Map(records.map(record => [record.id, record]));
   if (byId.size !== records.length) throw new Error('Research record IDs must be unique');
-  for (const { id, relations, contributors } of records) {
-    for (const { target } of relations || []) {
+  for (const { id, kind, relations, contributors } of records) {
+    for (const { type, target } of relations || []) {
       if (!byId.has(target) && !/^https:\/\//.test(target)) throw new Error(`Unknown research record ${target} linked from ${id}`);
+      if (type === 'sourceOf' && (kind !== 'dataset' || byId.get(target)?.kind !== 'dataset' || id === target)) {
+        throw new Error(`Invalid dataset lineage from ${id} to ${target}`);
+      }
     }
     for (const credit of contributors || []) {
       if (credit.record && byId.get(credit.record)?.kind !== 'person') {

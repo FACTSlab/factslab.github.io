@@ -1291,6 +1291,20 @@
     [
       [
         "root:$defs/record.relations:items",
+        "root:$defs/record.relations:items.description"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "description",
+          "src": "root:$defs/record.relations:items",
+          "tgt": "root:$defs/record.relations:items.description"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.relations:items",
         "root:$defs/record.relations:items.target"
       ],
       [
@@ -1577,6 +1591,12 @@
       {
         "sort": "additionalProperties",
         "value": "false"
+      }
+    ],
+    "root:$defs/record.relations:items.description": [
+      {
+        "sort": "minLength",
+        "value": "1"
       }
     ],
     "root:$defs/record.relations:items.type": [
@@ -2443,6 +2463,15 @@
     [
       {
         "kind": "prop",
+        "name": "description",
+        "src": "root:$defs/record.relations:items",
+        "tgt": "root:$defs/record.relations:items.description"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
         "name": "target",
         "src": "root:$defs/record.relations:items",
         "tgt": "root:$defs/record.relations:items.target"
@@ -3148,6 +3177,14 @@
         "tgt": "root:$defs/record.relations:items"
       }
     ],
+    "root:$defs/record.relations:items.description": [
+      {
+        "kind": "prop",
+        "name": "description",
+        "src": "root:$defs/record.relations:items",
+        "tgt": "root:$defs/record.relations:items.description"
+      }
+    ],
     "root:$defs/record.relations:items.target": [
       {
         "kind": "prop",
@@ -3843,6 +3880,12 @@
     "root:$defs/record.relations:items": [
       {
         "kind": "prop",
+        "name": "description",
+        "src": "root:$defs/record.relations:items",
+        "tgt": "root:$defs/record.relations:items.description"
+      },
+      {
+        "kind": "prop",
         "name": "target",
         "src": "root:$defs/record.relations:items",
         "tgt": "root:$defs/record.relations:items.target"
@@ -4294,6 +4337,11 @@
     "root:$defs/record.relations:items": {
       "id": "root:$defs/record.relations:items",
       "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.relations:items.description": {
+      "id": "root:$defs/record.relations:items.description",
+      "kind": "string",
       "nsid": null
     },
     "root:$defs/record.relations:items.target": {

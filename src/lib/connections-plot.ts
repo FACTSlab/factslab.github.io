@@ -4,7 +4,7 @@ import { createConnectionTooltip } from './connections-tooltip';
 
 type PlotNode = ConnectionNode & Point;
 type NodeMark = { button: HTMLButtonElement; description: HTMLSpanElement; point: Point; opacity: number };
-type EdgeMark = { line: SVGLineElement; opacity: number };
+type EdgeMark = { line: SVGPolylineElement; opacity: number };
 
 const duration = 340;
 const interpolate = (from: number, to: number, t: number) => from + (to - from) * t;
@@ -49,8 +49,10 @@ export function createConnectionPlot(
   }
 
   function addEdge(edge: ConnectionEdge) {
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    line.classList.add('connection-edge');
     line.dataset.kind = edge.kind;
+    if (edge.kind === 'lineage') line.setAttribute('marker-mid', 'url(#dataset-lineage-arrow)');
     svg.append(line);
     const visual = { line, opacity: 0 };
     edgeMarks.set(edge, visual);
@@ -93,10 +95,11 @@ export function createConnectionPlot(
       const to = destination || from;
       return { id, visual, from, to, opacity: visual.opacity, endOpacity: destination ? 1 : 0 };
     });
-    const lines = [...edgeMarks].map(([edge, visual]) => ({
-      edge, visual, opacity: visual.opacity,
-      endOpacity: !visibleEdges.has(edge) ? 0 : visual.line.hasAttribute('data-context') ? .37 : 1,
-    }));
+    const lines = [...edgeMarks].map(([edge, visual]) => {
+      const contextOpacity = edge.kind === 'lineage' ? .72 : .37;
+      const opacity = visual.line.hasAttribute('data-context') ? contextOpacity : 1;
+      return { edge, visual, opacity: visual.opacity, endOpacity: visibleEdges.has(edge) ? opacity : 0 };
+    });
 
     // Give the two markers separate paths when the old center moves into the selected node's former spot.
     const outgoingCenter = moves.find(move => move.id === previousCenter && move.endOpacity);
@@ -141,10 +144,8 @@ export function createConnectionPlot(
         const { point: source } = nodeMarks.get(edge.source)!;
         const { point: target } = nodeMarks.get(edge.target)!;
         visual.opacity = interpolate(opacity, endOpacity, t);
-        visual.line.setAttribute('x1', String(source.x));
-        visual.line.setAttribute('y1', String(source.y));
-        visual.line.setAttribute('x2', String(target.x));
-        visual.line.setAttribute('y2', String(target.y));
+        const midpoint = { x: (source.x + target.x) / 2, y: (source.y + target.y) / 2 };
+        visual.line.setAttribute('points', `${source.x},${source.y} ${midpoint.x},${midpoint.y} ${target.x},${target.y}`);
         visual.line.style.opacity = String(visual.opacity);
       }
       tooltip.update();
