@@ -1,19 +1,21 @@
 import { nodeLabels, type ConnectionEdge, type ConnectionNode } from './connections';
 import type { Point } from './connections-layout';
+import { createConnectionTooltip } from './connections-tooltip';
 
 type PlotNode = ConnectionNode & Point;
-type NodeMark = { button: HTMLButtonElement; point: Point; opacity: number };
+type NodeMark = { button: HTMLButtonElement; description: HTMLSpanElement; point: Point; opacity: number };
 type EdgeMark = { line: SVGLineElement; opacity: number };
 
 const duration = 340;
 const interpolate = (from: number, to: number, t: number) => from + (to - from) * t;
 
 export function createConnectionPlot(
-  svg: SVGSVGElement, marks: HTMLElement, select: (id: string, keyboard: boolean) => void,
+  plot: HTMLElement, svg: SVGSVGElement, marks: HTMLElement, select: (id: string, keyboard: boolean) => void,
 ) {
   const nodeMarks = new Map<string, NodeMark>();
   const edgeMarks = new Map<ConnectionEdge, EdgeMark>();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const tooltip = createConnectionTooltip(plot);
   let frame = 0;
   let centerId: string | undefined;
 
@@ -23,17 +25,25 @@ export function createConnectionPlot(
     button.type = 'button';
     button.dataset.nodeId = node.id;
     button.dataset.nodeKind = node.kind;
-    button.title = node.title;
     const mark = document.createElement('span');
     mark.className = 'network-mark';
     mark.setAttribute('aria-hidden', 'true');
     const caption = document.createElement('span');
     caption.className = 'network-caption';
     caption.textContent = node.title;
-    button.append(mark, caption);
-    button.addEventListener('click', event => select(node.id, event.detail === 0));
+    const description = document.createElement('span');
+    description.hidden = true;
+    description.id = 'connection-description-' + node.id;
+    button.setAttribute('aria-describedby', description.id);
+    button.append(mark, caption, description);
+    tooltip.watch(button);
+    button.addEventListener('click', event => {
+      const keyboard = event.detail === 0;
+      if (!keyboard) tooltip.dismiss();
+      select(node.id, keyboard);
+    });
     marks.append(button);
-    const visual = { button, point: { x: node.x, y: node.y }, opacity: 0 };
+    const visual = { button, description, point: { x: node.x, y: node.y }, opacity: 0 };
     nodeMarks.set(node.id, visual);
     return visual;
   }
@@ -55,13 +65,20 @@ export function createConnectionPlot(
     centerId = nodes[0].id;
     const destinations = new Map(nodes.map(node => [node.id, node]));
     const visibleEdges = new Set(edges);
+    const reasons = new Map<string, string>();
+    for (const edge of edges) {
+      if (edge.source === centerId) reasons.set(edge.target, edge.reason);
+      if (edge.target === centerId) reasons.set(edge.source, edge.reason);
+    }
     svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     marks.style.setProperty('--node-width', nodeWidth + 'px');
     for (const node of nodes) {
-      const { button } = nodeMarks.get(node.id) || addNode(node);
+      const { button, description } = nodeMarks.get(node.id) || addNode(node);
       const selected = node.id === centerId;
       button.toggleAttribute('data-center', selected);
       button.setAttribute('aria-label', node.title + ', ' + nodeLabels[node.kind].toLowerCase() + (selected ? ', centered' : ''));
+      const reason = reasons.get(node.id) || '';
+      description.textContent = selected ? 'Current center' : reason.charAt(0).toUpperCase() + reason.slice(1);
     }
     for (const edge of edges) {
       const { line } = edgeMarks.get(edge) || addEdge(edge);
@@ -130,6 +147,7 @@ export function createConnectionPlot(
         visual.line.setAttribute('y2', String(target.y));
         visual.line.style.opacity = String(visual.opacity);
       }
+      tooltip.update();
     }
 
     const animated = animate && !reducedMotion.matches;

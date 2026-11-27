@@ -38,7 +38,7 @@ export function bindConnections(explorer: HTMLElement) {
   let center = byId.get(fallback)!;
   let arrivedFrom: { node: ConnectionNode; edge: ConnectionEdge } | undefined;
   let lastLayout: { centerId: string; positions: Map<string, Point>; width: number; height: number } | undefined;
-  const drawing = createConnectionPlot(svg, marks, (id, keyboard) => {
+  const drawing = createConnectionPlot(plot, svg, marks, (id, keyboard) => {
     if (id === center.id) {
       details.querySelector('h2')?.focus({ preventScroll: true });
       details.scrollIntoView({ block: 'nearest' });

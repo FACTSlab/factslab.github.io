@@ -38,6 +38,10 @@ const starts = [
       <div class="connection-plot" id="connection-plot" role="group" aria-label="Interactive research network" data-plot>
         <svg aria-hidden="true" data-edges></svg>
         <div class="network-nodes" data-marks></div>
+        <div class="connection-tooltip" data-connection-tooltip aria-hidden="true" hidden>
+          <strong></strong>
+          <span></span>
+        </div>
       </div>
       <div class="connection-footer">
         <p role="status" data-status></p>
@@ -99,6 +103,14 @@ const starts = [
   .network-node[data-center] .network-caption { font-weight: 700; }
   .network-node:hover .network-caption, .network-node:focus-visible .network-caption { text-decoration: underline; }
   .network-caption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; color: var(--ink); background: var(--plate); font-size: .81rem; line-height: 1.22; }
+  .connection-tooltip {
+    position: absolute; z-index: 2; width: max-content; max-width: min(22rem, calc(100% - 16px));
+    padding: .6rem .75rem; border: 1px solid var(--control-rule); border-radius: 3px;
+    color: var(--ink); background: var(--paper); box-shadow: 0 2px 6px rgb(0 0 0 / .08);
+    font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere;
+  }
+  .connection-tooltip strong, .connection-tooltip span { display: block; }
+  .connection-tooltip span { margin-top: .24rem; color: var(--muted); }
   .connection-footer { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1rem; min-height: 39px; }
   .connection-footer p { margin: .55rem 0 0; color: var(--muted); font-size: .85rem; }
   [data-connections] :is(.connection-footer, .connection-details, .network-list-group) button {
