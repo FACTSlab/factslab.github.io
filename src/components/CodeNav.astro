@@ -1,0 +1,17 @@
+---
+interface Props { active: 'catalogue' | 'connections' | 'languages' }
+const { active } = Astro.props;
+const links = [
+  { id: 'catalogue', label: 'Catalogue', path: '/code/' },
+  { id: 'connections', label: 'Connections', path: '/code/connections/' },
+  { id: 'languages', label: 'Languages', path: '/code/languages/' },
+];
+---
+<nav class="code-nav" aria-label="Explore lab software">
+  {links.map(link => <a href={link.path} aria-current={link.id === active ? 'page' : undefined}>{link.label}</a>)}
+</nav>
+<style>
+  .code-nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(1rem, 4vw, 2rem); margin-block: -.4rem 1.15rem; }
+  a { display: inline-flex; align-items: center; min-height: 44px; font-size: .93rem; }
+  a[aria-current="page"] { color: var(--ink); font-weight: 650; text-decoration-color: var(--index-mark); }
+</style>

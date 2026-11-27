@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CodeNav from '../../components/CodeNav.astro';
+import { people, projects, softwareForPerson, softwareForProject } from '../../lib/lab';
+
+const research = projects.map(project => ({ ...project, software: softwareForProject(project.id) })).filter(item => item.software.length);
+const contributors = people.map(person => ({ ...person, software: softwareForPerson(person.id) })).filter(item => item.software.length)
+  .sort((a, b) => a.name.split(' ').at(-1)!.localeCompare(b.name.split(' ').at(-1)!));
+---
+<Base title="Code connections" activeNav="code" description="Connections between lab software, research projects, and people.">
+  <PageIntro>
+    <h1>Code connections</h1>
+    <p>Follow software back to the lab projects and people associated with it.</p>
+  </PageIntro>
+  <div class="frame">
+    <CodeNav active="connections" />
+    <section class="split-section"><h2>Research projects</h2><div>
+      <ul class="row-list">{research.map(item => <li>
+        <h3><a class="record-title" href={item.path}>{item.title}</a></h3>
+        <p class="record-links">{item.software.map(tool => <a href={tool.path}>{tool.title}</a>)}</p>
+      </li>)}</ul>
+    </div></section>
+    <section class="split-section"><h2>Lab contributors</h2><div>
+      <ul class="row-list">{contributors.map(person => <li>
+        <h3><a class="record-title" href={person.path}>{person.name}</a></h3>
+        <p class="record-links">{person.software.map(tool => <a href={tool.path}>{tool.title}</a>)}</p>
+      </li>)}</ul>
+    </div></section>
+  </div>
+</Base>
+<style>
+  .record-links { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+</style>

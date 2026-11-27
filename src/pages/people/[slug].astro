@@ -2,11 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import PaperRows from '../../components/PaperRows.astro';
-import { people, papersFor, projectsFor, plain, type Person } from '../../lib/lab';
+import { people, papersFor, projectsFor, softwareForPerson, plain, type Person } from '../../lib/lab';
 export function getStaticPaths() { return people.map(person => ({ params: { slug: person.slug }, props: { person } })); }
 const { person }: { person: Person } = Astro.props;
 const projects = projectsFor(person.projects);
 const papers = papersFor(person.papers);
+const software = softwareForPerson(person.id);
 const metadata = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.position, url: new URL(person.path, Astro.site), image: person.image ? new URL(person.image, Astro.site) : undefined, sameAs: person.website };
 ---
 <Base title={person.name} activeNav="people" description={plain(person.description)} structuredData={metadata}>
@@ -25,5 +26,11 @@ const metadata = { '@context': 'https://schema.org', '@type': 'Person', name: pe
       <ul class="row-list">{projects.map(project => <li><h3><a class="record-title" href={project.path}>{project.title}</a></h3><p>{project.description}</p></li>)}</ul>
     </div></section>}
     {papers.length > 0 && <section class="split-section"><h2>Papers</h2><div><PaperRows papers={papers} /></div></section>}
+    {software.length > 0 && <section class="split-section"><h2>Software contributions</h2><div>
+      <ul class="row-list">{software.map(tool => <li>
+        <h3><a class="record-title" href={tool.path}>{tool.title}</a></h3>
+        <p>{tool.credits.find(credit => credit.person === person.id)?.role}</p>
+      </li>)}</ul>
+    </div></section>}
   </div>
 </Base>

@@ -10,7 +10,6 @@ const name = 'FACTS.lab';
 const { title = name, description = 'Formal and Computational Semantics lab at the University of Rochester.', activeNav = '', structuredData } = Astro.props;
 const fullTitle = title === name ? name : title + ' | ' + name;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
-const sibling = { href: 'https://aaronstevenwhite.io/', label: 'Aaron White' };
 const links = [
   { href: '/people/', label: 'People', id: 'people' },
   { href: '/projects/', label: 'Research', id: 'projects' },
@@ -46,13 +45,13 @@ const jsonLd = JSON.stringify(structuredData || { '@context': 'https://schema.or
     <ClientRouter />
   </head>
   <body>
-    <SiteMast name={name} active={activeNav} links={links} sibling={sibling} />
+    <SiteMast name={name} active={activeNav} links={links} />
     <main id="main-content" tabindex="-1"><slot /></main>
     <footer class="site-end">
       <div class="frame">
         <a class="wordmark" href="/">{name}</a>
         <nav aria-label="Additional links">
-          <a href={sibling.href}>Aaron Steven White</a>
+          <a href="/people/aaron-steven-white/">Lab director</a>
           <a href="https://repo.factslab.io/">Data repository</a>
           <a href="mailto:facts.lab@rochester.edu">Email</a>
           <a href="/research-catalog.json">Research metadata</a>

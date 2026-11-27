@@ -6,8 +6,8 @@ papers:
     href: "https://arxiv.org/abs/2609.28437"
   - label: "PDF"
     href: "https://arxiv.org/pdf/2609.28437"
-  - label: "Dataset"
-    href: "https://huggingface.co/datasets/hltcoe/multivent-raw"
+  - label: "MultiVENT-Raw dataset"
+    href: "/data/multivent-raw/"
   - label: "Evaluation code"
     href: "https://github.com/hltcoe/multivent-raw"
 

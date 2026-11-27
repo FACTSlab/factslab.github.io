@@ -4,9 +4,8 @@ interface Props {
   name: string;
   active?: string;
   links: { href: string; label: string; id: string }[];
-  sibling: { href: string; label: string };
 }
-const { name, active = '', links, sibling } = Astro.props;
+const { name, active = '', links } = Astro.props;
 ---
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-head">
@@ -16,7 +15,6 @@ const { name, active = '', links, sibling } = Astro.props;
       {links.map(({ href, id, label }) => <a href={href} aria-current={active === id ? 'page' : undefined}>{label}</a>)}
     </nav>
     <div class="site-tools">
-      <a href={sibling.href}>{sibling.label}</a>
       <button type="button" id="search-trigger" aria-haspopup="dialog" aria-controls="site-search" aria-keyshortcuts="Control+k Meta+k">Search</button>
       <button class="theme-toggle" type="button" aria-label="Use dark appearance" title="Change appearance" data-theme-toggle>
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">

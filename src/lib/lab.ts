@@ -4,8 +4,8 @@ import { load } from 'js-yaml';
 import { entries } from 'bibtex-parse';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { webUrl, type CatalogRecord, type Funding, type RecordLink } from './catalog';
-import { aspect, infrastructure } from './research-stack';
-import { codeConnections, labApplications, labLibraries } from './code-libraries';
+import { aspect, multivent } from './research-stack';
+import { softwareTools, type SoftwareTool } from './software';
 import { chiveMetadata, paperMetadata } from './paper-metadata';
 import aspectRecords from '../data/aspect-record-content.json';
 import type { SearchItem } from './site-search';
@@ -13,7 +13,11 @@ import type { SearchItem } from './site-search';
 export const labSite = 'https://factslab.io';
 type ProfileData = { name?: string; description?: string; image?: string; website?: string; projects?: string[]; papers?: string[] };
 type ProfilePage = { person_id: string; title: string; category: string; published?: boolean; order?: number; position?: string; description?: string; image?: string; website?: string };
-type ProjectPage = { topics?: string[]; funding?: Funding[]; project_id: string; title: string; published?: boolean; description?: string; text?: string; website?: string };
+type ProjectPage = {
+  topics?: string[]; funding?: Funding[]; project_id: string; title: string;
+  published?: boolean; description?: string; text?: string; website?: string;
+  collaborators?: RecordLink[]; related_projects?: string[];
+};
 type LegacyPaper = { bib_key: string; citation: string; chive_uri?: string; links?: { label: string; href: string; save?: string }[] };
 type LegacyResearch = Record<string, { papers?: string[] } | null>;
 type BibFields = { key: string; type?: string; [field: string]: string | undefined };
@@ -66,11 +70,10 @@ export const projects = frontmatter<ProjectPage>('_projects').map(({ slug, field
     id: fields.project_id, slug, path: '/projects/' + slug + '/', title: fields.title,
     description: summaries[fields.project_id] || fields.description || '',
     text: fields.text || fields.description || '', website: webUrl(fields.website, labSite),
-    topics: fields.topics, funding: fields.funding, papers: [...(associations[fields.project_id]?.papers || []), ...(fields.project_id === 'supermereo' ? ['white_aspect_2026'] : [])],
+    topics: fields.topics, funding: fields.funding,
+    collaborators: fields.collaborators || [], related: fields.related_projects || [],
+    papers: [...(associations[fields.project_id]?.papers || []), ...(fields.project_id === 'supermereo' ? ['white_aspect_2026'] : [])],
   })).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-
-export const softwareTools = infrastructure.map(tool => ({ ...tool, path: '/code/' + tool.id + '/' }));
-export type SoftwareTool = typeof softwareTools[number];
 
 const NAME_ALIASES: Record<string, string> = { 'Aaron White': 'Aaron Steven White', 'Aaron S. White': 'Aaron Steven White', 'William Gantt': 'William Gantt Walden', 'William Walden': 'William Gantt Walden' };
 const authorName = (raw: string) => {
@@ -136,11 +139,11 @@ export function getProducts(source = papers): ResearchProduct[] {
   const products = new Map<string, ResearchProduct>();
   for (const paper of source) {
     for (const link of paper.links) {
-      if (paper.key === aspectKey && link.url === aspect.source) continue;
+      if ((paper.key === aspectKey && link.url === aspect.source) || link.url === absolute(multivent.path)) continue;
       const label = link.label.toLowerCase();
       const kinds = [
         ...(/\b(data|dataset|corpus)\b/.test(label) ? ['dataset' as const] : []),
-        ...(/\b(code|software)\b/.test(label) ? ['software' as const] : []),
+        ...(/\b(code|software)\b/.test(label) && !/^(analysis|evaluation) code$/.test(label) ? ['software' as const] : []),
       ];
       for (const kind of kinds) {
         const id = kind + ':' + link.url;
@@ -160,6 +163,18 @@ export function getProducts(source = papers): ResearchProduct[] {
 export const papersFor = (keys: string[]) => papers.filter(paper => keys.includes(paper.key));
 export const peopleFor = (key: string) => people.filter(person => person.projects.includes(key));
 export const projectsFor = (keys: string[]) => projects.filter(project => keys.includes(project.id));
+export const projectsForPaper = (key: string) => projects.filter(project => project.papers.includes(key));
+export const labAuthorsFor = (paper: Paper) => paper.authors.flatMap(name => {
+  const person = people.find(item => item.name === name && item.papers.includes(paper.key));
+  return person ? [person] : [];
+});
+export const softwareForProject = (id: string) => softwareTools.filter(tool => tool.projects.includes(id));
+export const softwareForPerson = (id: string) => softwareTools.filter(tool => tool.credits.some(credit => credit.person === id));
+export const softwareCredits = (tool: SoftwareTool) => tool.credits.map(credit => {
+  const person = people.find(item => item.id === credit.person);
+  if (!person) throw new Error('Unknown contributor ' + credit.person + ' for ' + tool.title);
+  return { ...credit, name: person.name, path: person.path };
+});
 
 let processor: ReturnType<typeof createMarkdownProcessor> | undefined;
 export async function renderMarkdown(text: string) {
@@ -177,6 +192,20 @@ export const datasetRecord: CatalogRecord = {
   provenance: { source: aspect.source, chive: aspectEprint, layers: { pds: aspect.pds, handle: aspect.handle, collection: aspect.collection, uri: aspect.corpusUri, cid: aspect.corpusCid }, derivedFrom: [aspect.layersCatalogUri, aspect.layersEprintUri, ...aspect.ontologyRefs] },
 };
 
+const multiventPaper = papers.find(paper => paper.key === multivent.paper)!;
+export const multiventRecord: CatalogRecord = {
+  id: 'dataset:' + multivent.id, kind: 'dataset', title: multivent.title,
+  url: absolute(multivent.path), description: multivent.description, year: multiventPaper.year,
+  status: 'released', methods: multivent.methods,
+  contributors: labAuthorsFor(multiventPaper).map(person => ({ name: person.name, role: 'Benchmark paper coauthor', record: 'person:' + person.id })),
+  relations: [{ type: 'productOf', target: 'project:' + multivent.project }, { type: 'describedBy', target: 'paper:' + multivent.paper }],
+  links: [{ label: 'Dataset on Hugging Face', url: multivent.repository }],
+  provenance: { source: multivent.repository },
+};
+export const datasets = [datasetRecord, multiventRecord];
+export const datasetsFor = (type: 'productOf' | 'describedBy', target: string) =>
+  datasets.filter(dataset => dataset.relations?.some(relation => relation.type === type && relation.target === target));
+
 export function getCatalog(): CatalogRecord[] {
   const researchProducts = getProducts();
   const catalogPeople: CatalogRecord[] = people.map(person => ({
@@ -186,18 +215,21 @@ export function getCatalog(): CatalogRecord[] {
     relations: [
       ...projectsFor(person.projects).map(project => ({ type: 'memberOf' as const, target: 'project:' + project.id })),
       ...papersFor(person.papers).map(paper => ({ type: 'authored' as const, target: 'paper:' + paper.key })),
+      ...softwareForPerson(person.id).map(tool => ({ type: 'relatedTo' as const, target: 'software:' + tool.id })),
     ],
   }));
   const catalogProjects: CatalogRecord[] = projects.map(project => ({
     id: 'project:' + project.id, kind: 'project', title: project.title,
     url: absolute(project.path), description: project.description, topics: project.topics, funding: project.funding,
-    links: project.website ? [{ label: 'Website', url: project.website }] : undefined,
+    links: [...(project.website ? [{ label: 'Website', url: project.website }] : []), ...project.collaborators],
     relations: [
       ...peopleFor(project.id).map(person => ({ type: 'hasMember' as const, target: 'person:' + person.id })),
       ...papersFor(project.papers).map(paper => ({ type: 'hasProduct' as const, target: 'paper:' + paper.key })),
       ...researchProducts.filter(product => product.papers.some(paper => project.papers.includes(paper.key)))
         .map(product => ({ type: 'hasProduct' as const, target: product.id })),
-      ...(project.id === 'supermereo' ? [{ type: 'hasProduct' as const, target: datasetRecord.id }] : []),
+      ...datasetsFor('productOf', 'project:' + project.id).map(dataset => ({ type: 'hasProduct' as const, target: dataset.id })),
+      ...softwareForProject(project.id).map(tool => ({ type: 'relatedTo' as const, target: 'software:' + tool.id })),
+      ...projectsFor(project.related).map(item => ({ type: 'relatedTo' as const, target: 'project:' + item.id })),
     ],
   }));
   const catalogPapers: CatalogRecord[] = papers.map(paper => ({
@@ -214,19 +246,26 @@ export function getCatalog(): CatalogRecord[] {
       const person = people.find(person => person.name === name && person.papers.includes(paper.key));
       return { name, role: 'author', record: person ? 'person:' + person.id : undefined };
     }),
-    relations: projects.filter(project => project.papers.includes(paper.key)).map(project => ({ type: 'productOf', target: 'project:' + project.id })),
+    relations: [
+      ...projectsForPaper(paper.key).map(project => ({ type: 'productOf' as const, target: 'project:' + project.id })),
+      ...datasetsFor('describedBy', 'paper:' + paper.key).map(dataset => ({ type: 'relatedTo' as const, target: dataset.id })),
+    ],
     provenance: paper.chive || paper.source ? { chive: paper.chive, source: paper.source } : undefined,
   }));
   const catalogSoftware: CatalogRecord[] = softwareTools.map(tool => ({
     id: 'software:' + tool.id, kind: 'software', title: tool.title,
-    url: absolute(tool.path), description: tool.description, category: tool.id === 'chive' ? 'Application' : 'Research infrastructure',
-    links: [{ label: 'Website', url: tool.website }, { label: 'Source code', url: tool.repository }],
-    relations: tool.id === 'layers' ? [{ type: 'relatedTo', target: datasetRecord.id }] : undefined,
+    url: absolute(tool.path), description: tool.description, category: tool.kind, license: tool.license,
+    languages: tool.languages.map(([name]) => name),
+    identifiers: [{ scheme: 'github', value: tool.repo }],
+    links: [...(tool.website ? [{ label: 'Website', url: tool.website }] : []), { label: 'Source code', url: tool.repository }],
+    contributors: softwareCredits(tool).map(credit => ({ name: credit.name, role: credit.role, record: 'person:' + credit.person })),
+    relations: [
+      ...tool.projects.map(id => ({ type: 'relatedTo' as const, target: 'project:' + id })),
+      ...tool.papers.map(key => ({ type: 'relatedTo' as const, target: 'paper:' + key })),
+      ...tool.datasets.map(id => ({ type: 'relatedTo' as const, target: 'dataset:' + id })),
+    ],
+    provenance: { source: tool.repository, snapshot: tool.revision ? tool.repository + '/tree/' + tool.revision : undefined },
   }));
-  for (const app of labApplications.filter(item => item.id !== 'chive')) catalogSoftware.push({
-    id: 'software:' + app.id, kind: 'software', title: app.title, url: app.path, description: app.description, category: 'Application',
-    links: [{ label: 'Source code', url: app.repository }],
-  });
   const products: CatalogRecord[] = researchProducts.map(product => ({
     id: product.id, kind: product.kind, title: product.title, url: product.url,
     relations: [
@@ -236,7 +275,7 @@ export function getCatalog(): CatalogRecord[] {
     ],
     provenance: { source: product.url },
   }));
-  return [...catalogPeople, ...catalogProjects, ...catalogPapers, datasetRecord, ...catalogSoftware, ...products];
+  return [...catalogPeople, ...catalogProjects, ...catalogPapers, ...datasets, ...catalogSoftware, ...products];
 }
 
 const typeLabels = { person: 'Person', project: 'Project', paper: 'Paper', talk: 'Talk', software: 'Code', dataset: 'Dataset', explorer: 'Explorer' };
@@ -248,9 +287,13 @@ export function getSearchItems(): SearchItem[] {
     keywords: [record.description, record.abstract, record.category, record.status, record.license, record.topics?.join(' '), record.funding?.map(item => [item.name, item.program, item.award].filter(Boolean).join(' ')).join(' '), record.methods?.join(' '), record.identifiers?.map(item => item.value).join(' ')].filter(Boolean).join(' '),
   }));
   return [
-    ...[['Home', '/'], ['People', '/people/'], ['Research projects', '/projects/'], ['Papers', '/papers/'], ['Code', '/code/'], ['Dataset catalogue', '/data/'], ['Aaron Steven White’s website', 'https://aaronstevenwhite.io/']].map(([title, url]) => ({ type: 'Page', title, url })),
+    ...[['Home', '/'], ['People', '/people/'], ['Research projects', '/projects/'], ['Papers', '/papers/'], ['Code', '/code/'], ['Dataset catalogue', '/data/']].map(([title, url]) => ({ type: 'Page', title, url })),
     ...records,
-    ...[...labLibraries, ...labApplications].map(item => ({ type: 'Code', title: item.title, description: item.description, url: item.path })),
-    { type: 'Explorer', title: 'Code connections', url: codeConnections() },
+    ...softwareTools.map(tool => ({
+      type: 'Code', title: tool.title, description: tool.description, url: tool.path,
+      keywords: [tool.repo, tool.context, ...softwareCredits(tool).map(credit => credit.name), ...projectsFor(tool.projects).map(project => project.title)].filter(Boolean).join(' '),
+    })),
+    { type: 'Explorer', title: 'Code connections', url: '/code/connections/' },
+    { type: 'Explorer', title: 'Software languages', url: '/code/languages/' },
   ];
 }

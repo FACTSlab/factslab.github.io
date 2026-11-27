@@ -1,11 +1,15 @@
 ---
-import type { Paper } from '../lib/lab';
+import { projectsForPaper, type Paper } from '../lib/lab';
 interface Props { papers: Paper[]; indexed?: boolean }
 const { papers, indexed = false } = Astro.props;
 ---
 <ol class="row-list">
-  {papers.map(paper => <li data-record={indexed ? true : undefined} data-kind={String(paper.year || '')} data-text={[paper.title, paper.authors.join(' '), paper.year, paper.venue, paper.doi, paper.abstract].filter(Boolean).join(' ')}>
-    <h3><a class="record-title" href={paper.path}>{paper.title}</a></h3>
-    <p>{[paper.authors.join(', '), paper.year, paper.venue].filter(Boolean).join('. ')}</p>
-  </li>)}
+  {papers.map(paper => {
+    const projects = indexed ? projectsForPaper(paper.key) : [];
+    return <li data-record={indexed ? true : undefined} data-kind={String(paper.year || '')} data-text={[paper.title, paper.authors.join(' '), paper.year, paper.venue, paper.doi, paper.abstract, ...projects.map(project => project.title)].filter(Boolean).join(' ')}>
+      <h3><a class="record-title" href={paper.path}>{paper.title}</a></h3>
+      <p>{[paper.authors.join(', '), paper.year, paper.venue].filter(Boolean).join('. ')}</p>
+      {projects.length > 0 && <p class="row-meta">{projects.map((project, index) => <Fragment>{index > 0 && ', '}<a href={project.path}>{project.title}</a></Fragment>)}</p>}
+    </li>;
+  })}
 </ol>

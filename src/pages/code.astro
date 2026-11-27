@@ -1,44 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
-import { codeConnections, labApplications, labLibraries } from '../lib/code-libraries';
+import CodeNav from '../components/CodeNav.astro';
+import RecordFilter from '../components/RecordFilter.astro';
+import { projectsFor, softwareCredits } from '../lib/lab';
+import { softwareTools } from '../lib/software';
 const groups = [
-  { title: 'Applications', items: labApplications },
-  { title: 'Libraries', items: labLibraries },
-];
+  { kind: 'Application', title: 'Applications' },
+  { kind: 'Library', title: 'Libraries' },
+] as const;
 ---
 <Base title="Code" activeNav="code" description="Research software from FACTS.lab and collaborators.">
   <PageIntro>
     <h1>Code</h1>
-    <p>Open-source software for research.</p>
+    <p>Research software from our lab and collaborators.</p>
   </PageIntro>
   <div class="frame">
-    <nav class="library-links" aria-label="Explore code">
-      <a href={codeConnections()}>Connections</a>
-      <a href="https://aaronstevenwhite.io/code/languages/">Languages</a>
-      <a href="https://aaronstevenwhite.io/code/">Full code catalogue</a>
-    </nav>
-    {groups.map(({ title, items }) => <section class="software-group">
-      <h2>{title}</h2>
-      <ul class="software-list">
-        {items.map(item => <li>
-          <h3><a href={item.path}>{item.title}</a></h3>
-          <p>{item.description}</p>
-        </li>)}
-      </ul>
-    </section>)}
+    <CodeNav active="catalogue" />
+    <RecordFilter field="Type" options={groups.map(group => group.kind)} subject="software" target="lab-code-results" />
+    <div id="lab-code-results" class="software-groups">
+      {groups.map(({ kind, title }) => <section data-filter-section aria-labelledby={kind.toLowerCase() + '-heading'}>
+        <h2 id={kind.toLowerCase() + '-heading'}>{title}</h2>
+        <ul class="software-list">
+          {softwareTools.filter(tool => tool.kind === kind).map(tool => {
+            const credits = softwareCredits(tool);
+            const projects = projectsFor(tool.projects);
+            return <li data-record data-kind={kind} data-text={[tool.title, tool.description, tool.context, tool.repo, ...credits.map(credit => credit.name), ...projects.map(project => project.title), ...tool.languages.map(([name]) => name)].filter(Boolean).join(' ')}>
+              <h3><a href={tool.path}>{tool.title}</a></h3>
+              <div>
+                <p>{tool.description}</p>
+                {credits.length > 0 && <p class="credits">{credits.map((credit, index) => <Fragment>{index > 0 && ', '}<a href={credit.path}>{credit.name}</a></Fragment>)}</p>}
+              </div>
+            </li>;
+          })}
+        </ul>
+      </section>)}
+    </div>
   </div>
 </Base>
 <style>
-  .library-links { display: flex; gap: .25rem clamp(1rem, 4vw, 2rem); flex-wrap: wrap; margin-block: -.4rem 1.25rem; }
-  .library-links a { display: inline-flex; min-height: 44px; align-items: center; font-size: .93rem; }
-  .software-group { margin-block-start: clamp(1.8rem, 4vw, 3.25rem); }
-  .software-list { display: grid; margin: 0; padding: 0; list-style: none; gap: clamp(1rem, 2.4vw, 1.85rem); }
-  li { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.8fr); align-items: baseline; gap: .4rem clamp(1.4rem, 5vw, 5rem); }
-  h2 { margin: 0 0 .9rem; font: 650 1.3rem/1.2 var(--sans); }
-  h3 { margin: 0; font: 600 clamp(1.04rem, 1.8vw, 1.25rem)/1.2 var(--sans); }
+  .software-groups { display: grid; gap: clamp(1.7rem, 4vw, 3.05rem); margin-block-start: 1.6rem; }
+  .software-list { display: grid; margin: 0; padding: 0; list-style: none; gap: clamp(1rem, 2.4vw, 1.65rem); }
+  li { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.8fr); gap: .35rem clamp(1.4rem, 5vw, 5rem); align-items: start; }
+  h2 { margin: 0 0 .85rem; font: 650 1.3rem/1.2 var(--sans); }
+  h3 { margin: .19rem 0 0; font: 600 clamp(1.04rem, 1.8vw, 1.23rem)/1.2 var(--sans); }
   h3 a { text-decoration: none; }
   h3 a:hover { text-decoration: underline; }
   p { margin: 0; max-width: var(--measure); }
+  .credits { margin-block-start: .28rem; color: var(--muted); font-size: .86rem; }
   @media (max-width: 43rem) { li { grid-template-columns: 1fr; } }
 </style>

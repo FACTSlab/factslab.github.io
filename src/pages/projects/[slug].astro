@@ -1,24 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import PeopleGrid from '../../components/PeopleGrid.astro';
 import PaperRows from '../../components/PaperRows.astro';
 import ProductRows from '../../components/ProductRows.astro';
-import { aspect } from '../../lib/research-stack';
-import { codeConnections } from '../../lib/code-libraries';
-import { peopleFor, papersFor, projects, softwareTools, renderMarkdown, getProducts, type Project } from '../../lib/lab';
+import { softwareTools } from '../../lib/software';
+import { datasetsFor, labAuthorsFor, labSite, peopleFor, papersFor, projects, projectsFor, softwareForProject, renderMarkdown, getProducts, type Project } from '../../lib/lab';
 export function getStaticPaths() {
   return [
     ...projects.map(project => ({ params: { slug: project.slug }, props: { project } })),
-    ...softwareTools.map(tool => ({ params: { slug: tool.id }, props: { redirect: tool.path } })),
+    ...softwareTools.filter(tool => ['chive', 'layers', 'panproto'].includes(tool.id))
+      .map(tool => ({ params: { slug: tool.id }, props: { redirect: tool.path } })),
   ];
 }
 const { project, redirect } = Astro.props as { project: Project; redirect?: string };
 if (redirect) return Astro.redirect(redirect, 301);
 const people = peopleFor(project.id);
 const papers = papersFor(project.papers);
+const projectAuthors = new Set(papers.flatMap(paper => labAuthorsFor(paper).map(person => person.id)));
 const products = getProducts(papers);
-const datasets = products.filter(product => product.kind === 'dataset');
+const linkedData = products.filter(product => product.kind === 'dataset');
+const datasets = datasetsFor('productOf', 'project:' + project.id);
+const software = softwareForProject(project.id);
+const related = projectsFor(project.related);
 const body = await renderMarkdown(project.text);
 const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject', name: project.title, description: project.description, url: new URL(project.path, Astro.site), sameAs: project.website };
 ---
@@ -26,18 +29,30 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject',
   <PageIntro>
     <a class="back-link" href="/projects/">All research projects</a>
     <h1>{project.title}</h1><p>{project.description}</p>
-    <div class="link-row">
-      {project.website && <a href={project.website}>Project website</a>}
-      <a href={codeConnections(project.id)}>Explore library connections</a>
-    </div>
+    {project.website && <div class="link-row"><a href={project.website}>External project website</a></div>}
   </PageIntro>
   <div class="frame">
-    {papers.length > 0 && <section class="split-section"><h2>Papers</h2><div><PaperRows papers={papers} /></div></section>}
-    {(project.id === 'supermereo' || datasets.length > 0) && <section class="split-section"><h2>Datasets</h2><div>
-      {project.id === 'supermereo' && <ul class="row-list"><li><h3><a class="record-title" href={'/data/' + aspect.id + '/'}>{aspect.title}</a></h3><p>{aspect.description}</p></li></ul>}
-      {datasets.length > 0 && <ProductRows products={datasets} />}
+    {people.length > 0 && <section class="split-section"><h2>Lab team</h2><div>
+      <ul class="project-team">{people.map(person => <li><a href={person.path}>
+        {person.image ? <img src={person.image} width="40" height="44" alt="" loading="lazy" />
+          : <span class="project-avatar" aria-hidden="true">{person.name.split(' ').map(name => name[0]).slice(0, 2).join('')}</span>}
+        <span class="project-team-label">{person.name}<small>{projectAuthors.has(person.id) ? 'Paper coauthor' : person.position || person.category}</small></span>
+      </a></li>)}</ul>
     </div></section>}
-    {people.length > 0 && <section class="split-section"><h2>Project members</h2><div><PeopleGrid people={people} /></div></section>}
+    {papers.length > 0 && <section class="split-section"><h2>Papers</h2><div><PaperRows papers={papers} /></div></section>}
+    {(datasets.length > 0 || linkedData.length > 0) && <section class="split-section"><h2>Datasets</h2><div>
+      {datasets.length > 0 && <ul class="row-list">{datasets.map(dataset => <li><h3><a class="record-title" href={dataset.url.replace(labSite, '')}>{dataset.title}</a></h3><p>{dataset.description}</p></li>)}</ul>}
+      {linkedData.length > 0 && <ProductRows products={linkedData} />}
+    </div></section>}
+    {software.length > 0 && <section class="split-section"><h2>Software</h2><div>
+      <ul class="row-list">{software.map(tool => <li><h3><a class="record-title" href={tool.path}>{tool.title}</a></h3><p>{tool.description}</p></li>)}</ul>
+    </div></section>}
+    {related.length > 0 && <section class="split-section"><h2>Related research</h2><div>
+      <ul class="row-list">{related.map(item => <li><h3><a class="record-title" href={item.path}>{item.title}</a></h3><p>{item.description}</p></li>)}</ul>
+    </div></section>}
+    {project.collaborators.length > 0 && <section class="split-section"><h2>Collaborating institutions</h2><div>
+      <ul class="row-list">{project.collaborators.map(item => <li><a href={item.url}>{item.label}</a></li>)}</ul>
+    </div></section>}
     {body && <section class="split-section"><h2>About the project</h2><div>
       {(project.topics?.length || project.funding?.length) && <details class="disclosure"><summary>Topics and funding</summary>
         <dl class="metadata">
@@ -52,3 +67,13 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject',
     </div></section>}
   </div>
 </Base>
+<style>
+  .project-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .85rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .project-team a { display: flex; align-items: flex-start; gap: .65rem; height: 100%; min-height: 44px; text-decoration: none; }
+  .project-team a:hover { text-decoration: underline; }
+  .project-team img, .project-avatar { flex: none; width: 40px; height: 44px; border-radius: 2px; }
+  .project-team img { object-fit: cover; object-position: center 35%; }
+  .project-avatar { display: grid; place-items: center; background: var(--plate); color: var(--muted); font-size: .8rem; }
+  .project-team-label { display: flex; flex-direction: column; align-self: stretch; }
+  .project-team small { margin-top: auto; color: var(--muted); line-height: 1.32; font-size: .79rem; }
+</style>

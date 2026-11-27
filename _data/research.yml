@@ -51,6 +51,11 @@ cdae:
   - walden_cross-document_2025
   - gantt_event_2024
   - vashishtha_famus_2024
+multivent:
+  papers:
+  - kriz_multivent-raw_2026
 ellipsis: null
 connotate: null
-zulu: null
+zulu:
+  papers:
+  - zong_large-scale_2026

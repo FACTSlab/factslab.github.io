@@ -27,13 +27,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Refresh paper metadata
+      - name: Refresh lab papers and software metadata
         run: npm run metadata:refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npm run metadata:check
       - name: Check for updated records
         id: changes
         run: |
-          git add -- src/data/paper-metadata.json
+          git add -- src/data/paper-metadata.json src/data/software-metadata.json
           if ! git diff --cached --quiet; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
@@ -46,7 +48,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh paper metadata'
+          git commit -m 'Refresh lab research metadata'
           git push origin "HEAD:$GITHUB_REF"
           git rev-parse HEAD | sed 's/^/revision=/' >> "$GITHUB_OUTPUT"
 

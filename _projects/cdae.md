@@ -15,6 +15,7 @@ funding:
 layout: projects
 title: CDAE
 project_id: cdae
+related_projects: [multivent]
 description: Cross-document information extraction and summarization, synthesizing information about events from multiple source documents.
 text: |
   Understanding event descriptions is a central aspect of language processing, but current approaches focus overwhelmingly on single sentences or documents. Aggregating information about an event across documents can offer a much richer understanding of what happened, who was involved, and how different sources report on the same underlying facts. The Cross-Document Argument Extraction (CDAE) project develops methods and resources for extracting and synthesizing information about events from multiple source documents.

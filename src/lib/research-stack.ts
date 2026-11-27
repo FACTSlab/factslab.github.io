@@ -1,24 +1,3 @@
-export const infrastructure = [
-  {
-    id: 'panproto', title: 'panproto', website: 'https://panproto.dev/',
-    description: 'Schema parsing, migration, and version control.',
-    role: 'The sites use a versioned research catalogue schema that panproto parses into a common schema graph.',
-    repository: 'https://github.com/panproto/panproto',
-  },
-  {
-    id: 'chive', title: 'Chive', website: 'https://chive.pub/',
-    description: 'A decentralized eprint service on AT Protocol.',
-    role: 'An eprint can be identified by its AT URI independently of the web page that displays it.',
-    repository: 'https://github.com/chive-pub/chive',
-  },
-  {
-    id: 'layers', title: 'Layers', website: 'https://layers.pub/',
-    description: 'Composable linguistic annotation records on AT Protocol.',
-    role: 'Dataset entries can point to the publishing account and record collection that feed a read-only explorer.',
-    repository: 'https://github.com/layers-pub/layers',
-  },
-] as const;
-
 export const aspect = {
   id: 'aspect-is-not-fixed',
   title: 'Aspect is not a fixed property of linguistic expressions',
@@ -61,4 +40,19 @@ export const aspect = {
   ontologyRefs: ["at://did:plc:djqu4jesxmvvedg5n4ktewls/pub.layers.ontology.ontology/47dcb8cc2b08556f3f668b41","at://did:plc:aowbms64bhay5uiwj2w6wmy2/pub.layers.ontology.ontology/f108c4ed42756c470d4ff321"],
   languages: ['eng'],
   methods: ['Telicity judgments', 'Durativity judgments', 'Similarity judgments'],
+} as const;
+
+export const multivent = {
+  id: 'multivent-raw',
+  title: 'MultiVENT-Raw',
+  description: 'Multilingual video with relevance judgments and annotated key facts for event-centered retrieval and report generation.',
+  project: 'multivent',
+  paper: 'kriz_multivent-raw_2026',
+  path: '/data/multivent-raw/',
+  repository: 'https://huggingface.co/datasets/hltcoe/multivent-raw',
+  methods: ['Video retrieval', 'Report generation'],
+  videos: 118791,
+  hours: 5353,
+  topics: 130,
+  queries: 222,
 } as const;

@@ -1,0 +1,180 @@
+{
+  "retrieved": "2026-11-27",
+  "repositories": {
+    "chive": {
+      "repo": "chive-pub/chive",
+      "revision": "5bbfc0434e15b2d875410b115b59b10183baeec4",
+      "license": "MIT",
+      "languages": {
+        "CSS": 5566,
+        "Cypher": 4813,
+        "Dockerfile": 7955,
+        "Go Template": 3121,
+        "HTML": 3892,
+        "JavaScript": 42147,
+        "Shell": 43878,
+        "TypeScript": 15536162
+      }
+    },
+    "fovea": {
+      "repo": "parafovea/fovea",
+      "revision": "6ff745ec599d49ed3b7df751e45e78f4730e3e2c",
+      "license": "MIT",
+      "languages": {
+        "CSS": 7830,
+        "Dockerfile": 16779,
+        "HTML": 1640,
+        "JavaScript": 48953,
+        "Makefile": 3904,
+        "PHP": 6362,
+        "PLpgSQL": 4070,
+        "Python": 1741663,
+        "Shell": 6847,
+        "TypeScript": 7384450
+      }
+    },
+    "protolab": {
+      "repo": "panproto/protolab",
+      "revision": "307003d97aa52544a10d8525275c474aec8d8cd5",
+      "license": "MIT",
+      "languages": {
+        "CSS": 1746,
+        "HTML": 10438,
+        "JavaScript": 7225,
+        "Nickel": 4782,
+        "Rust": 532920,
+        "Shell": 655,
+        "TypeScript": 745888
+      }
+    },
+    "fieldwork": {
+      "repo": "idiolect-dev/fieldwork",
+      "revision": "320e7cb8f8ee4d415291c99d4d9c747793ce4d62",
+      "license": "MIT",
+      "languages": {
+        "CSS": 18830,
+        "HTML": 8586,
+        "JavaScript": 443,
+        "Rust": 47741,
+        "Shell": 638,
+        "TypeScript": 497582
+      }
+    },
+    "connotate": {
+      "repo": "connotate/connotate",
+      "revision": "62263b836bc53a86974f1782bd2918b99601f4c8",
+      "languages": {
+        "CSS": 366,
+        "HTML": 5375,
+        "Python": 20690,
+        "SCSS": 40937,
+        "Shell": 2091,
+        "Thrift": 7916,
+        "TypeScript": 303048
+      }
+    },
+    "cospan": {
+      "repo": "cospan-dev/cospan",
+      "revision": "bd7bb2374ad2807d8815254db7dda5d862e61d9f",
+      "license": "AGPL-3.0",
+      "languages": {
+        "CSS": 3582,
+        "Dockerfile": 2186,
+        "HTML": 666,
+        "JavaScript": 169,
+        "Rust": 805991,
+        "Shell": 7316,
+        "Svelte": 265032,
+        "TypeScript": 93797
+      }
+    },
+    "decomp": {
+      "repo": "decompositional-semantics-initiative/decomp",
+      "revision": "973705b0c8f0c82701126ac4d8e1e2186bdcab21",
+      "license": "MIT",
+      "languages": {
+        "Dockerfile": 511,
+        "Python": 875248
+      }
+    },
+    "bead": {
+      "repo": "FACTSlab/bead",
+      "revision": "8af518277e52185a05996e4daec8270e4440988c",
+      "license": "MIT",
+      "languages": {
+        "CSS": 7621,
+        "HTML": 2178,
+        "JavaScript": 57983,
+        "Makefile": 25145,
+        "Python": 5178638,
+        "Shell": 3567,
+        "TypeScript": 220530
+      }
+    },
+    "glazing": {
+      "repo": "FACTSlab/glazing",
+      "revision": "0de2ab072f86feb5bb0ec7214c1730e04d04ae6f",
+      "license": "MIT",
+      "languages": {
+        "Dockerfile": 1097,
+        "Python": 2004212
+      }
+    },
+    "lofi": {
+      "repo": "logical-form-induction/lofi",
+      "revision": "80c5a3be708c98259bb32b5ee44bfb389a0238bb",
+      "license": "MIT",
+      "languages": {
+        "Python": 26509570,
+        "Rust": 1367584
+      }
+    },
+    "pds": {
+      "repo": "probabilistic-dynamic-semantics/pds",
+      "revision": "ff05871be29a296b5aae9441250216f8a77d14fe",
+      "license": "MIT",
+      "languages": {
+        "Haskell": 186385,
+        "Nix": 636
+      }
+    },
+    "lairs": {
+      "repo": "layers-pub/lairs",
+      "revision": "11fd35ff38aaa71b256d3bc3ca1fc5a3dd8a495f",
+      "license": "MIT",
+      "languages": {
+        "Python": 2413711
+      }
+    },
+    "layers": {
+      "repo": "layers-pub/layers",
+      "revision": "528ee1b64dd295a105af3193c9d799fffbbbca74",
+      "license": "CC-BY-SA-4.0",
+      "languages": {
+        "JavaScript": 5576,
+        "Python": 112562,
+        "Rust": 68824
+      }
+    },
+    "panproto": {
+      "repo": "panproto/panproto",
+      "revision": "76375d1eb1d10f5e76645d1a245447b83fb6bb17",
+      "license": "MIT",
+      "languages": {
+        "C++": 204414,
+        "C": 52034,
+        "CSS": 899,
+        "Haskell": 915528,
+        "JavaScript": 15409,
+        "Nickel": 20444,
+        "PLpgSQL": 50732,
+        "Python": 231414,
+        "Rust": 30657026,
+        "Shell": 19297,
+        "Swift": 1752767,
+        "TeX": 83407,
+        "TypeScript": 441898
+      }
+    }
+  }
+}

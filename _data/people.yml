@@ -1,7 +1,7 @@
 people:
   aswhite:
     name: Aaron Steven White
-    website: http://aaronstevenwhite.io
+    website: https://aaronstevenwhite.io/
     image: /assets/images/people/aaron-white.jpg
     projects:
     - megaattitude
@@ -10,6 +10,7 @@ people:
     - lofi
     - pds
     - cdae
+    - multivent
     - ellipsis
     - zulu
     - connotate
@@ -112,6 +113,7 @@ people:
     - decomp
     - supermereo
     - cdae
+    - multivent
     papers:
     - kriz_multivent-raw_2026
     - walden_cross-document_2025
@@ -189,7 +191,9 @@ people:
     image: /assets/images/people/alex-martin.jpg
     projects:
     - cdae
+    - multivent
     papers:
+    - kriz_multivent-raw_2026
     - walden_cross-document_2025
     - vashishtha_famus_2024
     - gantt_event_2024
