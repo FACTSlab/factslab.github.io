@@ -1,5 +1,7 @@
 ---
 import type { ResearchProduct } from '../lib/lab';
+import { fundingFor } from '../lib/funding';
+import FundingSources from './FundingSources.astro';
 interface Props { products: ResearchProduct[]; indexed?: boolean }
 const { products, indexed = false } = Astro.props;
 ---
@@ -11,5 +13,9 @@ const { products, indexed = false } = Astro.props;
       <summary>Related {product.papers.length === 1 ? 'paper' : 'papers'}</summary>
       <ul>{product.papers.map(paper => <li><a href={paper.path}>{paper.title}</a></li>)}</ul>
     </details>
+    {fundingFor(product.id).length > 0 && <details class="disclosure">
+      <summary>Funding</summary>
+      <FundingSources record={product.id} />
+    </details>}
   </li>)}
 </ul>

@@ -1,11 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import FundingSources from '../../components/FundingSources.astro';
 import { connectionsUrl } from '../../lib/connections';
+import { fundingFor } from '../../lib/funding';
 import { aspect } from '../../lib/research-stack';
 import { citeChive } from '../../lib/catalog';
 import aspectRecords from '../../data/aspect-record-content.json';
 const eprint = citeChive(aspect.chiveUri)!;
+const record = 'dataset:' + aspect.id;
 const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: aspect.title, description: aspect.description, creator: aspect.authors.map(name => ({ '@type': 'Person', name })), datePublished: String(aspect.year), license: 'https://creativecommons.org/licenses/by-sa/4.0/', isBasedOn: aspect.source, url: new URL(Astro.url.pathname, Astro.site) };
 ---
 <Base title={aspect.title} activeNav="projects" description={aspect.description} structuredData={metadata}>
@@ -24,6 +27,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: a
         <dt>Language</dt><dd>English</dd>
         <dt>Methods</dt><dd>{aspect.methods.join(', ')}</dd>
         <dt>License</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/">{aspect.license}</a></dd>
+        {fundingFor(record).length > 0 && <><dt>Funding</dt><dd><FundingSources record={record} /></dd></>}
       </dl>
       <details class="disclosure"><summary>Layers record source</summary>
         <dl class="metadata">

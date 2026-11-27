@@ -3,13 +3,6 @@ topics:
   - Event structure
   - Lexical aspect
   - Judgment experiments
-funding:
-  - name: National Science Foundation
-    award: BCS-2040831
-    url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2040831
-  - name: National Science Foundation
-    award: BCS-2040820
-    url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2040820
 layout: projects
 title: SuperMereo
 project_id: supermereo

@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { load } from 'js-yaml';
 import { entries } from 'bibtex-parse';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import { webUrl, type CatalogRecord, type Funding, type RecordLink } from './catalog';
+import { webUrl, type CatalogRecord, type RecordLink } from './catalog';
+import { fundingFor } from './funding';
 import { aspect, multivent } from './research-stack';
 import { connectionsPath } from './connections';
 import { softwareTools, type SoftwareTool } from './software';
@@ -15,7 +16,7 @@ export const labSite = 'https://factslab.io';
 type ProfileData = { name?: string; description?: string; image?: string; website?: string; projects?: string[]; papers?: string[] };
 type ProfilePage = { person_id: string; title: string; category: string; published?: boolean; order?: number; position?: string; description?: string; image?: string; website?: string };
 type ProjectPage = {
-  topics?: string[]; funding?: Funding[]; project_id: string; title: string;
+  topics?: string[]; project_id: string; title: string;
   published?: boolean; description?: string; text?: string; website?: string;
   collaborators?: RecordLink[]; related_projects?: string[];
 };
@@ -71,7 +72,7 @@ export const projects = frontmatter<ProjectPage>('_projects').map(({ slug, field
     id: fields.project_id, slug, path: '/projects/' + slug + '/', title: fields.title,
     description: summaries[fields.project_id] || fields.description || '',
     text: fields.text || fields.description || '', website: webUrl(fields.website, labSite),
-    topics: fields.topics, funding: fields.funding,
+    topics: fields.topics,
     collaborators: fields.collaborators || [], related: fields.related_projects || [],
     papers: [...(associations[fields.project_id]?.papers || []), ...(fields.project_id === 'supermereo' ? ['white_aspect_2026'] : [])],
   })).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
@@ -221,7 +222,7 @@ export function getCatalog(): CatalogRecord[] {
   }));
   const catalogProjects: CatalogRecord[] = projects.map(project => ({
     id: 'project:' + project.id, kind: 'project', title: project.title,
-    url: absolute(project.path), description: project.description, topics: project.topics, funding: project.funding,
+    url: absolute(project.path), description: project.description, topics: project.topics,
     links: [...(project.website ? [{ label: 'Website', url: project.website }] : []), ...project.collaborators],
     relations: [
       ...peopleFor(project.id).map(person => ({ type: 'hasMember' as const, target: 'person:' + person.id })),
@@ -276,7 +277,11 @@ export function getCatalog(): CatalogRecord[] {
     ],
     provenance: { source: product.url },
   }));
-  return [...catalogPeople, ...catalogProjects, ...catalogPapers, ...datasets, ...catalogSoftware, ...products];
+  return [...catalogPeople, ...catalogProjects, ...catalogPapers, ...datasets, ...catalogSoftware, ...products]
+    .map(record => {
+      const funding = fundingFor(record.id);
+      return funding.length ? { ...record, funding } : record;
+    });
 }
 
 const typeLabels = { person: 'Person', project: 'Project', paper: 'Paper', talk: 'Talk', software: 'Code', dataset: 'Dataset', explorer: 'Explorer' };

@@ -1,10 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import FundingSources from '../../components/FundingSources.astro';
 import { connectionsUrl } from '../../lib/connections';
+import { fundingFor } from '../../lib/funding';
 import { datasetsFor, labAuthorsFor, labSite, papers, projectsForPaper, type Paper } from '../../lib/lab';
 export function getStaticPaths() { return papers.map(paper => ({ params: { key: paper.key }, props: { paper } })); }
 const { paper }: { paper: Paper } = Astro.props;
+const record = 'paper:' + paper.key;
 const authors = labAuthorsFor(paper);
 const related = projectsForPaper(paper.key);
 const datasets = datasetsFor('describedBy', 'paper:' + paper.key);
@@ -39,6 +42,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ScholarlyArticle'
         <p><a href={paper.chive.web}>Open on Chive</a></p>
       </details> : <p>{paper.abstract}</p>}
     </div></section>}
+    {fundingFor(record).length > 0 && <section class="split-section"><h2>Funding</h2><div><FundingSources record={record} /></div></section>}
     <section class="split-section"><h2>Citation</h2><div>
       <details class="disclosure">
         <summary>Bibliographic metadata</summary>

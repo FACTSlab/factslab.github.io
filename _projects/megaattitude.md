@@ -3,13 +3,6 @@ topics:
   - Clause selection
   - Attitude predicates
   - Lexical inference
-funding:
-  - name: National Science Foundation
-    award: BCS-1748969
-    url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=1748969
-  - name: National Science Foundation
-    award: BCS-1749025
-    url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=1749025
 layout: projects
 title: MegaAttitude
 project_id: megaattitude

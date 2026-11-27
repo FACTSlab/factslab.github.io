@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import PaperRows from '../../components/PaperRows.astro';
+import FundingSources from '../../components/FundingSources.astro';
 import { connectionsUrl } from '../../lib/connections';
+import { fundingFor } from '../../lib/funding';
 import { datasets, labSite, papersFor, projectsFor, softwareCredits } from '../../lib/lab';
 import { softwareTools, type SoftwareTool } from '../../lib/software';
 
@@ -11,6 +13,7 @@ export function getStaticPaths() {
 }
 
 const { tool }: { tool: SoftwareTool } = Astro.props;
+const record = 'software:' + tool.id;
 const credits = softwareCredits(tool);
 const projects = projectsFor(tool.projects);
 const papers = papersFor(tool.papers);
@@ -45,6 +48,7 @@ const metadata = {
       </div>}
     </div></section>}
     {papers.length > 0 && <section class="split-section"><h2>Related papers</h2><div><PaperRows papers={papers} /></div></section>}
+    {fundingFor(record).length > 0 && <section class="split-section"><h2>Funding</h2><div><FundingSources record={record} /></div></section>}
     {(tool.languages.length > 0 || tool.license) && <section class="split-section"><h2>Repository</h2><div>
       {tool.license && <p>License <strong>{tool.license}</strong></p>}
       {total > 0 && <dl class="metadata">

@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import PaperRows from '../../components/PaperRows.astro';
 import ProductRows from '../../components/ProductRows.astro';
+import FundingSources from '../../components/FundingSources.astro';
 import { connectionsUrl } from '../../lib/connections';
+import { fundingFor } from '../../lib/funding';
 import { softwareTools } from '../../lib/software';
 import { datasetsFor, labAuthorsFor, labSite, peopleFor, papersFor, projects, projectsFor, softwareForProject, renderMarkdown, getProducts, type Project } from '../../lib/lab';
 export function getStaticPaths() {
@@ -15,6 +17,7 @@ export function getStaticPaths() {
 }
 const { project, redirect } = Astro.props as { project: Project; redirect?: string };
 if (redirect) return Astro.redirect(redirect, 301);
+const record = 'project:' + project.id;
 const people = peopleFor(project.id);
 const papers = papersFor(project.papers);
 const projectAuthors = new Set(papers.flatMap(paper => labAuthorsFor(paper).map(person => person.id)));
@@ -58,16 +61,9 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject',
     {project.collaborators.length > 0 && <section class="split-section"><h2>Collaborating institutions</h2><div>
       <ul class="row-list">{project.collaborators.map(item => <li><a href={item.url}>{item.label}</a></li>)}</ul>
     </div></section>}
+    {fundingFor(record).length > 0 && <section class="split-section"><h2>Funding</h2><div><FundingSources record={record} showDetails /></div></section>}
     {body && <section class="split-section"><h2>About the project</h2><div>
-      {(project.topics?.length || project.funding?.length) && <details class="disclosure"><summary>Topics and funding</summary>
-        <dl class="metadata">
-          {project.topics?.length && <Fragment><dt>Topics</dt><dd>{project.topics.join(', ')}</dd></Fragment>}
-          {project.funding?.length && <Fragment><dt>Funding</dt><dd><ul class="metadata-list">{project.funding.map(item => {
-            const label = [item.name, item.program, item.award].filter(Boolean).join(' / ');
-            return <li>{item.url ? <a href={item.url}>{label}</a> : label}</li>;
-          })}</ul></dd></Fragment>}
-        </dl>
-      </details>}
+      {project.topics?.length && <details class="disclosure"><summary>Topics</summary><p>{project.topics.join(', ')}</p></details>}
       <details class="disclosure"><summary>Full project description</summary><div class="prose" set:html={body} /></details>
     </div></section>}
   </div>
