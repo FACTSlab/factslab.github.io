@@ -1,9 +1,8 @@
 ---
-interface Props { active: 'catalogue' | 'connections' | 'languages' }
+interface Props { active: 'catalogue' | 'languages' }
 const { active } = Astro.props;
 const links = [
   { id: 'catalogue', label: 'Catalogue', path: '/code/' },
-  { id: 'connections', label: 'Connections', path: '/code/connections/' },
   { id: 'languages', label: 'Languages', path: '/code/languages/' },
 ];
 ---

@@ -1,10 +1,5 @@
-import {
-  connectionKinds, type ConnectionEdge, type ConnectionGraph, type ConnectionKind,
-  type ConnectionOutput, type ConnectionRoot,
-} from './connections';
-
-const pageSize = 3;
-const kindLabels = { person: 'Lab member or alum', project: 'Research project', paper: 'Paper', dataset: 'Dataset', software: 'Software' };
+import { connectionKinds, nodeLabels, otherEnd, type ConnectionEdge, type ConnectionGraph, type ConnectionNode } from './connections';
+import { layoutConnections } from './connections-layout';
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') {
   const node = document.createElement(tag);
@@ -13,220 +8,195 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', 
   return node;
 }
 
-function recordLink(url: string, label: string) {
-  const link = element('a', '', label);
-  link.href = url;
-  return link;
-}
+const recordActions = {
+  person: 'Open lab profile',
+  project: 'Open project',
+  paper: 'Open paper',
+  dataset: 'Open dataset record',
+  software: 'Open software record',
+};
 
 export function bindConnections(explorer: HTMLElement) {
-  const { roots, outputs, edges }: ConnectionGraph = JSON.parse(explorer.querySelector('[data-graph]')!.textContent!);
-  const byRoot = new Map(roots.map(root => [root.id, root]));
-  const byOutput = new Map(outputs.map(output => [output.id, output]));
+  const { nodes, edges }: ConnectionGraph = JSON.parse(explorer.querySelector('[data-graph]')!.textContent!);
+  const byId = new Map(nodes.map(node => [node.id, node]));
+  const adjacency = new Map(nodes.map(node => [node.id, [] as ConnectionEdge[]]));
+  for (const edge of edges) {
+    adjacency.get(edge.source)!.push(edge);
+    adjacency.get(edge.target)!.push(edge);
+  }
   const start = explorer.querySelector<HTMLSelectElement>('[data-start]')!;
   const filters = [...explorer.querySelectorAll<HTMLInputElement>('.connection-filters input')];
   const plot = explorer.querySelector<HTMLElement>('[data-plot]')!;
   const svg = plot.querySelector<SVGSVGElement>('[data-edges]')!;
-  const center = plot.querySelector<HTMLButtonElement>('[data-root]')!;
-  const centerTitle = center.querySelector<HTMLElement>('[data-root-title]')!;
-  const groups = plot.querySelector<HTMLElement>('[data-groups]')!;
-  const empty = plot.querySelector<HTMLElement>('[data-empty]')!;
+  const marks = plot.querySelector<HTMLElement>('[data-marks]')!;
   const status = explorer.querySelector<HTMLElement>('[data-status]')!;
+  const toggle = explorer.querySelector<HTMLButtonElement>('[data-toggle-list]')!;
+  const list = explorer.querySelector<HTMLElement>('[data-list]')!;
   const details = explorer.querySelector<HTMLElement>('[data-inspect]')!;
   const fallback = start.value;
-  const pages = new Map<ConnectionKind, number>();
-  let root = byRoot.get(fallback)!;
-  let selection: string | undefined;
-  type Item = { output: ConnectionOutput; edge: ConnectionEdge };
-  let neighbors: Item[] = [];
+  let center = byId.get(fallback)!;
+  let arrivedFrom: { node: ConnectionNode; edge: ConnectionEdge } | undefined;
 
-  function drawEdges() {
-    const bounds = plot.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    svg.setAttribute('viewBox', '0 0 ' + bounds.width + ' ' + bounds.height);
-    const origin = (mark: Element) => {
-      const rect = mark.getBoundingClientRect();
-      return { x: rect.left + rect.width / 2 - bounds.left, y: rect.top + rect.height / 2 - bounds.top };
-    };
-    const source = origin(center.querySelector('.node-mark')!);
-    const paths: SVGPathElement[] = [];
-    const addPath = (kind: string, d: string, active: boolean) => {
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', d);
-      path.dataset.kind = kind;
-      path.toggleAttribute('data-active', active);
-      paths.push(path);
-    };
-    const narrow = getComputedStyle(center).flexDirection === 'row-reverse';
-    const lanes = [...groups.querySelectorAll<HTMLElement>('.connection-group')];
-    lanes.forEach((lane, index) => {
-      const marks = [...lane.querySelectorAll<HTMLElement>('.graph-node')].map(button => ({
-        ...origin(button.querySelector('.node-mark')!), active: button.dataset.output === selection,
-      }));
-      if (!marks.length) return;
-      const first = marks[0];
-      const rail = first.x - (narrow ? 19 + index * 5 : 16);
-      const bend = source.y + (first.y - source.y) * (narrow ? .22 : .46);
-      const kind = lane.dataset.kind!;
-      addPath(kind, `M ${source.x} ${source.y} C ${source.x} ${bend} ${rail} ${bend} ${rail} ${first.y} V ${marks[marks.length - 1].y}`, marks.some(mark => mark.active));
-      for (const mark of marks) addPath(kind, `M ${rail} ${mark.y} H ${mark.x}`, mark.active);
-    });
-    svg.replaceChildren(...paths);
-  }
+  const enabled = () => new Set(filters.filter(filter => filter.checked).map(filter => filter.value));
+  const matching = () => {
+    const kinds = enabled();
+    return adjacency.get(center.id)!.filter(edge => kinds.has(edge.kind))
+      .map(edge => ({ edge, node: byId.get(otherEnd(edge, center.id))! }))
+      .sort((a, b) => (b.node.year || 0) - (a.node.year || 0) || a.node.title.localeCompare(b.node.title));
+  };
 
-  function inspect(record?: ConnectionRoot | ConnectionOutput, edge?: ConnectionEdge) {
-    selection = record?.id;
-    center.setAttribute('aria-pressed', String(selection === root.id));
-    for (const button of groups.querySelectorAll<HTMLButtonElement>('[data-output]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.output === selection));
-    }
-    details.replaceChildren();
-    details.hidden = !record;
-    if (record) {
-      const type = element('p', 'detail-kind', kindLabels[record.kind] + ('year' in record && record.year ? ' · ' + record.year : ''));
-      const title = element('h2', '', record.title);
-      title.id = 'connection-title';
-      title.tabIndex = -1;
-      details.append(type, title);
-      if (edge) details.append(element('p', 'detail-reason', edge.reason.slice(0, 1).toUpperCase() + edge.reason.slice(1) + '.'));
-      const links = element('p', 'detail-links');
-      const action = record.url.startsWith('/') ? {
-        person: 'Open lab profile', project: 'Open project', paper: 'Open paper', dataset: 'Open dataset record', software: 'Open software record',
-      }[record.kind] : 'Open external dataset';
-      links.append(recordLink(record.url, action));
-      const evidence = edge?.evidence && byOutput.get(edge.evidence);
-      if (evidence) links.append(recordLink(evidence.url, 'Related paper'));
-      details.append(links);
-
-      const related = edges.filter(item => item.target === record.id && item.source !== root.id)
-        .map(item => byRoot.get(item.source)!).sort((a, b) => a.title.localeCompare(b.title));
-      if (related.length) {
-        const next = element('div', 'detail-neighbors');
-        next.append(element('span', '', 'Explore also'));
-        for (const neighbor of related) {
-          const button = element('button', '', neighbor.title);
-          button.type = 'button';
-          button.addEventListener('click', () => {
-            chooseRoot(neighbor.id, true);
-            start.focus({ preventScroll: true });
-            explorer.scrollIntoView({ block: 'nearest' });
-          });
-          next.append(button);
-        }
-        details.append(next);
+  function renderPlot(focusId?: string) {
+    const { width, height } = plot.getBoundingClientRect();
+    if (!width || !height) return;
+    const focused = focusId || (document.activeElement instanceof HTMLElement ? document.activeElement.dataset.nodeId : undefined);
+    const max = width < 500 ? 6 : width < 800 ? 8 : 10;
+    const all = matching();
+    const returning = all.find(item => item.node.id === arrivedFrom?.node.id);
+    const queue = connectionKinds.map(kind => all.filter(item => item.edge.kind === kind.id && item !== returning));
+    const shown = returning ? [returning.node] : [];
+    for (let round = 0; round < max; round++) {
+      for (const group of queue) {
+        if (shown.length < max && group[round]) shown.push(group[round].node);
       }
     }
-    drawEdges();
-  }
-
-  function reveal(event: MouseEvent, record: ConnectionRoot | ConnectionOutput, edge?: ConnectionEdge) {
-    inspect(record, edge);
-    if (event.detail === 0) details.querySelector('h2')?.focus({ preventScroll: true });
-    details.scrollIntoView({ block: 'nearest' });
-  }
-
-  function renderPlot() {
-    const visible = connectionKinds.flatMap(kind => {
-      if (!filters.some(filter => filter.value === kind.id && filter.checked)) return [];
-      const items = neighbors.filter(item => item.output.kind === kind.id);
-      return items.length ? [{ ...kind, items }] : [];
-    });
-    groups.style.setProperty('--groups', String(Math.max(1, visible.length)));
-    groups.replaceChildren(...visible.map(({ id, label, items }) => {
-      const lane = element('div', 'connection-group');
-      lane.dataset.kind = id;
-      lane.setAttribute('role', 'group');
-      lane.setAttribute('aria-label', label);
-      const index = pages.get(id) || 0;
-      const first = index * pageSize;
-      const nodes = element('div', 'connection-nodes');
-      for (const { output, edge } of items.slice(first, first + pageSize)) {
-        const button = element('button', 'graph-node');
-        button.type = 'button';
-        button.dataset.output = output.id;
-        button.title = output.title;
-        button.setAttribute('aria-pressed', String(selection === output.id));
-        button.setAttribute('aria-controls', 'connection-details');
-        const mark = element('span', 'node-mark');
-        mark.setAttribute('aria-hidden', 'true');
-        button.append(mark, element('span', 'node-title', output.title));
-        button.addEventListener('click', event => reveal(event, output, edge));
-        nodes.append(button);
-      }
-      lane.append(nodes);
-      if (items.length > pageSize) {
-        const paging = element('div', 'connection-pagination');
-        const previous = element('button', '', '‹');
-        const next = element('button', '', '›');
-        for (const [button, direction, caption] of [[previous, -1, 'Previous'], [next, 1, 'Next']] as const) {
-          button.type = 'button';
-          button.dataset.direction = String(direction);
-          button.setAttribute('aria-label', caption + ' ' + label.toLowerCase());
-          button.disabled = direction < 0 ? first === 0 : first + pageSize >= items.length;
-          button.addEventListener('click', () => {
-            pages.set(id, index + direction);
-            inspect();
-            renderPlot();
-            const current = groups.querySelector(`[data-kind="${id}"]`)!;
-            const preferred = current.querySelector<HTMLButtonElement>(`[data-direction="${direction}"]:enabled`);
-            (preferred || current.querySelector<HTMLButtonElement>('[data-direction]:enabled'))?.focus({ preventScroll: true });
-          });
-        }
-        paging.append(previous, element('span', '', (first + 1) + '–' + Math.min(first + pageSize, items.length) + ' of ' + items.length), next);
-        lane.append(paging);
-      }
-      return lane;
+    const nodeIds = new Set([center.id, ...shown.map(node => node.id)]);
+    const kinds = enabled();
+    const visibleEdges = edges.filter(edge => kinds.has(edge.kind) && nodeIds.has(edge.source) && nodeIds.has(edge.target));
+    const layout = layoutConnections(center, shown, visibleEdges, width, height);
+    const positions = new Map(layout.nodes.map(node => [node.id, node]));
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.replaceChildren(...visibleEdges.map(edge => {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      const source = positions.get(edge.source)!;
+      const target = positions.get(edge.target)!;
+      line.dataset.kind = edge.kind;
+      line.toggleAttribute('data-context', edge.source !== center.id && edge.target !== center.id);
+      line.setAttribute('x1', String(source.x));
+      line.setAttribute('y1', String(source.y));
+      line.setAttribute('x2', String(target.x));
+      line.setAttribute('y2', String(target.y));
+      return line;
     }));
-    empty.hidden = visible.length > 0;
-    empty.textContent = neighbors.length ? 'Select a connection type to show its records.' : 'There are no indexed papers, datasets, or software for this selection.';
-    status.textContent = visible.map(kind => kind.items.length + ' ' + (
-      kind.id === 'software' ? 'software ' + (kind.items.length === 1 ? 'record' : 'records')
-        : kind.items.length === 1 ? kind.id : kind.label.toLowerCase()
-    )).join(', ');
-    drawEdges();
+    marks.style.setProperty('--node-width', layout.nodeWidth + 'px');
+    marks.replaceChildren(...layout.nodes.map(node => {
+      const button = element('button', 'network-node');
+      button.type = 'button';
+      button.dataset.nodeId = node.id;
+      button.dataset.nodeKind = node.kind;
+      button.toggleAttribute('data-center', node.id === center.id);
+      button.title = node.title;
+      button.style.left = node.x + 'px';
+      button.style.top = node.y + 'px';
+      button.setAttribute('aria-label', node.title + ', ' + nodeLabels[node.kind].toLowerCase() + (node.id === center.id ? ', centered' : ''));
+      const mark = element('span', 'network-mark');
+      mark.setAttribute('aria-hidden', 'true');
+      button.append(mark, element('span', 'network-caption', node.title));
+      button.addEventListener('click', event => {
+        if (node.id === center.id) {
+          details.querySelector('h2')?.focus({ preventScroll: true });
+          details.scrollIntoView({ block: 'nearest' });
+        } else choose(node.id, true, event.detail === 0);
+      });
+      return button;
+    }));
+    const focus = focused && [...marks.querySelectorAll('button')].find(button => button.dataset.nodeId === focused);
+    if (focus) focus.focus({ preventScroll: true });
+    status.textContent = all.length
+      ? (shown.length < all.length ? 'Showing ' + shown.length + ' of ' : '') + all.length + (all.length === 1 ? ' connection' : ' connections')
+      : adjacency.get(center.id)!.length ? 'Select a connection type to see nearby records.' : 'No connections are indexed for this record.';
+    toggle.hidden = shown.length === all.length;
+    if (toggle.hidden) setListExpanded(false);
   }
 
-  function chooseRoot(id: string, updateUrl: boolean) {
-    root = byRoot.get(id) || byRoot.get(fallback)!;
-    start.value = root.id;
-    centerTitle.textContent = root.title;
-    center.dataset.rootKind = root.kind;
-    center.setAttribute('aria-label', root.title + ', ' + kindLabels[root.kind]);
-    center.setAttribute('aria-controls', 'connection-details');
-    pages.clear();
-    neighbors = edges.filter(edge => edge.source === root.id)
-      .map(edge => ({ edge, output: byOutput.get(edge.target)! }))
-      .sort((a, b) => (b.output.year || 0) - (a.output.year || 0) || a.output.title.localeCompare(b.output.title));
-    if (updateUrl) {
-      const url = new URL(window.location.href);
-      if (url.searchParams.get('node') !== root.id) {
-        url.searchParams.set('node', root.id);
-        window.history.pushState(window.history.state, '', url);
+  function renderList() {
+    const neighbors = matching();
+    list.replaceChildren(...connectionKinds.flatMap(kind => {
+      const items = neighbors.filter(item => item.edge.kind === kind.id);
+      if (!items.length) return [];
+      const group = element('section', 'network-list-group');
+      group.append(element('h3', '', kind.label));
+      const rows = element('ul');
+      for (const { node, edge } of items) {
+        const row = element('li');
+        const button = element('button', '', node.title);
+        button.type = 'button';
+        button.addEventListener('click', () => {
+          choose(node.id, true, true);
+          plot.scrollIntoView({ block: 'nearest' });
+        });
+        row.append(button, element('small', '', edge.reason));
+        rows.append(row);
       }
+      group.append(rows);
+      return [group];
+    }));
+  }
+
+  function setListExpanded(expanded: boolean) {
+    list.hidden = !expanded;
+    toggle.textContent = expanded ? 'Hide connection list' : 'List all connections';
+    toggle.setAttribute('aria-expanded', String(expanded));
+    if (expanded) renderList();
+  }
+
+  function renderDetails() {
+    const title = element('h2', '', center.title);
+    title.id = 'connection-title';
+    title.tabIndex = -1;
+    const kind = element('p', 'detail-kind', nodeLabels[center.kind] + (center.year ? ' · ' + center.year : ''));
+    const open = element('a', 'detail-open', center.url.startsWith('/') ? recordActions[center.kind] : 'Open external dataset');
+    open.href = center.url;
+    details.replaceChildren(kind, title, open);
+    if (!arrivedFrom) return;
+    const { node, edge } = arrivedFrom;
+    const line = element('p', 'detail-route');
+    const back = element('button', '', node.title);
+    back.type = 'button';
+    back.addEventListener('click', () => {
+      choose(node.id, true, true);
+      plot.scrollIntoView({ block: 'nearest' });
+    });
+    line.append(element('span', '', edge.reason.slice(0, 1).toUpperCase() + edge.reason.slice(1) + '. From '), back);
+    const evidence = edge.evidence && byId.get(edge.evidence);
+    if (evidence && evidence.id !== center.id) {
+      const paper = element('a', 'detail-evidence', 'Related paper');
+      paper.href = evidence.url;
+      line.append(paper);
     }
-    inspect();
-    renderPlot();
+    details.append(line);
+  }
+
+  function choose(id: string, updateUrl: boolean, focusCenter = false) {
+    const next = byId.get(id) || byId.get(fallback)!;
+    const previous = center;
+    const edge = adjacency.get(previous.id)!.find(edge => otherEnd(edge, previous.id) === next.id);
+    arrivedFrom = previous.id !== next.id && edge ? { node: previous, edge } : undefined;
+    center = next;
+    start.value = center.id;
+    setListExpanded(false);
+    if (updateUrl) {
+      const url = new URL(location.href);
+      url.searchParams.set('node', center.id);
+      if (url.href !== location.href) history.pushState(history.state, '', url);
+    }
+    renderDetails();
+    renderPlot(focusCenter ? center.id : undefined);
   }
 
   const readUrl = () => new URLSearchParams(location.search).get('node') || fallback;
-  const listeners = new AbortController();
-  const observer = new ResizeObserver(drawEdges);
+  const observer = new ResizeObserver(() => renderPlot());
   observer.observe(plot);
-  window.addEventListener('popstate', () => {
-    if (explorer.isConnected) chooseRoot(readUrl(), false);
-  }, { signal: listeners.signal });
-  document.addEventListener('astro:before-swap', () => {
-    observer.disconnect();
-    listeners.abort();
-  }, { once: true });
+  window.addEventListener('popstate', () => choose(readUrl(), false));
 
-  center.addEventListener('click', event => reveal(event, root));
-  start.addEventListener('change', () => chooseRoot(start.value, true));
+  start.addEventListener('change', () => choose(start.value, true));
   for (const filter of filters) filter.addEventListener('change', () => {
-    inspect();
     renderPlot();
+    if (!list.hidden) renderList();
   });
-  explorer.dataset.bound = 'true';
+  toggle.addEventListener('click', () => {
+    setListExpanded(list.hidden);
+    if (!list.hidden) list.scrollIntoView({ block: 'nearest' });
+  });
   explorer.hidden = false;
-  chooseRoot(readUrl(), false);
+  choose(readUrl(), false);
 }

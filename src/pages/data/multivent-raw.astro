@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import { connectionsUrl } from '../../lib/connections';
 import { labAuthorsFor, papersFor, projectsFor } from '../../lib/lab';
 import { multivent } from '../../lib/research-stack';
 
@@ -14,7 +15,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: m
     <a class="back-link" href={project.path}>{project.title}</a>
     <h1>{multivent.title}</h1>
     <p>{multivent.description}</p>
-    <div class="link-row"><a href={multivent.repository}>Dataset on Hugging Face</a><a href={paper.path}>Benchmark paper</a></div>
+    <div class="link-row"><a href={multivent.repository}>Dataset on Hugging Face</a><a href={paper.path}>Benchmark paper</a><a href={connectionsUrl('dataset:' + multivent.id)}>Research connections</a></div>
   </PageIntro>
   <div class="frame">
     <section class="split-section"><h2>Collection</h2><div class="prose">

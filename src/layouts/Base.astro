@@ -5,9 +5,9 @@ import SiteSearch from '../components/SiteSearch.astro';
 import '../styles/konica.css';
 import '../styles/lab.css';
 
-interface Props { title?: string; description?: string; activeNav?: string; structuredData?: Record<string, unknown> }
+interface Props { title?: string; description?: string; activeNav?: string; structuredData?: Record<string, unknown>; pageTransitions?: boolean }
 const name = 'FACTS.lab';
-const { title = name, description = 'Formal and Computational Semantics lab at the University of Rochester.', activeNav = '', structuredData } = Astro.props;
+const { title = name, description = 'Formal and Computational Semantics lab at the University of Rochester.', activeNav = '', structuredData, pageTransitions = true } = Astro.props;
 const fullTitle = title === name ? name : title + ' | ' + name;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const links = [
@@ -15,6 +15,7 @@ const links = [
   { href: '/projects/', label: 'Research', id: 'projects' },
   { href: '/papers/', label: 'Papers', id: 'papers' },
   { href: '/code/', label: 'Code', id: 'code' },
+  { href: '/connections/', label: 'Connections', id: 'connections' },
 ];
 const jsonLd = JSON.stringify(structuredData || { '@context': 'https://schema.org', '@type': 'WebSite', name, url: Astro.site?.href }).replace(/</g, '\\u003c');
 ---
@@ -42,7 +43,7 @@ const jsonLd = JSON.stringify(structuredData || { '@context': 'https://schema.or
       restoreAppearance();
       document.addEventListener('astro:after-swap', restoreAppearance);
     </script>
-    <ClientRouter />
+    {pageTransitions && <ClientRouter />}
   </head>
   <body>
     <SiteMast name={name} active={activeNav} links={links} />

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import { connectionsUrl } from '../../lib/connections';
 import { datasetsFor, labAuthorsFor, labSite, papers, projectsForPaper, type Paper } from '../../lib/lab';
 export function getStaticPaths() { return papers.map(paper => ({ params: { key: paper.key }, props: { paper } })); }
 const { paper }: { paper: Paper } = Astro.props;
@@ -19,6 +20,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ScholarlyArticle'
     <div class="link-row">
       {sourceLinks.map(link => <a href={link.url}>{link.label}</a>)}
       {paper.chive && <a href={paper.chive.web}>Chive eprint</a>}
+      <a href={connectionsUrl('paper:' + paper.key)}>Research connections</a>
     </div>
   </PageIntro>
   <div class="frame">

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import PaperRows from '../../components/PaperRows.astro';
+import { connectionsUrl } from '../../lib/connections';
 import { datasets, labSite, papersFor, projectsFor, softwareCredits } from '../../lib/lab';
 import { softwareTools, type SoftwareTool } from '../../lib/software';
 
@@ -29,6 +30,7 @@ const metadata = {
     <div class="link-row">
       <a href={tool.repository}>Source on GitHub</a>
       {tool.website && <a href={tool.website}>Software website</a>}
+      <a href={connectionsUrl('software:' + tool.id)}>Research connections</a>
     </div>
   </PageIntro>
   <div class="frame">

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import { connectionsUrl } from '../../lib/connections';
 import { aspect } from '../../lib/research-stack';
 import { citeChive } from '../../lib/catalog';
 import aspectRecords from '../../data/aspect-record-content.json';
@@ -13,7 +14,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: a
     <h1 class="record-heading">{aspect.title}</h1>
     <p>{aspect.authors.join(', ')}. {aspect.year}.</p>
     <p>{aspect.description}</p>
-    <div class="link-row"><a href={eprint.web}>Paper on Chive</a><a href={aspect.source}>Source data and analysis</a><a href={aspect.repository}>Data repository</a></div>
+    <div class="link-row"><a href={eprint.web}>Paper on Chive</a><a href={aspect.source}>Source data and analysis</a><a href={aspect.repository}>Data repository</a><a href={connectionsUrl('dataset:' + aspect.id)}>Research connections</a></div>
   </PageIntro>
   <div class="frame">
     <section class="split-section"><h2>Dataset details</h2><div>

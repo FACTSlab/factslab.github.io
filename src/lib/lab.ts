@@ -5,6 +5,7 @@ import { entries } from 'bibtex-parse';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { webUrl, type CatalogRecord, type Funding, type RecordLink } from './catalog';
 import { aspect, multivent } from './research-stack';
+import { connectionsPath } from './connections';
 import { softwareTools, type SoftwareTool } from './software';
 import { chiveMetadata, paperMetadata } from './paper-metadata';
 import aspectRecords from '../data/aspect-record-content.json';
@@ -293,7 +294,7 @@ export function getSearchItems(): SearchItem[] {
       type: 'Code', title: tool.title, description: tool.description, url: tool.path,
       keywords: [tool.repo, tool.context, ...softwareCredits(tool).map(credit => credit.name), ...projectsFor(tool.projects).map(project => project.title)].filter(Boolean).join(' '),
     })),
-    { type: 'Explorer', title: 'Research connections', keywords: 'Code connections graph people projects papers datasets software', url: '/code/connections/' },
+    { type: 'Explorer', title: 'Research connections', keywords: 'Code connections graph people projects papers datasets software', url: connectionsPath },
     { type: 'Explorer', title: 'Software languages', url: '/code/languages/' },
   ];
 }

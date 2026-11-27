@@ -4,63 +4,98 @@ export const connectionKinds = [
   { id: 'paper', label: 'Papers' },
   { id: 'dataset', label: 'Datasets' },
   { id: 'software', label: 'Software' },
+  { id: 'research', label: 'People and projects' },
 ] as const;
 
-export type ConnectionKind = typeof connectionKinds[number]['id'];
-export type ConnectionRoot = { id: string; title: string; kind: 'person' | 'project'; url: string };
-export type ConnectionOutput = { id: string; title: string; kind: ConnectionKind; url: string; year?: number };
-export type ConnectionEdge = { source: string; target: string; reason: string; evidence?: string };
-export type ConnectionGraph = { roots: ConnectionRoot[]; outputs: ConnectionOutput[]; edges: ConnectionEdge[] };
+export const nodeLabels = {
+  project: 'Project',
+  person: 'Person',
+  paper: 'Paper',
+  dataset: 'Dataset',
+  software: 'Software',
+} as const;
 
-export const connectionsUrl = (id: string) => '/code/connections/?' + new URLSearchParams({ node: id });
+export type ConnectionKind = typeof connectionKinds[number]['id'];
+export type NodeKind = keyof typeof nodeLabels;
+export type ConnectionNode = { id: string; title: string; kind: NodeKind; url: string; year?: number };
+export type ConnectionEdge = { source: string; target: string; kind: ConnectionKind; reason: string; evidence?: string };
+export type ConnectionGraph = { nodes: ConnectionNode[]; edges: ConnectionEdge[] };
+
+export const connectionsPath = '/connections/';
+export const connectionsUrl = (id: string) => connectionsPath + '?' + new URLSearchParams({ node: id });
+export const otherEnd = (edge: ConnectionEdge, id: string) => edge.source === id ? edge.target : edge.source;
 
 export function buildConnections(records: CatalogRecord[], site: string): ConnectionGraph {
   const localUrl = (url: string) => {
     const parsed = new URL(url, site);
     return parsed.origin === site ? parsed.pathname + parsed.search + parsed.hash : parsed.href;
   };
-  const roots = records.flatMap<ConnectionRoot>(record => record.kind === 'person' || record.kind === 'project'
-    ? [{ id: record.id, title: record.title, kind: record.kind, url: localUrl(record.url) }] : []);
-  const outputs = records.flatMap<ConnectionOutput>(record => {
-    if (record.kind !== 'paper' && record.kind !== 'dataset'
-      && !(record.kind === 'software' && record.identifiers?.some(identifier => identifier.scheme === 'github') && localUrl(record.url).startsWith('/code/'))) return [];
-    return [{ id: record.id, title: record.title, kind: record.kind, url: localUrl(record.url), year: record.year }];
+  const nodes = records.flatMap<ConnectionNode>(record => {
+    const { id, title, kind, year } = record;
+    if (kind === 'talk' || kind === 'explorer') return [];
+    const url = localUrl(record.url);
+    if (kind === 'software' && !(url.startsWith('/code/') && record.identifiers?.some(identifier => identifier.scheme === 'github'))) return [];
+    return [{ id, title, kind, url, year }];
   });
-  const outputById = new Map(outputs.map(output => [output.id, output]));
-  const recordById = new Map(records.map(record => [record.id, record]));
+  const byNode = new Map(nodes.map(node => [node.id, node]));
+  const byRecord = new Map(records.map(record => [record.id, record]));
   const datasets = records.filter(record => record.kind === 'dataset');
-  const edges = roots.flatMap(root => {
-    const neighbors = new Map<string, ConnectionEdge>();
-    const link = (target: string, reason: string, evidence?: string) => {
-      if (!neighbors.has(target) && outputById.has(target)) neighbors.set(target, { source: root.id, target, reason, evidence });
-    };
-    for (const relation of recordById.get(root.id)?.relations || []) {
-      const target = outputById.get(relation.target);
+  const edges = new Map<string, ConnectionEdge>();
+
+  function link(source: string, target: string, kind: ConnectionKind, reason: string, evidence?: string) {
+    if (!byNode.has(source) || !byNode.has(target) || source === target) return;
+    const pair = [source, target].sort().join('\0');
+    if (!edges.has(pair)) edges.set(pair, { source, target, kind, reason, evidence });
+  }
+
+  for (const record of records) {
+    const node = byNode.get(record.id);
+    if (!node) continue;
+    for (const relation of record.relations || []) {
+      const target = byNode.get(relation.target);
       if (!target) continue;
-      if (root.kind === 'project') {
-        if (relation.type === 'hasProduct') {
-          const reason = target.kind === 'paper' ? 'Project publication' : target.kind === 'dataset' ? 'Project dataset' : 'Project software';
-          link(target.id, reason);
-        } else if (relation.type === 'relatedTo' && target.kind === 'software') {
-          link(target.id, 'Software associated with this project');
-        }
-      } else if (relation.type === 'authored' && target.kind === 'paper') {
-        link(target.id, 'Author on this paper');
-      } else if (relation.type === 'relatedTo' && target.kind === 'software') {
-        const credit = recordById.get(target.id)?.contributors?.find(person => person.record === root.id);
-        if (credit) link(target.id, credit.role);
+      if (node.kind === 'person' && relation.type === 'memberOf' && target.kind === 'project') {
+        link(node.id, target.id, 'research', 'Lab team membership');
+      }
+      if (node.kind === 'person' && relation.type === 'authored' && target.kind === 'paper') {
+        link(node.id, target.id, 'paper', 'Authorship');
+      }
+      if (node.kind === 'project' && relation.type === 'hasMember' && target.kind === 'person') {
+        link(node.id, target.id, 'research', 'Lab team membership');
+      }
+      if (node.kind === 'project' && relation.type === 'hasProduct') {
+        if (target.kind === 'paper') link(node.id, target.id, 'paper', 'Project publication');
+        if (target.kind === 'dataset') link(node.id, target.id, 'dataset', 'Project dataset');
+        if (target.kind === 'software') link(node.id, target.id, 'software', 'Project software');
+      }
+      if (node.kind === 'project' && relation.type === 'relatedTo') {
+        if (target.kind === 'project') link(node.id, target.id, 'research', 'Related research projects');
+        if (target.kind === 'software') link(node.id, target.id, 'software', 'Software associated with this project');
+      }
+      if (node.kind === 'dataset' && relation.type === 'describedBy' && target.kind === 'paper') {
+        link(node.id, target.id, 'dataset', 'Dataset described in this paper');
+      }
+      if (node.kind === 'software' && relation.type === 'relatedTo') {
+        if (target.kind === 'paper') link(node.id, target.id, 'paper', 'Paper related to this software');
+        if (target.kind === 'dataset') link(node.id, target.id, 'dataset', 'Dataset related to this software');
       }
     }
-    if (root.kind === 'person') {
+    if (node.kind === 'software') {
+      for (const credit of record.contributors || []) {
+        if (credit.record) link(credit.record, node.id, 'software', credit.role);
+      }
+    }
+    if (node.kind === 'person') {
+      const authored = new Set(record.relations?.filter(relation => relation.type === 'authored').map(relation => relation.target));
       for (const dataset of datasets) {
-        const credit = dataset.contributors?.find(person => person.record === root.id);
-        const paper = dataset.relations?.find(relation => relation.type === 'describedBy' && neighbors.has(relation.target));
-        if (credit) link(dataset.id, credit.role, paper?.target);
-        else if (paper) link(dataset.id, 'Linked from a paper they authored', paper.target);
+        const credit = dataset.contributors?.find(person => person.record === node.id);
+        const paper = dataset.relations?.find(relation => relation.type === 'describedBy' && authored.has(relation.target));
+        if (credit) link(node.id, dataset.id, 'dataset', credit.role, paper?.target);
+        else if (paper && byRecord.get(paper.target)?.kind === 'paper') {
+          link(node.id, dataset.id, 'dataset', 'Linked from a paper they authored', paper.target);
+        }
       }
     }
-    return [...neighbors.values()];
-  });
-  const connected = new Set(edges.map(edge => edge.target));
-  return { roots, edges, outputs: outputs.filter(output => connected.has(output.id)) };
+  }
+  return { nodes, edges: [...edges.values()] };
 }

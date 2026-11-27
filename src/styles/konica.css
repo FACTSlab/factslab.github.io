@@ -167,7 +167,12 @@ img { display: block; max-width: 100%; height: auto; }
   .site-tools { gap: .25rem; }
   .site-tools a { padding-inline-end: .55rem; }
 }
-@media (max-width: 23rem) { .site-tools .theme-toggle { min-width: 28px; } .site-mast { gap: 0 .25rem; } .site-tools a { padding-inline-end: .35rem; } }
+@media (max-width: 23rem) {
+  .site-tools .theme-toggle { min-width: 28px; }
+  .site-mast { gap: 0 .25rem; }
+  .site-links { column-gap: .4rem; }
+  .site-tools a { padding-inline-end: .35rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
