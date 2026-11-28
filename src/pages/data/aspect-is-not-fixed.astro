@@ -17,7 +17,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: a
     <h1 class="record-heading">{aspect.title}</h1>
     <p>{aspect.authors.join(', ')}. {aspect.year}.</p>
     <p>{aspect.description}</p>
-    <div class="link-row"><a href={eprint.web}>Paper on Chive</a><a href={aspect.source}>Source data and analysis</a><a href={aspect.repository}>Data repository</a><a href={connectionsUrl('dataset:' + aspect.id)}>Research connections</a></div>
+    <div class="link-row"><a href={eprint.web}>Paper on Chive</a><a href={aspect.source}>Source data and analysis</a><a href={connectionsUrl('dataset:' + aspect.id)}>Research connections</a></div>
   </PageIntro>
   <div class="frame">
     <section class="split-section"><h2>Dataset details</h2><div>
@@ -42,7 +42,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: a
           <dt>Corpus CID</dt><dd>{aspect.corpusCid}</dd>
           <dt>PDS</dt><dd>{aspect.pds}</dd>
         </dl>
-        <p class="link-row"><a href="/code/layers/">Layers</a><a href="/research-catalog.json">Research metadata</a></p>
+        <p class="link-row"><a href={aspect.corpusRecordUrl}>Corpus record (JSON)</a><a href="/code/layers/">Layers</a><a href="/research-catalog.json">Research metadata</a></p>
         </details>
       </details>
     </div></section>

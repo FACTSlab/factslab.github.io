@@ -21,6 +21,7 @@ export const softwareSnapshotDate = snapshot.retrieved;
 
 export const softwareTools = (entries as SoftwareEntry[]).map(tool => ({
   ...tool,
+  title: tool.title.toLowerCase(),
   path: '/code/' + tool.id + '/',
   repository: 'https://github.com/' + tool.repo,
   projects: tool.projects || [],

@@ -73,21 +73,6 @@
         "TypeScript": 303048
       }
     },
-    "cospan": {
-      "repo": "cospan-dev/cospan",
-      "revision": "bd7bb2374ad2807d8815254db7dda5d862e61d9f",
-      "license": "AGPL-3.0",
-      "languages": {
-        "CSS": 3582,
-        "Dockerfile": 2186,
-        "HTML": 666,
-        "JavaScript": 169,
-        "Rust": 805991,
-        "Shell": 7316,
-        "Svelte": 265032,
-        "TypeScript": 93797
-      }
-    },
     "decomp": {
       "repo": "decompositional-semantics-initiative/decomp",
       "revision": "973705b0c8f0c82701126ac4d8e1e2186bdcab21",

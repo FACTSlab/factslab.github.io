@@ -32,11 +32,6 @@
     ]
   },
   {
-    "id": "cospan", "title": "Cospan", "kind": "Application", "repo": "cospan-dev/cospan", "website": "https://cospan.dev/",
-    "description": "Federated code collaboration and structural version control on AT Protocol.",
-    "context": "Cospan applies panproto's structural version control to collaborative software development."
-  },
-  {
     "id": "decomp", "title": "Decomp", "kind": "Library", "repo": "decompositional-semantics-initiative/decomp",
     "description": "Tools for working with the Universal Decompositional Semantics annotations.",
     "projects": ["decomp"], "papers": ["white_universal_2016"],

@@ -6,7 +6,7 @@ export const aspect = {
   year: 2026,
   license: 'CC BY-SA 4.0',
   source: 'https://github.com/SuperMereo/aspect-is-not-fixed',
-  repository: 'https://repo.factslab.io/',
+  corpusRecordUrl: 'https://repo.layers.pub/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Akxbio5mxtok3rxzesj6gmikn&collection=pub.layers.corpus.corpus&rkey=90b718bd94108f028b5a5419',
   handle: 'corpus.aspect-is-not-fixed.eng.repo.factslab.io',
   pds: 'https://repo.layers.pub',
   collection: 'pub.layers.corpus.corpus',

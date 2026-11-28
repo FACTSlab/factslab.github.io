@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import ProductRows from '../../components/ProductRows.astro';
 import RecordFilter from '../../components/RecordFilter.astro';
-import { aspect } from '../../lib/research-stack';
 import { datasets as featuredDatasets, getProducts, labSite, projects } from '../../lib/lab';
 const datasets = getProducts().filter(product => product.kind === 'dataset');
 const resources = projects.filter(project => ['decomp', 'megaattitude', 'supermereo', 'multivent'].includes(project.id));
@@ -17,7 +16,6 @@ const resources = projects.filter(project => ['decomp', 'megaattitude', 'superme
   <div class="frame">
     <section class="split-section"><h2>Datasets</h2><div>
       <ul class="row-list">{featuredDatasets.map(dataset => <li><h3><a class="record-title" href={dataset.url.replace(labSite, '')}>{dataset.title}</a></h3><p>{dataset.description}</p></li>)}</ul>
-      <p class="link-row"><a href={aspect.repository}>FACTS.lab data repository</a></p>
     </div></section>
     <section class="split-section"><h2>Data from papers</h2><div>
       <RecordFilter field="Type" options={['Dataset']} subject="datasets" target="legacy-dataset-results" />

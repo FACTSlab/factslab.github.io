@@ -255,7 +255,7 @@ export const datasetRecord: CatalogRecord = {
   status: 'released', license: aspect.license, version: aspect.version, languages: aspect.languages, methods: aspect.methods,
   contributors: aspect.contributors.map(person => ({ ...person, role: 'author', record: person.name === 'Aaron Steven White' ? 'person:aswhite' : undefined })),
   relations: [{ type: 'productOf', target: 'project:supermereo' }, { type: 'relatedTo', target: 'software:layers' }, { type: 'describedBy', target: 'paper:' + aspectKey }],
-  links: [{ label: 'Paper on Chive', url: aspectEprint.web }, { label: 'Source data and analysis', url: aspect.source }, { label: 'FACTS.lab data repository', url: aspect.repository }],
+  links: [{ label: 'Paper on Chive', url: aspectEprint.web }, { label: 'Source data and analysis', url: aspect.source }, { label: 'Layers corpus record', url: aspect.corpusRecordUrl }],
   provenance: { source: aspect.source, chive: aspectEprint, layers: { pds: aspect.pds, handle: aspect.handle, collection: aspect.collection, uri: aspect.corpusUri, cid: aspect.corpusCid }, derivedFrom: [aspect.layersCatalogUri, aspect.layersEprintUri, ...aspect.ontologyRefs] },
 };
 
