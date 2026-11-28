@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import PaperRows from '../../components/PaperRows.astro';
+import ProductRows from '../../components/ProductRows.astro';
+import ProjectTeam from '../../components/ProjectTeam.astro';
+import FundingSources from '../../components/FundingSources.astro';
+import { connectionsUrl } from '../../lib/connections';
+import { fundingFor } from '../../lib/funding';
+import { softwareTools } from '../../lib/software';
+import { datasetsFor, labSite, papersFor, projects, projectsFor, softwareForProject, renderMarkdown, getProducts, type Project } from '../../lib/lab';
+export function getStaticPaths() {
+  return [
+    ...projects.map(project => ({ params: { slug: project.slug }, props: { project } })),
+    ...softwareTools.filter(tool => ['chive', 'layers', 'panproto'].includes(tool.id))
+      .map(tool => ({ params: { slug: tool.id }, props: { redirect: tool.path } })),
+  ];
+}
+const { project, redirect } = Astro.props as { project: Project; redirect?: string };
+if (redirect) return Astro.redirect(redirect, 301);
+const record = 'project:' + project.id;
+const papers = papersFor(project.papers);
+const products = getProducts(papers);
+const linkedData = products.filter(product => product.kind === 'dataset');
+const datasets = datasetsFor('productOf', 'project:' + project.id);
+const software = softwareForProject(project.id);
+const related = projectsFor(project.related);
+const hasConnections = papers.length || datasets.length || linkedData.length || software.length;
+const body = await renderMarkdown(project.text);
+const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject', name: project.title, description: project.description, url: new URL(project.path, Astro.site), sameAs: project.website,
+  subjectOf: project.explorer ? { '@type': 'WebSite', name: project.explorer.label, url: project.explorer.url } : undefined };
+---
+<Base title={project.title} activeNav="projects" description={project.description} structuredData={metadata}>
+  <PageIntro>
+    <a class="back-link" href="/projects/">All research projects</a>
+    <h1>{project.title}</h1><p>{project.description}</p>
+    {(hasConnections || project.website || project.explorer) && <div class="link-row">
+      {project.explorer && <a href={project.explorer.url}>{project.explorer.label}</a>}
+      {hasConnections && <a href={connectionsUrl('project:' + project.id)}>Research connections</a>}
+      {project.website && <a href={project.website}>External project website</a>}
+    </div>}
+  </PageIntro>
+  <div class="frame">
+    <ProjectTeam {project} />
+    {papers.length > 0 && <section class="split-section"><h2>Papers</h2><div><PaperRows papers={papers} /></div></section>}
+    {(datasets.length > 0 || linkedData.length > 0) && <section class="split-section"><h2>Datasets</h2><div>
+      {datasets.length > 0 && <ul class="row-list">{datasets.map(dataset => <li><h3><a class="record-title" href={dataset.url.replace(labSite, '')}>{dataset.title}</a></h3><p>{dataset.description}</p></li>)}</ul>}
+      {linkedData.length > 0 && <ProductRows products={linkedData} />}
+    </div></section>}
+    {software.length > 0 && <section class="split-section"><h2>Software</h2><div>
+      <ul class="row-list">{software.map(tool => <li><h3><a class="record-title" href={tool.path}>{tool.title}</a></h3><p>{tool.description}</p></li>)}</ul>
+    </div></section>}
+    {related.length > 0 && <section class="split-section"><h2>Related research</h2><div>
+      <ul class="row-list">{related.map(item => <li><h3><a class="record-title" href={item.path}>{item.title}</a></h3><p>{item.description}</p></li>)}</ul>
+    </div></section>}
+    {project.collaborators.length > 0 && <section class="split-section"><h2>Collaborating institutions</h2><div>
+      <ul class="row-list">{project.collaborators.map(item => <li><a href={item.url}>{item.label}</a></li>)}</ul>
+    </div></section>}
+    {fundingFor(record).length > 0 && <section class="split-section"><h2>Funding</h2><div><FundingSources record={record} /></div></section>}
+    {body && <section class="split-section"><h2>About the project</h2><div>
+      {project.topics?.length && <details class="disclosure"><summary>Topics</summary><p>{project.topics.join(', ')}</p></details>}
+      <details class="disclosure"><summary>Full project description</summary><div class="prose" set:html={body} /></details>
+    </div></section>}
+  </div>
+</Base>

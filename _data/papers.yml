@@ -1,5 +1,25 @@
 papers:
 - citation: "bib"
+  bib_key: "kriz_multivent-raw_2026"
+  links:
+  - label: "arXiv"
+    href: "https://arxiv.org/abs/2609.28437"
+  - label: "PDF"
+    href: "https://arxiv.org/pdf/2609.28437"
+  - label: "MultiVENT-Raw dataset"
+    href: "/data/multivent-raw/"
+  - label: "Evaluation code"
+    href: "https://github.com/hltcoe/multivent-raw"
+
+- citation: "bib"
+  bib_key: "zong_large-scale_2026"
+  links:
+  - label: "LingBuzz"
+    href: "https://ling.auf.net/lingbuzz/010099"
+  - label: "PDF"
+    href: "https://ling.auf.net/lingbuzz/010099/current.pdf"
+
+- citation: "bib"
   bib_key: "walden_cross-document_2025"
   links:
   - label: "pdf"
@@ -24,6 +44,8 @@ papers:
 - citation: "bib"
   bib_key: "grove_factivity_2025"
   links:
+  - label: "Analysis code"
+    href: "https://github.com/FACTSlab/grove-white-factivity"
   - label: "pdf"
     href: "https://link.springer.com/article/10.1007/s11050-025-09244-9"
   - label: "doi"
@@ -46,6 +68,8 @@ papers:
 - citation: "bib"
   bib_key: "cao_generating_2024"
   links:
+  - label: "Analysis code"
+    href: "https://github.com/SuperMereo/generating-event-descriptions"
   - label: "pdf"
     href: "https://ling.auf.net/lingbuzz/008208/current.pdf"
   - label: "bib"

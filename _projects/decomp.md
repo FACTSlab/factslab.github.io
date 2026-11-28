@@ -1,4 +1,8 @@
 ---
+topics:
+  - Semantic annotation
+  - Corpora
+  - Decompositional semantics
 layout: projects
 title: Decomp
 project_id: decomp

@@ -1,0 +1,15 @@
+---
+import { connectionsPath } from '../../lib/connections';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Research connections | FACTS.lab</title>
+    <link rel="canonical" href={new URL(connectionsPath, Astro.site)} />
+    <script is:inline define:vars={{ connectionsPath }}>
+      location.replace(connectionsPath + location.search + location.hash);
+    </script>
+  </head>
+  <body><p><a href={connectionsPath}>Open Research connections</a></p></body>
+</html>

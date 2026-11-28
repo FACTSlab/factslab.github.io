@@ -27,3 +27,9 @@ nav:
     - title: CDAE
       link: /projects/cdae
       page_id: cdae
+    - title: MultiVENT
+      link: /projects/multivent
+      page_id: multivent
+    - title: Subordinate Clause Typology
+      link: /projects/zulu
+      page_id: zulu

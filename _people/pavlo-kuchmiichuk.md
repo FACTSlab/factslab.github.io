@@ -3,6 +3,7 @@ layout: person
 title: Pavlo Kuchmiichuk
 person_id: pkuchmiichuk
 category: PhD  
+membership: primary
 position: Graduate Researcher
 order: 1
 image: /assets/images/people/pavlo-kuchmiichuk.jpg

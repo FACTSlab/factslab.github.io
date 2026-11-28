@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import HomePlate from '../components/HomePlate.astro';
+import PeopleGrid from '../components/PeopleGrid.astro';
+import { people, projects } from '../lib/lab';
+const links = [
+  { href: '/people/', label: 'Lab members' },
+  { href: '/projects/', label: 'Research projects' },
+  { href: '/papers/', label: 'Publications' },
+  { href: '#contact', label: 'Contact the lab' },
+];
+const selected = projects.filter(project => ['decomp', 'megaattitude', 'supermereo'].includes(project.id));
+const identity = { '@context': 'https://schema.org', '@type': 'Organization', name: 'FACTS.lab', alternateName: 'Formal and Computational Semantics Lab', parentOrganization: { '@type': 'CollegeOrUniversity', name: 'University of Rochester' }, url: Astro.site?.href };
+---
+<Base structuredData={identity}>
+  <HomePlate title={["FACTS.lab"]} description="Formal and Computational Semantics Lab" affiliation="University of Rochester" links={links} />
+  <div class="frame">
+    <section class="split-section">
+      <h2>Research</h2>
+      <div>
+        <p class="prose">We study how linguistic expressions convey information about events, states, and possibilities, and how computational models can use those relationships to understand language.</p>
+        <ul class="row-list">
+          {selected.map(project => <li><h3><a class="record-title" href={project.path}>{project.title}</a></h3><p>{project.description}</p></li>)}
+        </ul>
+        <p class="link-row"><a class="index-link" href="/projects/">All research projects</a></p>
+      </div>
+    </section>
+    <section class="split-section people-section">
+      <h2>Primary members</h2>
+      <div>
+        <PeopleGrid people={people.filter(person => person.membership === 'primary')} roster />
+        <p class="link-row"><a class="index-link" href="/people/">All members and alumni</a></p>
+      </div>
+    </section>
+    <section class="split-section" id="contact">
+      <h2>Contact</h2>
+      <div>
+        <p><a href="mailto:facts.lab@rochester.edu">facts.lab@rochester.edu</a></p>
+        <address class="contact-address">Wegmans Hall 4107<br />University of Rochester<br />500 Joseph C Wilson Blvd.<br />Rochester, NY 14627</address>
+        <details class="disclosure"><summary>Lab gear</summary>
+          <p>Email the lab for shirts, hats, mugs, or stickers.</p>
+          <div class="gear-grid">
+            {Object.entries({ 'dad-hat': 'Hat', mug: 'Mug', shirt: 'Shirt', sticker: 'Sticker' }).map(([item, label]) => <img src={'/assets/images/gear/' + item + '.png'} alt={label} loading="lazy" />)}
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+</Base>

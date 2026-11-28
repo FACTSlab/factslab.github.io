@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import PeopleGrid from '../../components/PeopleGrid.astro';
+import RecordFilter from '../../components/RecordFilter.astro';
+import { membershipLabels, people } from '../../lib/lab';
+const current = people.filter(person => person.status === 'current');
+const groups = [
+  { label: membershipLabels.primary + 's', people: current.filter(person => person.membership === 'primary') },
+  { label: membershipLabels.affiliate + 's', people: current.filter(person => person.membership === 'affiliate') },
+  { label: 'Other current members', people: current.filter(person => !person.membership) },
+].filter(group => group.people.length);
+const alumni = people.filter(person => person.status === 'alumni');
+const alumniCategories = [...new Set(alumni.map(person => person.category))];
+const alumniGroups = alumniCategories.map(category => ({ category, members: alumni.filter(person => person.category === category) }));
+---
+<Base title="People" activeNav="people" description="Members and alumni of FACTS.lab.">
+  <PageIntro>
+    <h1>People</h1>
+  </PageIntro>
+  <div class="frame">
+    <RecordFilter field="Group" options={[...groups.map(group => group.label), ...new Set(current.map(person => person.category)), ...alumniCategories]} subject="people" target="people-results" />
+    <div id="people-results">
+      {groups.map(group => <section class="split-section people-section" data-filter-section>
+        <h2>{group.label}</h2>
+        <div><PeopleGrid people={group.people} group={group.label} indexed roster /></div>
+      </section>)}
+      <section class="split-section" data-filter-section>
+        <h2>Alumni</h2>
+        <div>
+          {alumniGroups.map(({ category, members }) => <details class="disclosure" data-filter-section>
+            <summary>{category} ({members.length})</summary>
+            <PeopleGrid people={members} indexed />
+          </details>)}
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

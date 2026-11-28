@@ -1,4 +1,8 @@
 ---
+topics:
+  - Clause selection
+  - Attitude predicates
+  - Lexical inference
 layout: projects
 title: MegaAttitude
 project_id: megaattitude

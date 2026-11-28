@@ -1,0 +1,79 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      refresh_metadata:
+        type: boolean
+        default: false
+        description: Refresh the public research metadata before building Pages
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Find the latest compatible research snapshots
+        id: snapshots
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            src/data/paper-metadata.json
+            src/data/software-metadata.json
+          key: lab-metadata-v1-${{ hashFiles('_data/papers.yml', 'public/assets/bibliography/*.bib', 'src/data/software.json', 'src/data/*-metadata.json', 'scripts/refresh-*-metadata.mjs', 'src/lib/research-stack.ts', 'src/lib/paper-doi.mjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lab-metadata-v1-${{ hashFiles('_data/papers.yml', 'public/assets/bibliography/*.bib', 'src/data/software.json', 'src/data/*-metadata.json', 'scripts/refresh-*-metadata.mjs', 'src/lib/research-stack.ts', 'src/lib/paper-doi.mjs') }}-
+      - name: Refresh lab papers and software metadata
+        if: inputs.refresh_metadata
+        run: npm run metadata:refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npm run metadata:check
+      - run: npm run build
+      - name: Verify the launch artifact
+        run: |
+          test "$(cat dist/CNAME)" = factslab.io
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin "$GITHUB_REF" | cut -f1)"
+      - name: Store validated research snapshots
+        if: inputs.refresh_metadata && steps.snapshots.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            src/data/paper-metadata.json
+            src/data/software-metadata.json
+          key: ${{ steps.snapshots.outputs.cache-primary-key }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

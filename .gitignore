@@ -1,7 +1,8 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
+node_modules/
+.astro/
+dist/
 .DS_Store
-vendor
+_site/
+.jekyll-cache/
+.jekyll-metadata
 Gemfile.lock

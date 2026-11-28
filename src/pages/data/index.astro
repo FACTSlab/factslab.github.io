@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProductRows from '../../components/ProductRows.astro';
+import RecordFilter from '../../components/RecordFilter.astro';
+import { datasets as featuredDatasets, getProducts, labSite, projects } from '../../lib/lab';
+const datasets = getProducts().filter(product => product.kind === 'dataset');
+const resources = projects.filter(project => ['decomp', 'megaattitude', 'supermereo', 'multivent'].includes(project.id));
+---
+<Base title="Dataset catalogue" activeNav="projects" description="Datasets, linguistic annotations, and explorers from FACTS.lab.">
+  <PageIntro>
+    <a class="back-link" href="/projects/">Research projects</a>
+    <h1>Dataset catalogue</h1>
+    <p>Datasets, linguistic annotations, and tools for exploring them.</p>
+  </PageIntro>
+  <div class="frame">
+    <section class="split-section"><h2>Datasets</h2><div>
+      <ul class="row-list">{featuredDatasets.map(dataset => <li><h3><a class="record-title" href={dataset.url.replace(labSite, '')}>{dataset.title}</a></h3><p>{dataset.description}</p></li>)}</ul>
+    </div></section>
+    <section class="split-section"><h2>Data from papers</h2><div>
+      <RecordFilter field="Type" options={['Dataset']} subject="datasets" target="legacy-dataset-results" />
+      <div id="legacy-dataset-results"><ProductRows products={datasets} indexed /></div>
+    </div></section>
+    <section class="split-section"><h2>Related research projects</h2><div>
+      <ul class="row-list">{resources.map(project => <li><h3><a class="record-title" href={project.path}>{project.title}</a></h3><p>{project.description}</p></li>)}</ul>
+    </div></section>
+  </div>
+</Base>

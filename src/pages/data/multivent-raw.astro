@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import FundingSources from '../../components/FundingSources.astro';
+import { connectionsUrl } from '../../lib/connections';
+import { fundingFor } from '../../lib/funding';
+import { labAuthorsFor, papersFor, projectsFor } from '../../lib/lab';
+import { multivent } from '../../lib/research-stack';
+
+const [paper] = papersFor([multivent.paper]);
+const record = 'dataset:' + multivent.id;
+const [project] = projectsFor([multivent.project]);
+const coauthors = labAuthorsFor(paper);
+const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: multivent.title, description: multivent.description, url: new URL(multivent.path, Astro.site), isBasedOn: multivent.repository };
+---
+<Base title={multivent.title} activeNav="projects" description={multivent.description} structuredData={metadata}>
+  <PageIntro>
+    <a class="back-link" href={project.path}>{project.title}</a>
+    <h1>{multivent.title}</h1>
+    <p>{multivent.description}</p>
+    <div class="link-row"><a href={multivent.repository}>Dataset on Hugging Face</a><a href={paper.path}>Benchmark paper</a><a href={connectionsUrl('dataset:' + multivent.id)}>Research connections</a></div>
+  </PageIntro>
+  <div class="frame">
+    <section class="split-section"><h2>Collection</h2><div class="prose">
+      <p>Access to the videos and annotations is managed by the dataset publisher on Hugging Face.</p>
+      <dl class="metadata">
+        <dt>Source videos</dt><dd>{multivent.videos.toLocaleString('en-US')}</dd>
+        <dt>Duration</dt><dd>{multivent.hours.toLocaleString('en-US')} hours</dd>
+        <dt>Event topics</dt><dd>{multivent.topics}</dd>
+        <dt>Queries</dt><dd>{multivent.queries}</dd>
+      </dl>
+    </div></section>
+    <section class="split-section"><h2>At FACTS.lab</h2><div>
+      <dl class="metadata">
+        <dt>Research</dt><dd><a href={project.path}>{project.title}</a></dd>
+        {fundingFor(record).length > 0 && <><dt>Funding</dt><dd><FundingSources record={record} /></dd></>}
+        <dt>Lab coauthors</dt><dd>{coauthors.map((person, index) => <Fragment>{index > 0 && ', '}<a href={person.path}>{person.name}</a></Fragment>)}</dd>
+      </dl>
+    </div></section>
+  </div>
+</Base>

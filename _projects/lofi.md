@@ -1,4 +1,7 @@
 ---
+topics:
+  - Semantic representation
+  - Logical form
 layout: projects
 title: LoFI
 project_id: lofi

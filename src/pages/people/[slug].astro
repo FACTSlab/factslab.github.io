@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import PaperByline from '../../components/PaperByline.astro';
+import { connectionsUrl } from '../../lib/connections';
+import { membershipLabels, people, plain, type Person } from '../../lib/lab';
+import { affiliationFor, contributionsFor, profileProjects } from '../../lib/project-contributions';
+
+export function getStaticPaths() {
+  return people.map(person => ({ params: { slug: person.slug }, props: { person } }));
+}
+
+const { person }: { person: Person } = Astro.props;
+const contributions = contributionsFor(person);
+const { papers, datasets, software } = contributions;
+const sections = [
+  { id: 'papers', label: 'Papers', records: papers },
+  { id: 'datasets', label: 'Datasets', records: datasets },
+  { id: 'software', label: 'Software', records: software },
+].filter(section => section.records.length);
+const memberships = profileProjects(person, contributions);
+const affiliation = affiliationFor(person);
+const portraitUrl = person.image ? new URL(person.image, Astro.site) : undefined;
+const metadata = {
+  '@context': 'https://schema.org', '@type': 'Person', name: person.name,
+  jobTitle: affiliation?.role ?? person.position,
+  affiliation: affiliation?.organization ? { '@type': 'Organization', name: affiliation.organization } : undefined,
+  url: new URL(person.path, Astro.site),
+  image: portraitUrl && person.imageSource
+    ? { '@type': 'ImageObject', contentUrl: portraitUrl, isBasedOn: person.imageSource }
+    : portraitUrl,
+  sameAs: person.website,
+};
+---
+<Base title={person.name} activeNav="people" description={plain(person.description)} structuredData={metadata}>
+  <PageIntro class="profile-head">
+    <div>
+      <a class="back-link" href="/people/">All people</a>
+      <h1>{person.name}</h1>
+      {affiliation
+        ? <p>{affiliation.role}{affiliation.organization && <Fragment> · {affiliation.organization}</Fragment>}</p>
+        : <p>{person.position ?? person.category}</p>}
+      {person.membership === 'affiliate' && <p class="profile-membership">{membershipLabels.affiliate}</p>}
+      {person.description && <p class="profile-description" set:html={person.description} />}
+      {(memberships.length > 0 || sections.length > 0 || person.website) && <div class="link-row">
+        {(memberships.length > 0 || sections.length > 0) && <a href={connectionsUrl('person:' + person.id)}>Research connections</a>}
+        {person.website && <a href={person.website}>{person.websiteLabel}</a>}
+      </div>}
+    </div>
+    {person.image && <div class="profile-image"><img class="portrait" width="300" height="360" src={person.image} alt={person.name} /></div>}
+  </PageIntro>
+  <div class="frame">
+    {sections.map(({ id, label, records }) => <section class="split-section" id={id} aria-labelledby={id + '-heading'}>
+      <h2 id={id + '-heading'}>{label}</h2>
+      <div>
+        <ul class="row-list profile-records" role="list">
+          {records.map(record => <li>
+            <h3><a class="record-title" href={record.url}>{record.label}</a></h3>
+            {record.authors && <p><PaperByline authors={record.authors} />{[record.year, record.venue].filter(Boolean).map(value => <Fragment> · {value}</Fragment>)}</p>}
+            {((record.role && id !== 'papers') || record.projects.length > 0 || record.repository) && <p class="contribution-context">
+              {record.role && id !== 'papers' && <span>{record.role}</span>}
+              {record.projects.map(project => <a href={project.path}>{project.title}</a>)}
+              {record.repository && <a href={record.repository.url} aria-label={'GitHub repository for ' + record.repository.label}>GitHub</a>}
+            </p>}
+          </li>)}
+        </ul>
+      </div>
+    </section>)}
+    {memberships.length > 0 && <section class="split-section" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <div>
+        <ul class="profile-projects" role="list">
+          {memberships.map(project => <li id={'project-' + project.id}><a href={project.path}>{project.title}</a></li>)}
+        </ul>
+      </div>
+    </section>}
+  </div>
+</Base>
+<style>
+  .profile-head .profile-membership { font-size: .9rem; }
+  .profile-records > li { border: 0; padding: 0; }
+  .profile-records { display: grid; gap: 1.2rem; }
+  .contribution-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .9rem; font-size: .82rem; }
+  .profile-projects { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 43rem) {
+    .profile-head .profile-image { width: min(55%, 9rem); }
+  }
+</style>

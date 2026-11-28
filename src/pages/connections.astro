@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { buildConnections, connectionKinds } from '../lib/connections';
+import { labSite } from '../lib/lab';
+import { projectCatalogue } from '../lib/catalog-projections';
+
+const records = await projectCatalogue(['contributors', 'relations', 'identifiers', 'category', 'year']);
+const graph = buildConnections(records, labSite);
+const starts = [
+  { kind: 'project', label: 'Projects' },
+  { kind: 'person', label: 'Lab members and alumni' },
+  { kind: 'paper', label: 'Papers' },
+  { kind: 'dataset', label: 'Datasets' },
+  { kind: 'software', label: 'Software' },
+].map(group => ({ ...group, options: graph.nodes.filter(node => node.kind === group.kind).sort((a, b) => a.title.localeCompare(b.title)) }));
+---
+<Base title="Research connections" activeNav="connections" pageTransitions={false} description="Explore connections between FACTS.lab people, projects, papers, datasets, and software.">
+  <PageIntro>
+    <h1>Research connections</h1>
+    <p>Select any node to center it and follow its connections.</p>
+  </PageIntro>
+  <div class="frame">
+    <div data-connections hidden>
+      <div class="connection-controls">
+        <label class="connection-start">Center on
+          <select data-start aria-controls="connection-plot">
+            {starts.map(group => <optgroup label={group.label}>
+              {group.options.map(node => <option value={node.id} selected={node.id === 'project:decomp'}>{node.title}{node.year ? ' (' + node.year + ')' : ''}</option>)}
+            </optgroup>)}
+          </select>
+        </label>
+        <div class="connection-filters" role="group" aria-label="Connection types">
+          {connectionKinds.map(kind => <label data-kind={kind.id}>
+            <input type="checkbox" value={kind.id} aria-controls="connection-plot" checked />
+            <span class="edge-key" aria-hidden="true"></span>{kind.label}
+          </label>)}
+        </div>
+      </div>
+      <div class="connection-plot" id="connection-plot" role="group" aria-label="Interactive research network" data-plot>
+        <svg aria-hidden="true" data-edges>
+          <defs>
+            <marker id="dataset-lineage-arrow" viewBox="0 0 8 8" refX="5.5" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M1 1 L6 4 L1 7" />
+            </marker>
+          </defs>
+        </svg>
+        <div class="network-nodes" data-marks></div>
+        <div class="connection-tooltip" data-connection-tooltip aria-hidden="true" hidden>
+          <strong></strong>
+          <span></span>
+        </div>
+      </div>
+      <div class="connection-footer">
+        <p role="status" data-status></p>
+        <button type="button" aria-controls="connection-list" aria-expanded="false" data-toggle-list hidden>List all connections</button>
+      </div>
+      <section class="connection-details" id="connection-details" data-inspect aria-labelledby="connection-title"></section>
+      <div class="connection-list" id="connection-list" data-list hidden></div>
+      <script type="application/json" data-graph set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+    </div>
+    <noscript><p>Browse <a href="/people/">lab members and alumni</a> or <a href="/projects/">research projects</a>.</p></noscript>
+  </div>
+</Base>
+<script>
+  import { bindConnections } from '../lib/connections-client';
+  const explorer = document.querySelector<HTMLElement>('[data-connections]');
+  if (explorer) bindConnections(explorer);
+</script>
+<style is:global>
+  [data-connections] {
+    --document-edge: var(--green);
+    --data-edge: #4b6478;
+    --lineage-edge: #614786;
+    --software-edge: #92523d;
+    --research-edge: #626a5f;
+  }
+  :root[data-theme="dark"] [data-connections] { --data-edge: #9db7ce; --lineage-edge: #c5ade8; --software-edge: #e39b7d; --research-edge: #a9b4a6; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) [data-connections] { --data-edge: #9db7ce; --lineage-edge: #c5ade8; --software-edge: #e39b7d; --research-edge: #a9b4a6; }
+  }
+  [data-connections] [data-kind="paper"], .network-node[data-node-kind="paper"] { --edge: var(--document-edge); }
+  [data-connections] [data-kind="dataset"], .network-node[data-node-kind="dataset"] { --edge: var(--data-edge); }
+  [data-connections] [data-kind="lineage"] { --edge: var(--lineage-edge); }
+  [data-connections] [data-kind="software"], .network-node[data-node-kind="software"] { --edge: var(--software-edge); }
+  [data-connections] [data-kind="research"],
+  .network-node:is([data-node-kind="person"], [data-node-kind="project"]) { --edge: var(--research-edge); }
+  .connection-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .35rem 1.3rem; margin-block-end: .8rem; }
+  .connection-start { display: grid; gap: .3rem; width: min(100%, 23rem); min-width: 0; font-size: .9rem; }
+  .connection-start select { width: 100%; min-height: 44px; border: 1px solid var(--control-rule); padding: .4rem .6rem; background: var(--paper); border-radius: 2px; text-overflow: ellipsis; }
+  .connection-filters { display: flex; flex-wrap: wrap; column-gap: .9rem; }
+  .connection-filters label { display: inline-flex; gap: .38rem; align-items: center; min-height: 38px; cursor: pointer; font-size: .86rem; }
+  .connection-filters input { accent-color: var(--edge); margin: 0; }
+  .edge-key { inline-size: 1.05rem; border-block-start: 2px solid var(--edge); }
+  [data-kind="dataset"] .edge-key { border-block-start-style: dashed; }
+  [data-kind="lineage"] .edge-key { position: relative; }
+  [data-kind="lineage"] .edge-key::after {
+    content: ""; position: absolute; inset-inline-end: 1px; inset-block-start: -.31rem;
+    width: .31rem; height: .31rem; border: solid var(--edge); border-width: 2px 2px 0 0; transform: rotate(45deg);
+  }
+  [data-kind="software"] .edge-key { border-block-start-style: dotted; }
+  [data-kind="research"] .edge-key { border-block-start-width: 1px; }
+  .connection-plot { position: relative; height: clamp(385px, 43vw, 470px); background: var(--plate); border-radius: 3px; }
+  .connection-plot > svg, .network-nodes { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .connection-plot > svg { pointer-events: none; }
+  .connection-edge { fill: none; stroke: var(--edge); stroke-width: 1.45; }
+  .connection-edge[data-kind="dataset"] { stroke-dasharray: 5 4; }
+  .connection-edge[data-kind="software"] { stroke-dasharray: 1 4; stroke-linecap: round; }
+  .connection-edge[data-kind="research"] { stroke-width: 1; }
+  .connection-edge[data-kind="lineage"] { stroke-width: 1.8; }
+  #dataset-lineage-arrow path { fill: none; stroke: var(--lineage-edge); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .network-node { position: absolute; transform: translate(-50%, -17px); width: var(--node-width); min-height: 48px; padding: 30px .2rem .15rem; border: 0; border-radius: 2px; background: transparent; text-align: center; }
+  .network-node .network-mark { position: absolute; left: 50%; top: 17px; transform: translate(-50%, -50%); width: 13px; height: 13px; border: 2px solid var(--plate); border-radius: 50%; background: var(--edge); }
+  .network-node:is([data-node-kind="project"], [data-node-kind="dataset"], [data-node-kind="software"]) .network-mark { border-radius: 2px; }
+  .network-node[data-node-kind="project"] .network-mark { background: var(--plate); border: 1px solid var(--ink); }
+  .network-node[data-node-kind="software"] .network-mark { transform: translate(-50%, -50%) rotate(45deg); }
+  .network-node[data-center] .network-mark { width: 24px; height: 24px; border: 3px solid var(--plate); background: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .network-node[data-center] { z-index: 1; }
+  .network-node[data-center] .network-caption { font-weight: 700; }
+  .network-node:hover .network-caption, .network-node:focus-visible .network-caption { text-decoration: underline; }
+  .network-caption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; color: var(--ink); background: var(--plate); font-size: .81rem; line-height: 1.22; }
+  .connection-tooltip {
+    position: absolute; z-index: 2; width: max-content; max-width: min(22rem, calc(100% - 16px));
+    padding: .6rem .75rem; border: 1px solid var(--control-rule); border-radius: 3px;
+    color: var(--ink); background: var(--paper); box-shadow: 0 2px 6px rgb(0 0 0 / .08);
+    font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere;
+  }
+  .connection-tooltip strong, .connection-tooltip span { display: block; }
+  .connection-tooltip span { margin-top: .24rem; color: var(--muted); }
+  .connection-footer { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1rem; min-height: 39px; }
+  .connection-footer p { margin: .55rem 0 0; color: var(--muted); font-size: .85rem; }
+  [data-connections] :is(.connection-footer, .connection-details, .network-list-group) button {
+    min-height: 38px; padding: 0; color: var(--green); background: transparent; border: 0; text-align: start; text-decoration: underline; text-underline-offset: .18em; font-size: .89rem;
+  }
+  .connection-details { max-width: var(--measure); margin-block-start: 1rem; }
+  .detail-kind { color: var(--muted); margin: 0 0 .22rem; font-size: .84rem; }
+  .connection-details h2 { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.7rem); overflow-wrap: anywhere; }
+  .detail-open { display: inline-flex; min-height: 38px; align-items: center; font-size: .92rem; }
+  .detail-route { margin: 0; color: var(--muted); font-size: .9rem; }
+  .detail-evidence { margin-inline-start: .85rem; }
+  .connection-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); gap: 1.05rem 1.3rem; margin-top: 1.35rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .network-list-group h3 { margin: 0; font-size: 1.02rem; }
+  .network-list-group ul { margin: .3rem 0 0; padding: 0; list-style: none; }
+  .network-list-group small { display: block; color: var(--muted); padding-bottom: .45rem; }
+  @media (max-width: 32rem) {
+    .network-caption { font-size: .76rem; }
+    .connection-filters { column-gap: .65rem; }
+  }
+</style>

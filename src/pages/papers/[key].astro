@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import PaperByline from '../../components/PaperByline.astro';
+import FundingSources from '../../components/FundingSources.astro';
+import { connectionsUrl } from '../../lib/connections';
+import { fundingFor } from '../../lib/funding';
+import { datasetsFor, labAuthorsFor, labSite, papers, projectsForPaper, type Paper } from '../../lib/lab';
+export function getStaticPaths() { return papers.map(paper => ({ params: { key: paper.key }, props: { paper } })); }
+const { paper }: { paper: Paper } = Astro.props;
+const record = 'paper:' + paper.key;
+const authors = labAuthorsFor(paper);
+const related = projectsForPaper(paper.key);
+const datasets = datasetsFor('describedBy', 'paper:' + paper.key);
+const sourceLinks = paper.links.filter(link => !datasets.some(dataset => dataset.url === link.url));
+const metadata = { '@context': 'https://schema.org', '@type': 'ScholarlyArticle', name: paper.title, author: paper.authors.map(name => ({ '@type': 'Person', name })), datePublished: paper.date || paper.year?.toString(), identifier: paper.doi, abstract: paper.abstract, url: new URL(paper.path, Astro.site) };
+---
+<Base title={paper.title} activeNav="papers" description={paper.abstract?.slice(0, 180) || paper.title} structuredData={metadata}>
+  <PageIntro>
+    <a class="back-link" href="/papers/">All papers</a>
+    <h1 class="record-heading">{paper.title}</h1>
+    {paper.authors.length > 0 && <p><PaperByline authors={paper.authors} /></p>}
+    {paper.citation ? <p>{paper.citation}</p> : <p>{[paper.venue, paper.year].filter(Boolean).join(', ')}</p>}
+    <div class="link-row">
+      {sourceLinks.map(link => <a href={link.url}>{link.label}</a>)}
+      {paper.chive && <a href={paper.chive.web}>Chive eprint</a>}
+      <a href={connectionsUrl('paper:' + paper.key)}>Research connections</a>
+    </div>
+  </PageIntro>
+  <div class="frame">
+    {(authors.length > 0 || related.length > 0 || datasets.length > 0) && <section class="split-section"><h2>At FACTS.lab</h2><div>
+      <dl class="metadata">
+        {authors.length > 0 && <><dt>Lab coauthors</dt><dd>{authors.map((person, index) => <Fragment>{index > 0 && ', '}<a href={person.path}>{person.name}</a></Fragment>)}</dd></>}
+        {related.length > 0 && <><dt>Research</dt><dd>{related.map((project, index) => <Fragment>{index > 0 && ', '}<a href={project.path}>{project.title}</a></Fragment>)}</dd></>}
+        {datasets.length > 0 && <><dt>Datasets</dt><dd>{datasets.map((dataset, index) => <Fragment>{index > 0 && ', '}<a href={dataset.url.replace(labSite, '')}>{dataset.title}</a></Fragment>)}</dd></>}
+      </dl>
+    </div></section>}
+    {paper.abstract && <section class="split-section"><h2>Abstract</h2><div class="prose">
+      {paper.chive ? <details class="disclosure">
+        <summary>Read the abstract from Chive</summary>
+        <p>{paper.abstract}</p>
+        {paper.keywords?.length && <p>Keywords · {paper.keywords.join(', ')}</p>}
+        <p><a href={paper.chive.web}>Open on Chive</a></p>
+      </details> : <p>{paper.abstract}</p>}
+    </div></section>}
+    {fundingFor(record).length > 0 && <section class="split-section"><h2>Funding</h2><div><FundingSources record={record} /></div></section>}
+    <section class="split-section"><h2>Citation</h2><div>
+      <details class="disclosure">
+        <summary>Bibliographic metadata</summary>
+        <dl class="metadata">
+          {Object.entries({ DOI: paper.doi, Year: paper.year, 'Publication date': paper.date, Venue: paper.venue, Publisher: paper.bibliographic.publisher, Volume: paper.bibliographic.volume, Issue: paper.bibliographic.issue, Pages: paper.bibliographic.pages, License: paper.license, 'AT URI': paper.chive?.uri }).map(([label, value]) => value && <Fragment><dt>{label}</dt><dd>{value}</dd></Fragment>)}
+          {paper.source && <><dt>Source</dt><dd><a href={paper.source}>DOI registry record</a></dd></>}
+        </dl>
+      </details>
+      {paper.bib && <details class="disclosure">
+        <summary>BibTeX</summary>
+        <pre id="paper-bib" class="bibtex">{paper.bib}</pre>
+        <div class="link-row">
+          <button type="button" class="bib-copy" data-bib-copy hidden>Copy BibTeX</button>
+          <a href={paper.bibUrl} download>Download BibTeX</a>
+        </div>
+        <p role="status" id="copy-status"></p>
+      </details>}
+    </div></section>
+  </div>
+</Base>
+<script>
+  function bindCopy() {
+    const button = document.querySelector<HTMLButtonElement>('[data-bib-copy]');
+    if (!button || !navigator.clipboard) return;
+    button.hidden = false;
+    button.onclick = async () => {
+      const status = document.getElementById('copy-status')!;
+      const bib = document.getElementById('paper-bib')?.textContent || '';
+      try {
+        await navigator.clipboard.writeText(bib);
+        status.textContent = 'BibTeX copied.';
+      } catch {
+        status.textContent = 'Clipboard access failed. Use the download link.';
+      }
+    };
+  }
+  bindCopy();
+  document.addEventListener('astro:page-load', bindCopy);
+</script>

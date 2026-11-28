@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import RecordFilter from '../../components/RecordFilter.astro';
+import { projects } from '../../lib/lab';
+---
+<Base title="Research projects" activeNav="projects" description="Research projects in formal and computational semantics at FACTS.lab.">
+  <PageIntro>
+    <h1>Research projects</h1>
+    <p>Research in formal and computational semantics at FACTS.lab.</p>
+  </PageIntro>
+  <div class="frame">
+    <RecordFilter subject="projects" target="project-results" />
+    <ul class="row-list" id="project-results">
+      {projects.map(project => (
+        <li data-record data-text={[project.title, project.description, ...(project.topics || []), project.text, project.explorer?.label, project.explorer?.url].filter(Boolean).join(' ')}>
+          <h2><a class="record-title" href={project.path}>{project.title}</a></h2><p>{project.description}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="link-row">
+      <a class="index-link" href="/data/">Dataset catalogue</a>
+    </p>
+  </div>
+</Base>

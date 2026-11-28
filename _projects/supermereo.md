@@ -1,4 +1,8 @@
 ---
+topics:
+  - Event structure
+  - Lexical aspect
+  - Judgment experiments
 layout: projects
 title: SuperMereo
 project_id: supermereo

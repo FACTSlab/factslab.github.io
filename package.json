@@ -1,0 +1,24 @@
+{
+  "name": "factslab-io",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "metadata:refresh": "node --experimental-strip-types scripts/refresh-paper-metadata.mjs && node scripts/refresh-software-metadata.mjs",
+    "metadata:check": "node --experimental-strip-types scripts/refresh-paper-metadata.mjs --check && node scripts/refresh-software-metadata.mjs --check",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "6.0.7",
+    "fuse.js": "7.1.0",
+    "js-yaml": "4.1.1",
+    "bibtex-parse": "2.1.0",
+    "@astrojs/markdown-remark": "7.0.1",
+    "d3-force": "3.0.0",
+    "@panproto/core": "0.78.0"
+  }
+}

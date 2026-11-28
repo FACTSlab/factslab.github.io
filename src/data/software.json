@@ -1,0 +1,82 @@
+[
+  {
+    "id": "chive", "title": "Chive", "kind": "Side project", "repo": "chive-pub/chive", "website": "https://chive.pub/",
+    "description": "A decentralized eprint service on AT Protocol.",
+    "credits": [{"person": "aswhite", "role": "Repository contributor"}]
+  },
+  {
+    "id": "fovea", "title": "FOVEA", "kind": "Application", "repo": "parafovea/fovea", "website": "https://fovea.video/",
+    "description": "Tools for developing annotation ontologies and annotating video.",
+    "credits": [{"person": "aswhite", "role": "Repository contributor"}],
+    "languageExclusions": {"TypeScript": ["annotation-tool/src/api/generated/"]}
+  },
+  {
+    "id": "protolab", "title": "ProtoLab", "kind": "Application", "repo": "panproto/protolab", "website": "https://panproto.dev/protolab/",
+    "description": "A visual editor for bidirectional data transformations.",
+    "context": "ProtoLab illustrates schema transformations using panproto.",
+    "credits": [{"person": "aswhite", "role": "Repository contributor"}]
+  },
+  {
+    "id": "fieldwork", "title": "Fieldwork", "kind": "Application", "repo": "idiolect-dev/fieldwork", "website": "https://idiolect.dev/fieldwork/",
+    "description": "A workshop for community schema curation on AT Protocol.",
+    "credits": [{"person": "aswhite", "role": "Repository contributor"}]
+  },
+  {
+    "id": "connotate", "title": "Connotate", "kind": "Application", "repo": "connotate/connotate",
+    "description": "A browser application for text annotation.",
+    "context": "Lab members developed this browser tool for natural language annotation.",
+    "credits": [
+      {"person": "ohai", "role": "Annotation tool development"},
+      {"person": "aimtiaz", "role": "Annotation tool development"},
+      {"person": "cnair", "role": "Annotation tool development"}
+    ]
+  },
+  {
+    "id": "decomp", "title": "Decomp", "kind": "Library", "repo": "decompositional-semantics-initiative/decomp",
+    "description": "Tools for working with the Universal Decompositional Semantics annotations.",
+    "projects": ["decomp"], "papers": ["white_universal_2016"],
+    "credits": [
+      {"person": "wgantt", "role": "Repository contributor"},
+      {"person": "svashishtha", "role": "Repository contributor"},
+      {"person": "aswhite", "role": "Repository contributor"}
+    ]
+  },
+  {
+    "id": "bead", "title": "Bead", "kind": "Library", "repo": "FACTSlab/bead", "website": "https://factslab.io/bead/",
+    "description": "A Python framework for designing, deploying, and analyzing linguistic judgment experiments.",
+    "credits": [{"person": "pkuchmiichuk", "role": "Repository contributor"}, {"person": "aswhite", "role": "Repository contributor"}]
+  },
+  {
+    "id": "glazing", "title": "Glazing", "kind": "Library", "repo": "FACTSlab/glazing",
+    "description": "Data models for syntactic and semantic frame ontologies.",
+    "credits": [{"person": "aswhite", "role": "Repository contributor"}]
+  },
+  {
+    "id": "lofi", "title": "LoFI", "kind": "Library", "repo": "logical-form-induction/lofi",
+    "description": "A framework for inducing typed logical forms from annotated language.",
+    "projects": ["lofi"], "credits": [{"person": "aswhite", "role": "Repository contributor"}]
+  },
+  {
+    "id": "pds", "title": "PDS", "kind": "Library", "repo": "probabilistic-dynamic-semantics/pds",
+    "description": "A Haskell library for probabilistic semantic grammars.",
+    "projects": ["pds"], "papers": ["grove_probabilistic_2024"],
+    "credits": [{"person": "jgrove", "role": "Repository contributor"}]
+  },
+  {
+    "id": "lairs", "title": "LAIRS", "kind": "Library", "repo": "layers-pub/lairs", "website": "https://layers.pub/lairs/",
+    "description": "A read and write client library for Layers datasets.",
+    "credits": [{"person": "aswhite", "role": "Repository contributor"}],
+    "languageExclusions": {"Python": ["lairs/records/_generated/"]}
+  },
+  {
+    "id": "layers", "title": "Layers", "kind": "Library", "repo": "layers-pub/layers", "website": "https://layers.pub/",
+    "description": "Composable linguistic annotation records on AT Protocol.",
+    "context": "Lab dataset records can link to the publishing account and collection that supply an explorer.",
+    "datasets": ["aspect-is-not-fixed"]
+  },
+  {
+    "id": "panproto", "title": "panproto", "kind": "Library", "repo": "panproto/panproto", "website": "https://panproto.dev/",
+    "description": "Schema parsing, migration, and version control.",
+    "context": "FACTS.lab uses a versioned research catalogue schema that panproto parses into a schema graph."
+  }
+]

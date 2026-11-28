@@ -3,6 +3,7 @@ layout: person
 title: Claire Sun
 person_id: csun
 category: PhD
+membership: affiliate
 position: Graduate Researcher
 order: 3
 website: null

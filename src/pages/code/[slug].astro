@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import PaperRows from '../../components/PaperRows.astro';
+import FundingSources from '../../components/FundingSources.astro';
+import { connectionsUrl } from '../../lib/connections';
+import { fundingFor } from '../../lib/funding';
+import { datasets, labSite, papersFor, projectsFor, softwareCredits } from '../../lib/lab';
+import { softwareTools, type SoftwareTool } from '../../lib/software';
+
+export function getStaticPaths() {
+  return softwareTools.map(tool => ({ params: { slug: tool.id }, props: { tool } }));
+}
+
+const { tool }: { tool: SoftwareTool } = Astro.props;
+const sideProject = tool.kind === 'Side project';
+const record = 'software:' + tool.id;
+const credits = softwareCredits(tool);
+const projects = projectsFor(tool.projects);
+const papers = papersFor(tool.papers);
+const relatedData = datasets.filter(dataset => tool.datasets.some(id => dataset.id === 'dataset:' + id));
+const total = tool.languages.reduce((sum, [, bytes]) => sum + bytes, 0);
+const metadata = {
+  '@context': 'https://schema.org', '@type': 'SoftwareSourceCode',
+  name: tool.title, description: tool.description, codeRepository: tool.repository, url: new URL(tool.path, Astro.site),
+  contributor: credits.map(credit => ({ '@type': 'Person', name: credit.name, url: new URL(credit.path, Astro.site) })),
+};
+---
+<Base title={tool.title} activeNav="code" description={tool.description} structuredData={metadata}>
+  <PageIntro>
+    <a class="back-link" href="/code/">All code</a>
+    <h1>{tool.title}</h1>
+    <p>{tool.description}</p>
+    <div class="link-row">
+      <a href={tool.repository}>Source on GitHub</a>
+      {tool.website && <a href={tool.website}>Software website</a>}
+      {!sideProject && <a href={connectionsUrl('software:' + tool.id)}>Research connections</a>}
+    </div>
+  </PageIntro>
+  <div class="frame">
+    {(tool.context || credits.length > 0 || projects.length > 0 || relatedData.length > 0) && <section class="split-section"><h2>{sideProject ? 'Contributors' : 'At FACTS.lab'}</h2><div class="prose">
+      {tool.context && <p>{tool.context}</p>}
+      {credits.length > 0 && <dl class="metadata">
+        {credits.map(credit => <Fragment><dt><a href={credit.path}>{credit.name}</a></dt><dd>{credit.role}</dd></Fragment>)}
+      </dl>}
+      {(projects.length > 0 || relatedData.length > 0) && <div class="link-row">
+        {projects.map(project => <a href={project.path}>{project.title} project</a>)}
+        {relatedData.map(dataset => <a href={dataset.url.replace(labSite, '')}>{dataset.title} dataset</a>)}
+      </div>}
+    </div></section>}
+    {papers.length > 0 && <section class="split-section"><h2>Related papers</h2><div><PaperRows papers={papers} /></div></section>}
+    {fundingFor(record).length > 0 && <section class="split-section"><h2>Funding</h2><div><FundingSources record={record} /></div></section>}
+    {(tool.languages.length > 0 || tool.license) && <section class="split-section"><h2>Repository</h2><div>
+      {tool.license && <p>License <strong>{tool.license}</strong></p>}
+      {total > 0 && <dl class="metadata">
+        {tool.languages.map(([name, bytes]) => <Fragment>
+          <dt><a href={'/code/languages/?' + new URLSearchParams({ language: name })}>{name}</a></dt>
+          <dd>{bytes / total < .001 ? '<0.1%' : (100 * bytes / total).toFixed(1) + '%'}</dd>
+        </Fragment>)}
+      </dl>}
+    </div></section>}
+  </div>
+</Base>
