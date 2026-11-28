@@ -1,6 +1,8 @@
 const schemaUrl = '/research-catalog.schema.json';
 
 export type RecordKind = 'person' | 'project' | 'paper' | 'talk' | 'software' | 'dataset' | 'explorer';
+export type LabMembership = 'primary' | 'affiliate';
+
 export interface Funding {
   name: string;
   program?: string;
@@ -37,6 +39,7 @@ export interface CatalogRecord {
   venue?: string;
   status?: 'current' | 'alumni' | 'archived' | 'released' | 'in-development';
   role?: string;
+  membership?: LabMembership;
   currentAffiliation?: CurrentAffiliation;
   category?: string;
   license?: string;

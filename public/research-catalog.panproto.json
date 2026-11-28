@@ -451,6 +451,20 @@
     [
       [
         "root:$defs/record",
+        "root:$defs/record.membership"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "membership",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.membership"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
         "root:$defs/record.methods"
       ],
       [
@@ -1569,6 +1583,12 @@
         "value": "uri"
       }
     ],
+    "root:$defs/record.membership": [
+      {
+        "sort": "enum",
+        "value": "primary,affiliate"
+      }
+    ],
     "root:$defs/record.provenance": [
       {
         "sort": "additionalProperties",
@@ -1917,6 +1937,15 @@
         "name": "links",
         "src": "root:$defs/record",
         "tgt": "root:$defs/record.links"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "membership",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.membership"
       },
       "prop"
     ],
@@ -3089,6 +3118,14 @@
         "tgt": "root:$defs/record.links:items.url"
       }
     ],
+    "root:$defs/record.membership": [
+      {
+        "kind": "prop",
+        "name": "membership",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.membership"
+      }
+    ],
     "root:$defs/record.methods": [
       {
         "kind": "prop",
@@ -3481,6 +3518,12 @@
         "name": "links",
         "src": "root:$defs/record",
         "tgt": "root:$defs/record.links"
+      },
+      {
+        "kind": "prop",
+        "name": "membership",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.membership"
       },
       {
         "kind": "prop",
@@ -4282,6 +4325,11 @@
     "root:$defs/record.links:items.url": {
       "id": "root:$defs/record.links:items.url",
       "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.membership": {
+      "id": "root:$defs/record.membership",
+      "kind": "object",
       "nsid": null
     },
     "root:$defs/record.methods": {

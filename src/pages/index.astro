@@ -26,10 +26,10 @@ const identity = { '@context': 'https://schema.org', '@type': 'Organization', na
       </div>
     </section>
     <section class="split-section people-section">
-      <h2>People</h2>
+      <h2>Primary members</h2>
       <div>
-        <PeopleGrid people={people.filter(person => person.status === 'current')} roster />
-        <p class="link-row"><a class="index-link" href="/people/">Members and alumni</a></p>
+        <PeopleGrid people={people.filter(person => person.membership === 'primary')} roster />
+        <p class="link-row"><a class="index-link" href="/people/">All members and alumni</a></p>
       </div>
     </section>
     <section class="split-section" id="contact">

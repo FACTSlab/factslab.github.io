@@ -1,10 +1,10 @@
 ---
 import type { Person } from '../lib/lab';
-interface Props { people: Person[]; indexed?: boolean; roster?: boolean }
-const { people, indexed = false, roster = false } = Astro.props;
+interface Props { people: Person[]; indexed?: boolean; roster?: boolean; group?: string }
+const { people, indexed = false, roster = false, group } = Astro.props;
 ---
 <ul class:list={['people-grid', { 'people-grid-roster': roster }]}>
-  {people.map(person => <li data-record={indexed ? true : undefined} data-kind={person.category} data-text={[person.name, person.category, person.position, person.currentAffiliation?.role, person.currentAffiliation?.organization, person.description].filter(Boolean).join(' ')}>
+  {people.map(person => <li data-record={indexed ? true : undefined} data-kind={person.category} data-group={group} data-text={[person.name, person.category, group, person.position, person.currentAffiliation?.role, person.currentAffiliation?.organization, person.description].filter(Boolean).join(' ')}>
     <a href={person.path}>
       {person.image
         ? <img class="portrait" width="300" height="360" loading="lazy" decoding="async" src={person.image} alt="" />

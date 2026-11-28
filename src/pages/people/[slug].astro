@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import PaperByline from '../../components/PaperByline.astro';
 import { connectionsUrl } from '../../lib/connections';
-import { people, plain, type Person } from '../../lib/lab';
+import { membershipLabels, people, plain, type Person } from '../../lib/lab';
 import { affiliationFor, contributionsFor, profileProjects } from '../../lib/project-contributions';
 
 export function getStaticPaths() {
@@ -40,6 +40,7 @@ const metadata = {
       {affiliation
         ? <p>{affiliation.role}{affiliation.organization && <Fragment> · {affiliation.organization}</Fragment>}</p>
         : <p>{person.position ?? person.category}</p>}
+      {person.membership === 'affiliate' && <p class="profile-membership">{membershipLabels.affiliate}</p>}
       {person.description && <p class="profile-description" set:html={person.description} />}
       {(memberships.length > 0 || sections.length > 0 || person.website) && <div class="link-row">
         {(memberships.length > 0 || sections.length > 0) && <a href={connectionsUrl('person:' + person.id)}>Research connections</a>}
@@ -76,6 +77,7 @@ const metadata = {
   </div>
 </Base>
 <style>
+  .profile-head .profile-membership { font-size: .9rem; }
   .profile-records > li { border: 0; padding: 0; }
   .profile-records { display: grid; gap: 1.2rem; }
   .contribution-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .9rem; font-size: .82rem; }

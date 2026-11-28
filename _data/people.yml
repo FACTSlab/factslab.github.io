@@ -359,6 +359,52 @@ people:
     projects: null
     papers: null
     description: WooJin is a second-year PhD student in Linguistics advised by Aaron White. His research interests include semantic theory and natural language understanding.
+  chsu:
+    name: Chia-Hsiang Hsu
+    projects:
+    - zulu
+    topics:
+    - Syntax–semantics interface
+    - Clause embedding
+    description: Chia-Hsiang Hsu works on Subordinate Clause Typology and is interested in the syntax–semantics interface and clause embedding.
+  bbei:
+    name: Beicheng Bei
+    image: /assets/images/people/beicheng-bei.webp
+    imageSource: https://www.sas.rochester.edu/lin/people/grad/bei-beicheng/bay.jpeg
+    topics:
+    - Large language models
+    - Natural language processing
+    - Semantics
+    - Narrative understanding
+    - Creative writing
+    description: Beicheng's interests include large language models, natural language processing, semantics, narrative understanding, and creative writing.
+  cguo:
+    name: Chen Guo
+  akarandikar:
+    name: Aseema Karandikar
+    image: /assets/images/people/aseema-karandikar.webp
+    imageSource: https://www.sas.rochester.edu/lin/people/grad/karandikar-aseema/aseema-karandikar.jpeg
+    topics:
+    - Natural language processing
+    - Indo-Aryan syntax and semantics
+    description: Aseema is interested in natural language processing and the syntax and semantics of Indo-Aryan languages.
+  yliu:
+    name: Yixiang Liu
+    image: /assets/images/people/yixiang-liu.webp
+    imageSource: https://www.sas.rochester.edu/lin/people/grad/liu-yixiang/liu-yixiang.jpg
+    topics:
+    - Natural language processing
+    - Semantics
+    description: Yixiang is interested in natural language processing and semantics.
+  smoore:
+    name: Sydney Moore
+    image: /assets/images/people/sydney-moore.webp
+    imageSource: https://www.sas.rochester.edu/lin/people/grad/moore-sydney/sydney-moore.jpg
+    topics:
+    - Computational linguistics
+    - Semantics
+    - Psycholinguistics
+    description: Sydney is interested in computational linguistics, semantics, and psycholinguistics.
   cjin:
     name: Chihsheng Jin
     website: https://chihshengj.github.io/

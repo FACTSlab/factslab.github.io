@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { load } from 'js-yaml';
 import { entries } from 'bibtex-parse';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import { webUrl, type CatalogRecord, type CurrentAffiliation, type RecordLink } from './catalog';
+import { webUrl, type CatalogRecord, type CurrentAffiliation, type LabMembership, type RecordLink } from './catalog';
 import { fundingFor } from './funding';
 import { aspect, multivent } from './research-stack';
 import { connectionsPath } from './connections';
@@ -13,8 +13,9 @@ import aspectRecords from '../data/aspect-record-content.json';
 import type { SearchItem } from './site-search';
 
 export const labSite = 'https://factslab.io';
-type ProfileData = { name?: string; description?: string; image?: string; imageSource?: string; website?: string; websiteLabel?: string; projects?: string[]; papers?: string[] };
-type ProfilePage = { person_id: string; title: string; category: string; published?: boolean; order?: number; position?: string; description?: string; image?: string; website?: string };
+export const membershipLabels = { primary: 'Primary member', affiliate: 'Affiliate member' } satisfies Record<LabMembership, string>;
+type ProfileData = { name?: string; description?: string; image?: string; imageSource?: string; website?: string; websiteLabel?: string; projects?: string[]; papers?: string[]; topics?: string[] };
+type ProfilePage = { person_id: string; title: string; category: string; membership?: LabMembership; published?: boolean; order?: number; position?: string; description?: string; image?: string; website?: string };
 type ProjectPage = {
   topics?: string[]; project_id: string; title: string;
   published?: boolean; description?: string; text?: string; website?: string;
@@ -37,6 +38,20 @@ export const plain = (text: string) => text.replace(/<[^>]*>/g, '').replace(/&(n
 const bibText = (value: string | undefined) => value?.replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
 const absolute = (path: string) => new URL(path, labSite).href;
 
+const seniorityByCategory = new Map([
+  ['Faculty', 1],
+  ['Postdoc', 2],
+  ['PhD', 3],
+  ['MA', 4], ['MS', 4], ['Masters', 4],
+  ['Undergrad', 5], ['Undergraduate', 5],
+  ['Other', 6],
+]);
+
+function seniority(person: { category: string; position?: string }) {
+  if (person.position === 'Director') return 0;
+  return seniorityByCategory.get(person.category.replace(/ Alumni$/, '')) ?? 7;
+}
+
 function frontmatter<T extends { published?: boolean }>(dir: string): { slug: string; fields: T }[] {
   return readdirSync(join(root, dir)).filter(name => name.endsWith('.md')).flatMap(filename => {
     const match = readFileSync(join(root, dir, filename), 'utf8').match(/^\s*---[^\S\n]*\n([\s\S]*?)\n---(?:\n|$)/);
@@ -49,19 +64,23 @@ function frontmatter<T extends { published?: boolean }>(dir: string): { slug: st
 export const people = frontmatter<ProfilePage>('_people').map(({ slug, fields }) => {
   const info = data[fields.person_id] || {};
   const status = /Alumni/i.test(fields.category) ? 'alumni' as const : 'current' as const;
+  const membership = fields.membership;
+  if (membership !== undefined && (status !== 'current' || !Object.hasOwn(membershipLabels, membership))) {
+    throw new Error('Invalid lab membership for ' + fields.person_id);
+  }
   return {
     id: fields.person_id, slug, path: '/people/' + slug + '/', name: info.name || fields.title,
     category: fields.category.replace('Undergrad Alumni', 'Undergraduate Alumni').trim(),
-    status, position: status === 'current' ? fields.position?.trim() : undefined, order: fields.order ?? 99,
+    status, membership, position: status === 'current' ? fields.position?.trim() : undefined, order: fields.order ?? 99,
     currentAffiliation: alumni[fields.person_id],
     image: publicFile(info.image?.trim()) || publicFile(fields.image?.trim()),
     imageSource: webUrl(info.imageSource, labSite),
     website: webUrl(info.website || fields.website, labSite),
     websiteLabel: info.websiteLabel ?? 'Personal website',
-    description: info.description || fields.description || '',
+    description: info.description || fields.description || '', topics: info.topics,
     projects: info.projects || [], papers: [...(info.papers || []), ...(fields.person_id === 'aswhite' ? ['white_aspect_2026'] : [])],
   };
-}).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+}).sort((a, b) => seniority(a) - seniority(b) || a.order - b.order || a.name.localeCompare(b.name));
 
 for (const id of Object.keys(alumni)) {
   if (!people.some(person => person.id === id && person.status === 'alumni')) {
@@ -259,7 +278,7 @@ export function getCatalog(): CatalogRecord[] {
   const catalogPeople: CatalogRecord[] = people.map(person => ({
     id: 'person:' + person.id, kind: 'person', title: person.name, url: absolute(person.path),
     description: plain(person.description), status: person.status, category: person.category, role: person.position,
-    currentAffiliation: person.currentAffiliation,
+    membership: person.membership, currentAffiliation: person.currentAffiliation, topics: person.topics,
     links: person.website || (person.image && person.imageSource) ? [
       ...(person.website ? [{ label: 'Website', url: person.website }] : []),
       ...(person.image && person.imageSource ? [
@@ -347,7 +366,7 @@ export function getCatalog(): CatalogRecord[] {
 const typeLabels = { person: 'Person', project: 'Project', paper: 'Paper', talk: 'Talk', software: 'Code', dataset: 'Dataset', explorer: 'Explorer' };
 
 export const searchRecordFields = [
-  'description', 'abstract', 'category', 'status', 'license', 'topics', 'funding', 'methods',
+  'description', 'abstract', 'category', 'status', 'membership', 'license', 'topics', 'funding', 'methods',
   'identifiers', 'contributors', 'role', 'currentAffiliation', 'year', 'venue', 'links',
 ] as const satisfies readonly (keyof CatalogRecord)[];
 type SearchRecord = Pick<CatalogRecord, 'id' | 'kind' | 'title' | 'url' | typeof searchRecordFields[number]>;
@@ -355,7 +374,7 @@ type SearchRecord = Pick<CatalogRecord, 'id' | 'kind' | 'title' | 'url' | typeof
 export function getSearchItems(catalogue: SearchRecord[]): SearchItem[] {
   const records = catalogue.filter(record => record.kind !== 'software').map(record => ({
     type: typeLabels[record.kind], title: record.title, url: record.url.replace(labSite, ''),
-    description: [record.role, record.currentAffiliation?.role, record.currentAffiliation?.organization, record.contributors?.map(person => person.name).join(', '), record.year, record.venue].filter(Boolean).join(' / ') || record.description,
+    description: [record.role, record.membership && membershipLabels[record.membership], record.currentAffiliation?.role, record.currentAffiliation?.organization, record.contributors?.map(person => person.name).join(', '), record.year, record.venue].filter(Boolean).join(' / ') || record.description,
     keywords: [record.description, record.abstract, record.category, record.status, record.license, record.topics?.join(' '), record.funding?.map(item => [item.name, item.program, item.award].filter(Boolean).join(' ')).join(' '), record.methods?.join(' '), record.identifiers?.map(item => item.value).join(' '), record.kind === 'project' && record.links?.map(link => [link.label, link.url].join(' ')).join(' ')].filter(Boolean).join(' '),
   }));
   return [

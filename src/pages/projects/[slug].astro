@@ -56,7 +56,7 @@ const metadata = { '@context': 'https://schema.org', '@type': 'ResearchProject',
     {project.collaborators.length > 0 && <section class="split-section"><h2>Collaborating institutions</h2><div>
       <ul class="row-list">{project.collaborators.map(item => <li><a href={item.url}>{item.label}</a></li>)}</ul>
     </div></section>}
-    {fundingFor(record).length > 0 && <section class="split-section"><h2>Funding</h2><div><FundingSources record={record} showDetails /></div></section>}
+    {fundingFor(record).length > 0 && <section class="split-section"><h2>Funding</h2><div><FundingSources record={record} /></div></section>}
     {body && <section class="split-section"><h2>About the project</h2><div>
       {project.topics?.length && <details class="disclosure"><summary>Topics</summary><p>{project.topics.join(', ')}</p></details>}
       <details class="disclosure"><summary>Full project description</summary><div class="prose" set:html={body} /></details>

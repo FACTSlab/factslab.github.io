@@ -86,6 +86,12 @@
         "role": {
           "type": "string"
         },
+        "membership": {
+          "enum": [
+            "primary",
+            "affiliate"
+          ]
+        },
         "currentAffiliation": {
           "type": "object",
           "additionalProperties": false,

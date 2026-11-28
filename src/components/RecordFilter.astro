@@ -31,7 +31,7 @@ const { field, options = [], subject, target } = Astro.props;
         const facet = select?.value || '';
         let visible = 0;
         records.forEach((record, index) => {
-          const match = (!facet || record.dataset.kind === facet) && terms.every(term => byText[index].includes(term));
+          const match = (!facet || record.dataset.kind === facet || record.dataset.group === facet) && terms.every(term => byText[index].includes(term));
           record.hidden = !match;
           if (match) visible++;
           // Alumni are collapsed for ordinary browsing and opened on a relevant exact filter.
