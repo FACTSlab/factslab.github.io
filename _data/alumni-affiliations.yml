@@ -37,7 +37,7 @@ gkim:
 han:
   role: NLP Engineer
   source: https://anyhannah.github.io/
-  checked: '2026-11-27'
+  checked: '2026-11-28'
 jgrove:
   role: Assistant Professor of Linguistics
   organization: University of Florida
@@ -85,9 +85,9 @@ vthikekar:
   checked: '2026-11-27'
 wgantt:
   role: Research Scientist
-  organization: Johns Hopkins University, Human Language Technology Center of Excellence
-  source: https://hltcoe.jhu.edu/researcher/will-walden/
-  checked: '2026-11-27'
+  organization: Johns Hopkins University
+  source: https://wgantt.github.io/personal-website/
+  checked: '2026-11-28'
 wgu:
   role: PhD Student in Computer Science
   organization: Arizona State University

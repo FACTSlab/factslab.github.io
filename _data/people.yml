@@ -389,14 +389,6 @@ people:
     - Natural language processing
     - Indo-Aryan syntax and semantics
     description: Aseema is interested in natural language processing and the syntax and semantics of Indo-Aryan languages.
-  yliu:
-    name: Yixiang Liu
-    image: /assets/images/people/yixiang-liu.webp
-    imageSource: https://www.sas.rochester.edu/lin/people/grad/liu-yixiang/liu-yixiang.jpg
-    topics:
-    - Natural language processing
-    - Semantics
-    description: Yixiang is interested in natural language processing and semantics.
   smoore:
     name: Sydney Moore
     image: /assets/images/people/sydney-moore.webp
