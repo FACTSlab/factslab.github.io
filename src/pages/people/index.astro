@@ -12,28 +12,42 @@ const groups = [
 ].filter(group => group.people.length);
 const alumni = people.filter(person => person.status === 'alumni');
 const alumniCategories = [...new Set(alumni.map(person => person.category))];
-const alumniGroups = alumniCategories.map(category => ({ category, members: alumni.filter(person => person.category === category) }));
+const alumniLabels: Record<string, string> = {
+  'Postdoc Alumni': 'Postdocs',
+  'PhD Alumni': 'PhD',
+  'Masters Alumni': 'Master’s',
+  'Undergraduate Alumni': 'Undergraduates',
+  'Other Alumni': 'Other alumni',
+};
+const alumniGroups = alumniCategories.map(category => ({
+  label: alumniLabels[category] ?? category,
+  members: alumni.filter(person => person.category === category),
+}));
 ---
 <Base title="People" activeNav="people" description="Members and alumni of FACTS.lab.">
   <PageIntro>
     <h1>People</h1>
   </PageIntro>
   <div class="frame">
-    <RecordFilter field="Group" options={[...groups.map(group => group.label), ...new Set(current.map(person => person.category)), ...alumniCategories]} subject="people" target="people-results" />
+    <RecordFilter subject="people" target="people-results" />
     <div id="people-results">
       {groups.map(group => <section class="split-section people-section" data-filter-section>
         <h2>{group.label}</h2>
         <div><PeopleGrid people={group.people} group={group.label} indexed roster /></div>
       </section>)}
-      <section class="split-section" data-filter-section>
+      <section class="split-section people-section" data-filter-section>
         <h2>Alumni</h2>
-        <div>
-          {alumniGroups.map(({ category, members }) => <details class="disclosure" data-filter-section>
-            <summary>{category} ({members.length})</summary>
-            <PeopleGrid people={members} indexed />
-          </details>)}
+        <div class="alumni-groups">
+          {alumniGroups.map(({ label, members }) => <section class="alumni-group" data-filter-section>
+            <h3>{label}</h3>
+            <PeopleGrid people={members} group={label} indexed roster />
+          </section>)}
         </div>
       </section>
     </div>
   </div>
 </Base>
+<style>
+  .alumni-groups { display: grid; gap: clamp(1.65rem, 3vw, 2.45rem); }
+  .alumni-group h3 { margin: 0 0 .9rem; font: 600 1.03rem/1.3 var(--sans); }
+</style>
