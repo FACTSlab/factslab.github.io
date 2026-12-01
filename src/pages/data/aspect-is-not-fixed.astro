@@ -11,7 +11,8 @@ const eprint = citeChive(aspect.chiveUri)!;
 const record = 'dataset:' + aspect.id;
 const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: aspect.title, description: aspect.description, creator: aspect.authors.map(name => ({ '@type': 'Person', name })), datePublished: String(aspect.year), license: 'https://creativecommons.org/licenses/by-sa/4.0/', isBasedOn: aspect.source, url: new URL(Astro.url.pathname, Astro.site) };
 ---
-<Base title={aspect.title} activeNav="projects" description={aspect.description} structuredData={metadata}>
+<Base title={aspect.title} activeNav="projects" description={aspect.description} structuredData={metadata} pageTransitions={false}>
+  <link rel="stylesheet" href="/data/aspect-is-not-fixed/explorer.css" />
   <PageIntro>
     <a class="back-link" href="/projects/supermereo/">SuperMereo</a>
     <h1 class="record-heading">{aspect.title}</h1>
@@ -19,6 +20,14 @@ const metadata = { '@context': 'https://schema.org', '@type': 'Dataset', name: a
     <p>{aspect.description}</p>
     <div class="link-row"><a href={eprint.web}>Paper on Chive</a><a href={aspect.source}>Source data and analysis</a><a href={connectionsUrl('dataset:' + aspect.id)}>Research connections</a></div>
   </PageIntro>
+  <div class="aspect-explorer">
+    <nav class="tabs" aria-label="Explorer views"><div class="frame">
+      <a href="#/verbs">Verbs</a><a href="#/variation">Variation</a><a href="#/similarity">Similarity</a><a href="#/layers">Layers records</a>
+    </div></nav>
+    <div class="frame" id="view" tabindex="-1"><noscript><p>The explorer needs JavaScript.</p></noscript></div>
+    <div id="tip" role="status" hidden></div>
+  </div>
+  <script is:inline type="module" src="/data/aspect-is-not-fixed/app.js"></script>
   <div class="frame">
     <section class="split-section"><h2>Dataset details</h2><div>
       <dl class="metadata">
