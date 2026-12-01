@@ -1,0 +1,4685 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/bdedc0f63558499dc40cf27b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/1fb04efc2ea9ab3d5085c543",
+      "text": "The organization broke the thing.",
+      "verb": "break",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.67015,
+        "overlap-in-logit": 3.61354,
+        "overlap-for-logit": 4.35398
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/5b44a3516cbd78cb940f3416",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/5c6a44dcbb26cef3f45db555",
+      "text": "The person broke the thing.",
+      "verb": "break",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 4.75532,
+        "overlap-in-logit": 4.55157,
+        "overlap-for-logit": 4.7081
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0a0fe98298b4318b0e83f334",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c8167a27ec0573957960df17",
+      "text": "The burglar broke the window.",
+      "verb": "break",
+      "generality": "contentful",
+      "roleset": "break.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 5.3476,
+        "overlap-in-logit": 3.90632,
+        "overlap-for-logit": 4.18957
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/db64f4effc89cf79e8edb7f2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ad365b25d3345ce89fc6cae8",
+      "text": "The company broke the law.",
+      "verb": "break",
+      "generality": "contentful",
+      "roleset": "break.18",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.38007,
+        "overlap-in-logit": 1.95753,
+        "overlap-for-logit": 5.16081
+      },
+      "unit": "decades"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9bbc3529b9d0f16c6ac816b7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/2f338212caff9bc22b4b49bf",
+      "text": "The doctor broke the news.",
+      "verb": "break",
+      "generality": "contentful",
+      "roleset": "break.13",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 3.50533,
+        "overlap-in-logit": 3.22383,
+        "overlap-for-logit": 2.87924
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/439606c2ec48eca00e36c87a",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d668ec209405e84205bc410d",
+      "text": "The guest broke the plate.",
+      "verb": "break",
+      "generality": "contentful",
+      "roleset": "break.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 5.34382,
+        "overlap-in-logit": 3.90278,
+        "overlap-for-logit": 4.31576
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d55e9867e492c276780f2456",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/cc094287794039b6c7c62902",
+      "text": "The journalist broke the story.",
+      "verb": "break",
+      "generality": "contentful",
+      "roleset": "break.13",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 3.95673,
+        "overlap-in-logit": 2.95139,
+        "overlap-for-logit": 2.80791
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8e6378fcfff545747865cea2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/04be72babc6292c5e4925f52",
+      "text": "The president broke the promise.",
+      "verb": "break",
+      "generality": "contentful",
+      "roleset": "break.18",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.22884,
+        "overlap-in-logit": 2.79732,
+        "overlap-for-logit": 3.13874
+      },
+      "unit": "days"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/b2767dff92d62d403171db75",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ab902e54112d39aeba23bc44",
+      "text": "X broke Y.",
+      "verb": "break",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.46816,
+        "overlap-in-logit": 3.17263,
+        "overlap-for-logit": 3.83299
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/bed5cc14601ec1bd6197867a",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/baaa3c3c85c67901ccb36a5a",
+      "text": "The person bumped the thing.",
+      "verb": "bump",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.972868,
+        "overlap-in-logit": 4.68315,
+        "overlap-for-logit": 6.04265
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/243f81d40787bf0c5f8b08e4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/fd8d4282827d3a31496ff579",
+      "text": "The thing bumped the other thing.",
+      "verb": "bump",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.0213817,
+        "overlap-in-logit": 4.58348,
+        "overlap-for-logit": 6.97721
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/70c1d8c0559b502474f75255",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/db15498a4188ae71e67f8ecc",
+      "text": "The ball bumped the couch.",
+      "verb": "bump",
+      "generality": "contentful",
+      "roleset": "bump.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.11705,
+        "overlap-in-logit": 3.11083,
+        "overlap-for-logit": 5.07199
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/678c75c2428d52de2c23b9fa",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c19cc54cdb6da7264243c242",
+      "text": "The dean bumped the meeting.",
+      "verb": "bump",
+      "generality": "contentful",
+      "roleset": "bump.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.71798,
+        "overlap-in-logit": 0.237879,
+        "overlap-for-logit": 1.0867
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/5c6c74d1aa7dbd7c92ef9f3a",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/112468aa594e1ed41c5c9aa4",
+      "text": "The driver bumped the curb.",
+      "verb": "bump",
+      "generality": "contentful",
+      "roleset": "bump.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.0883834,
+        "overlap-in-logit": 3.10431,
+        "overlap-for-logit": 5.13657
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/79e55d65e268445913abdfa5",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/63225aca81d2b209cb0e79a6",
+      "text": "The gardener bumped the statue.",
+      "verb": "bump",
+      "generality": "contentful",
+      "roleset": "bump.02",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 1.26484,
+        "overlap-in-logit": 2.60341,
+        "overlap-for-logit": 4.16611
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/76fa99d6fcf8685852c922b8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ae787a79c7bad1211699b38c",
+      "text": "The teacher bumped the deadline.",
+      "verb": "bump",
+      "generality": "contentful",
+      "roleset": "bump.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.63209,
+        "overlap-in-logit": 0.222237,
+        "overlap-for-logit": 1.12963
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/648b9244cfd02631e7c58cf4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/1ba1c55cab2365c20dcddb12",
+      "text": "The waiter bumped the table.",
+      "verb": "bump",
+      "generality": "contentful",
+      "roleset": "bump.02",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.97706,
+        "overlap-in-logit": 2.64541,
+        "overlap-for-logit": 4.58624
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/b09da090081fd7b2667bfa38",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d7e981df7608f6fd29c30d29",
+      "text": "X bumped Y.",
+      "verb": "bump",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.227902,
+        "overlap-in-logit": 4.57805,
+        "overlap-for-logit": 6.29543
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/e69456251314fdd379b42d50",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/cd035af6ab5c4951c7e740ad",
+      "text": "The person chipped the thing.",
+      "verb": "chip",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.40894,
+        "overlap-in-logit": 5.35895,
+        "overlap-for-logit": 5.54779
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/786fd05f87252f9e3f40ac66",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/e1ba6b2a3dedcd9754a2a736",
+      "text": "The thing chipped the stuff.",
+      "verb": "chip",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.16151,
+        "overlap-in-logit": 5.06077,
+        "overlap-for-logit": 5.49241
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/522837e59af399896b97bd4a",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/0e5ad5e941d2673f6dbbd4b4",
+      "text": "The things chipped the other things.",
+      "verb": "chip",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.6344,
+        "overlap-in-logit": 5.42497,
+        "overlap-for-logit": 6.21869
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/a9684ebbbc61f361d937f5d0",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9a3c52485a0b2605fce7c467",
+      "text": "The child chipped the teacup.",
+      "verb": "chip",
+      "generality": "contentful",
+      "roleset": "chip.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 2.83482,
+        "overlap-in-logit": 4.0165,
+        "overlap-for-logit": 4.15298
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/ab14c13669e58352e6268502",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9eb0cfdc9c25a7f653326ab7",
+      "text": "The customer chipped the figurine.",
+      "verb": "chip",
+      "generality": "contentful",
+      "roleset": "chip.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 2.79351,
+        "overlap-in-logit": 4.16015,
+        "overlap-for-logit": 3.86764
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d69545ea8486097e9575be0a",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/35e47684dadf0c006ec4f006",
+      "text": "The expenses chipped the savings.",
+      "verb": "chip",
+      "generality": "contentful",
+      "roleset": "chip.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.82561,
+        "overlap-in-logit": 2.38219,
+        "overlap-for-logit": 4.57769
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d720e4669cce3c80f6675ef8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7ebfb74d1df87f7e303d1687",
+      "text": "The negativity chipped the morale.",
+      "verb": "chip",
+      "generality": "contentful",
+      "roleset": "chip.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.21911,
+        "overlap-in-logit": 2.61607,
+        "overlap-for-logit": 4.06305
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/cd7b4eec689c720eb23c2a0f",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/48b12ed2a02ec346109a27f1",
+      "text": "X chipped Y.",
+      "verb": "chip",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.992689,
+        "overlap-in-logit": 4.50527,
+        "overlap-for-logit": 5.03538
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/ebd4d51532ddf407df3cf2a2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7206a8350364c0e9011bf82d",
+      "text": "The person cleaned the place.",
+      "verb": "clean",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.282635,
+        "overlap-in-logit": 5.80696,
+        "overlap-for-logit": 7.1792
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8655107244e059e422eb565e",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c98a88c0bd26dfbd2535827b",
+      "text": "The person cleaned the stuff.",
+      "verb": "clean",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.08091,
+        "overlap-in-logit": 5.53375,
+        "overlap-for-logit": 7.2472
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/1069e1be1958e4cb6ada4e8c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/519ebf30cde93173671c1164",
+      "text": "The person cleaned the thing.",
+      "verb": "clean",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.892025,
+        "overlap-in-logit": 5.30045,
+        "overlap-for-logit": 6.84228
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/6acc16f62b61fe13dc4b41f9",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/99a700d12f5b6a637ff67a44",
+      "text": "The analyst cleaned the data.",
+      "verb": "clean",
+      "generality": "contentful",
+      "roleset": "clean.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.14742,
+        "overlap-in-logit": 4.25114,
+        "overlap-for-logit": 4.39244
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/ae57ca5187601d53324d3a67",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/5213bfdf4ab1d0de5e661d85",
+      "text": "The editor cleaned the manuscript.",
+      "verb": "clean",
+      "generality": "contentful",
+      "roleset": "clean.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.07795,
+        "overlap-in-logit": 4.19208,
+        "overlap-for-logit": 4.19303
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8e1869539258d8ef65a1b6c1",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/30ddfd3556af64b380b09968",
+      "text": "The housekeeper cleaned the kitchen.",
+      "verb": "clean",
+      "generality": "contentful",
+      "roleset": "clean.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.788841,
+        "overlap-in-logit": 4.80698,
+        "overlap-for-logit": 5.51857
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/16595ce9135761d83e597ff2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/e22a9d6d1e861a4aea64bbbc",
+      "text": "The janitor cleaned the bathroom.",
+      "verb": "clean",
+      "generality": "contentful",
+      "roleset": "clean.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.106644,
+        "overlap-in-logit": 4.66074,
+        "overlap-for-logit": 5.86782
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0a3cf652f6b60af42a828330",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c01cc265d471c2d8d189b948",
+      "text": "X cleaned Y.",
+      "verb": "clean",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.07016,
+        "overlap-in-logit": 5.13805,
+        "overlap-for-logit": 6.52514
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/5cc812fb634633a0e49f22a7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/889b692997f9a651fe16e657",
+      "text": "The person cleared the place.",
+      "verb": "clear",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.87504,
+        "overlap-in-logit": 4.99266,
+        "overlap-for-logit": 5.04904
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/5a76d6f012d2f3222108bf9d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/861aa3eb89b437c1af32c8a9",
+      "text": "The person cleared the stuff.",
+      "verb": "clear",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.84612,
+        "overlap-in-logit": 5.63968,
+        "overlap-for-logit": 6.14758
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/50692cca02418bf4a33f3efd",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b7511fe196f2debcff61c6da",
+      "text": "The person cleared the thing.",
+      "verb": "clear",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.31442,
+        "overlap-in-logit": 4.98703,
+        "overlap-for-logit": 4.77632
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/3baf126ffd87251705afb73c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9f2293e575d61c6c22156fc5",
+      "text": "The thing cleared the other thing.",
+      "verb": "clear",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.89544,
+        "overlap-in-logit": 4.84854,
+        "overlap-for-logit": 4.44279
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/486f5da6c6babe8d6e8a9ef4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/92602e578fd1776e675a774d",
+      "text": "The bookkeeper cleared the payment.",
+      "verb": "clear",
+      "generality": "contentful",
+      "roleset": "clear.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.83106,
+        "overlap-in-logit": 4.35544,
+        "overlap-for-logit": 3.63584
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8441029ad064b22eb0aa76b2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ee83d7dfe4f8b34b86d70c31",
+      "text": "The hiker cleared the obstacle.",
+      "verb": "clear",
+      "generality": "contentful",
+      "roleset": "clear.03",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.24578,
+        "overlap-in-logit": 3.92468,
+        "overlap-for-logit": 2.91117
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/e3a9ab817e37d4657cad10ef",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b34283f9af37c60e3b4d9cb0",
+      "text": "The horse cleared the jump.",
+      "verb": "clear",
+      "generality": "contentful",
+      "roleset": "clear.03",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 5.3538,
+        "overlap-in-logit": 5.30386,
+        "overlap-for-logit": 4.1727
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/5584aeb489ba20ece8136b5b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/a6bb4e443dfe28434864b4d6",
+      "text": "The officer cleared the request.",
+      "verb": "clear",
+      "generality": "contentful",
+      "roleset": "clear.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.18179,
+        "overlap-in-logit": 3.69093,
+        "overlap-for-logit": 3.53626
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/bb5d25b5729663dc2d305fe1",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ec4c26a076ca077d93b5660b",
+      "text": "The waiter cleared the table.",
+      "verb": "clear",
+      "generality": "contentful",
+      "roleset": "clear.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 3.97811,
+        "overlap-in-logit": 5.37816,
+        "overlap-for-logit": 5.27403
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/c8a5259a8530f3f58bb8bef3",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/5e13c710bb732522d52b4800",
+      "text": "The worker cleared the rubble.",
+      "verb": "clear",
+      "generality": "contentful",
+      "roleset": "clear.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 2.02486,
+        "overlap-in-logit": 4.77848,
+        "overlap-for-logit": 5.20357
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/3daa8bd94459631301e45bf7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/5eb7e93f644550a170271029",
+      "text": "X cleared Y.",
+      "verb": "clear",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.25525,
+        "overlap-in-logit": 4.6767,
+        "overlap-for-logit": 5.39122
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/cab8ece9c39d23d56b00cc93",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/728bf94f90fc072efe69e2e8",
+      "text": "The person closed the thing.",
+      "verb": "close",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.03019,
+        "overlap-in-logit": 4.5021,
+        "overlap-for-logit": 4.0327
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/7faa082e5bb4a9857e2dc4cc",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/91ad2b2518ff98ac27bcad4c",
+      "text": "The author closed the chapter.",
+      "verb": "close",
+      "generality": "contentful",
+      "roleset": "close.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.99712,
+        "overlap-in-logit": 2.85272,
+        "overlap-for-logit": 1.80059
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0576456ebdf180a9a1de7e63",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d29f93a39d9d07266cad97f6",
+      "text": "The baker closed the oven.",
+      "verb": "close",
+      "generality": "contentful",
+      "roleset": "close.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -1.59466,
+        "overlap-in-logit": 2.01298,
+        "overlap-for-logit": 2.02481
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/c834729c5556299a9e1768ee",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d5af6ee8f53d56a5787d5b3e",
+      "text": "The chauffeur closed the door.",
+      "verb": "close",
+      "generality": "contentful",
+      "roleset": "close.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 2.28549,
+        "overlap-in-logit": 3.45938,
+        "overlap-for-logit": 2.38749
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d2b62360625aa91bd11c6a40",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/eca16d3cd97016a16157135d",
+      "text": "The executive closed the deal.",
+      "verb": "close",
+      "generality": "contentful",
+      "roleset": "close.03",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.3989,
+        "overlap-in-logit": 3.27283,
+        "overlap-for-logit": 2.48028
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/074b2f6e984b46555651156b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d25a3663e0b5598c24a2ab80",
+      "text": "The lawyer closed the case.",
+      "verb": "close",
+      "generality": "contentful",
+      "roleset": "close.03",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.82326,
+        "overlap-in-logit": 3.18162,
+        "overlap-for-logit": 2.40153
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/22369afbf01d831521da98d1",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/17dd2f9b55a11dce5f5fec53",
+      "text": "The presenter closed the speech.",
+      "verb": "close",
+      "generality": "contentful",
+      "roleset": "close.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.50855,
+        "overlap-in-logit": 3.07665,
+        "overlap-for-logit": 2.6699
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/42b8351c2250e539fe326d35",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/3676197194e11501538ed7ee",
+      "text": "X closed Y.",
+      "verb": "close",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.72614,
+        "overlap-in-logit": 3.82814,
+        "overlap-for-logit": 3.1757
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2a0cc32621644331b081626e",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/2d9681f08934d905cbb9aa5f",
+      "text": "The person combined the organizations.",
+      "verb": "combine",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.288949,
+        "overlap-in-logit": 4.66781,
+        "overlap-for-logit": 3.93495
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/1783d192ea556cca0ed1b084",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/93eca8e45a5cc4d524323b2e",
+      "text": "The person combined the things.",
+      "verb": "combine",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.31159,
+        "overlap-in-logit": 5.35354,
+        "overlap-for-logit": 5.04832
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/80906a6f759cb3c700a712d8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/08831a764c714936c4e58151",
+      "text": "The baker combined the ingredients.",
+      "verb": "combine",
+      "generality": "contentful",
+      "roleset": "combine.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -0.871421,
+        "overlap-in-logit": 4.31541,
+        "overlap-for-logit": 5.95429
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0b75f46521f34f2206c85225",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/de651ba83f53bcc5f4bd20ce",
+      "text": "The painter combined the colors.",
+      "verb": "combine",
+      "generality": "contentful",
+      "roleset": "combine.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -0.657604,
+        "overlap-in-logit": 4.37833,
+        "overlap-for-logit": 5.75348
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/e0349597933e2c0356472280",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/08d6574437dbcefd5daf7f16",
+      "text": "The teacher combined the classes.",
+      "verb": "combine",
+      "generality": "contentful",
+      "roleset": "combine.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.58256,
+        "overlap-in-logit": 3.40863,
+        "overlap-for-logit": 3.49728
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/b7cd6ced9f31899ddb45449f",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7cc560700cfa4b6f35486e22",
+      "text": "The writer combined the chapters.",
+      "verb": "combine",
+      "generality": "contentful",
+      "roleset": "combine.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -0.272384,
+        "overlap-in-logit": 3.77793,
+        "overlap-for-logit": 3.09474
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/10452b1225d39da3763800e7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/4a82c9ce576c3233933f2005",
+      "text": "X combined Y.",
+      "verb": "combine",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.524543,
+        "overlap-in-logit": 3.89684,
+        "overlap-for-logit": 4.90747
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/1683e9bb10f0d56ce6254950",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/575514648ef53d86cf648889",
+      "text": "The person concluded the thing.",
+      "verb": "conclude",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.30189,
+        "overlap-in-logit": 3.52946,
+        "overlap-for-logit": 3.06669
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/e0e01cf6f40848438c37e783",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/63b0f0b253352b4115fd613f",
+      "text": "The prosecutor concluded the investigation.",
+      "verb": "conclude",
+      "generality": "contentful",
+      "roleset": "conclude.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.87422,
+        "overlap-in-logit": 1.63972,
+        "overlap-for-logit": 1.25423
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/090a3a39263d6fcb6b0d1a51",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/240823e597f808e9eebb7613",
+      "text": "The speaker concluded the presentation.",
+      "verb": "conclude",
+      "generality": "contentful",
+      "roleset": "conclude.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 3.27734,
+        "overlap-in-logit": 1.9677,
+        "overlap-for-logit": 2.02758
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/a9811edf37397f28bed4c32f",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/f8777acd1795d5d265c4e523",
+      "text": "X concluded Y.",
+      "verb": "conclude",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.64825,
+        "overlap-in-logit": 3.12713,
+        "overlap-for-logit": 2.93303
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/7618539aa01c698c9d4e9ae4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/0e0f966bc115ff9fe53f03b5",
+      "text": "The organization considered the thing.",
+      "verb": "consider",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.9401,
+        "overlap-in-logit": 4.22214,
+        "overlap-for-logit": 6.6507
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8db7ca1790b8074bca968cf2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/4e03de68ef00c0a251671cfb",
+      "text": "The person considered the stuff.",
+      "verb": "consider",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.37361,
+        "overlap-in-logit": 5.03586,
+        "overlap-for-logit": 7.52073
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d0a8a26e8d5ca50921246072",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/044d4c71c5c5813f18a64e43",
+      "text": "The employee considered the feedback.",
+      "verb": "consider",
+      "generality": "contentful",
+      "roleset": "consider.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -3.05066,
+        "overlap-in-logit": 2.64328,
+        "overlap-for-logit": 5.38059
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/65d18056200a7a1fc9ce92a0",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/008521e66230aaa9078161dd",
+      "text": "The school considered the request.",
+      "verb": "consider",
+      "generality": "contentful",
+      "roleset": "consider.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.39776,
+        "overlap-in-logit": 2.5216,
+        "overlap-for-logit": 4.91298
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/3e8e243fa6ef392c9f8d2e16",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/85952dec814bc1695929f086",
+      "text": "X considered Y.",
+      "verb": "consider",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -3.94227,
+        "overlap-in-logit": 3.84941,
+        "overlap-for-logit": 5.9324
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/efbcea8acc5663a6183e8da6",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/80c34afe852d1e81b7009284",
+      "text": "The organization covered the stuff.",
+      "verb": "cover",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.619297,
+        "overlap-in-logit": 4.11662,
+        "overlap-for-logit": 5.03241
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/ea74a1ee04f73e034d298f80",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d95c8541946eb1c9c89814a0",
+      "text": "The organization covered the thing.",
+      "verb": "cover",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.474092,
+        "overlap-in-logit": 4.60468,
+        "overlap-for-logit": 6.12128
+      },
+      "unit": "days"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/e06abe39005dca2e2195a438",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/558d096b75b635312c39d89c",
+      "text": "The person covered the thing.",
+      "verb": "cover",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.22898,
+        "overlap-in-logit": 4.57953,
+        "overlap-for-logit": 5.29201
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2352eceb8f2cd4d7441d308b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/989f06a14e7bb05a06eacf9d",
+      "text": "The stuff covered the things.",
+      "verb": "cover",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.187976,
+        "overlap-in-logit": 4.2844,
+        "overlap-for-logit": 5.68709
+      },
+      "unit": "days"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/6ca745e6e4b5a2abf676f5c2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d7f3f1343fc4d46428b80188",
+      "text": "The thing covered the other thing.",
+      "verb": "cover",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.23929,
+        "overlap-in-logit": 3.91457,
+        "overlap-for-logit": 4.86512
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/a081f330f3a15f8fb250a954",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6339f75efe1af2feb3ef1632",
+      "text": "The channel covered the story.",
+      "verb": "cover",
+      "generality": "contentful",
+      "roleset": "cover.03",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -0.388403,
+        "overlap-in-logit": 3.36383,
+        "overlap-for-logit": 4.55016
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/ed25b7d78f190d884ad3dd23",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ae6c365c064115c5a41114d1",
+      "text": "The insurance covered the damage.",
+      "verb": "cover",
+      "generality": "contentful",
+      "roleset": "cover.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.51897,
+        "overlap-in-logit": 2.31348,
+        "overlap-for-logit": 3.73737
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/68f521de6c23255f01bcbfc8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/e9758c2bcf911084ac1db388",
+      "text": "The nurse covered the wound.",
+      "verb": "cover",
+      "generality": "contentful",
+      "roleset": "cover.02",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 2.31848,
+        "overlap-in-logit": 3.74087,
+        "overlap-for-logit": 3.42895
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/fb2e464dcaadf62ae5413c5e",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/67911c099fee3f7af6033d81",
+      "text": "The policy covered the accident.",
+      "verb": "cover",
+      "generality": "contentful",
+      "roleset": "cover.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.07683,
+        "overlap-in-logit": 2.38232,
+        "overlap-for-logit": 3.66185
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/a61bef0183129f9bafdab473",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/e0b5cc5c6ca443917e325113",
+      "text": "The snow covered the footprints.",
+      "verb": "cover",
+      "generality": "contentful",
+      "roleset": "cover.02",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 2.32917,
+        "overlap-in-logit": 3.94051,
+        "overlap-for-logit": 3.7454
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/4b20f9871a7c4c6486349bf5",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b8c477f192815c6a115aeb9c",
+      "text": "The writer covered the election.",
+      "verb": "cover",
+      "generality": "contentful",
+      "roleset": "cover.03",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.34728,
+        "overlap-in-logit": 3.19986,
+        "overlap-for-logit": 4.45452
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/34f6c0bc5dbf709f93fd14b1",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/bcf29e9cbe93cea23b48e929",
+      "text": "X covered Y.",
+      "verb": "cover",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.18427,
+        "overlap-in-logit": 3.68549,
+        "overlap-for-logit": 4.7125
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/30d171fa5a7ae4694bc6e838",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c8003cb1529c32c261f02fbf",
+      "text": "The people debated the thing.",
+      "verb": "debate",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -4.34239,
+        "overlap-in-logit": 5.52432,
+        "overlap-for-logit": 8.30435
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8cca5604d72291542738ea56",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/5115cc58635e8667cd7ec48b",
+      "text": "The jury debated the case.",
+      "verb": "debate",
+      "generality": "contentful",
+      "roleset": "debate.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -3.33966,
+        "overlap-in-logit": 3.61095,
+        "overlap-for-logit": 6.56673
+      },
+      "unit": "days"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2ddf139be0ac1a39320969dc",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/becd22cb13595846ade55e5a",
+      "text": "The politicians debated the law.",
+      "verb": "debate",
+      "generality": "contentful",
+      "roleset": "debate.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -3.48376,
+        "overlap-in-logit": 3.52814,
+        "overlap-for-logit": 6.38235
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/7f0ba19a98244cefa1157ce7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c1d85e72b38d8c41ae16d020",
+      "text": "X debated Y.",
+      "verb": "debate",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -4.42482,
+        "overlap-in-logit": 5.19087,
+        "overlap-for-logit": 7.38624
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/53bddbfbcc35ae0904d87097",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/035dde63c7a63c2702a420be",
+      "text": "The organization decided the thing.",
+      "verb": "decide",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.52933,
+        "overlap-in-logit": 4.22155,
+        "overlap-for-logit": 3.40884
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/fb7304ca8ff4a1bf1860c135",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/722fc2bc84134cbe98739d35",
+      "text": "The person decided the thing.",
+      "verb": "decide",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.41921,
+        "overlap-in-logit": 4.58819,
+        "overlap-for-logit": 3.74868
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/02d5a917ae5c77ee046780e9",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ab743bb32e12fda559ceb4fc",
+      "text": "The committee decided the outcome.",
+      "verb": "decide",
+      "generality": "contentful",
+      "roleset": "decide.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 3.2355,
+        "overlap-in-logit": 3.87589,
+        "overlap-for-logit": 3.15643
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/ad52736a402a165cab2eaa04",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/778108348003cf573f10b2fe",
+      "text": "The judge decided the case.",
+      "verb": "decide",
+      "generality": "contentful",
+      "roleset": "decide.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 3.26016,
+        "overlap-in-logit": 3.75626,
+        "overlap-for-logit": 3.31372
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/901d54b717794aa5b035ff49",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/8722ead514676e8847b4ce70",
+      "text": "X decided Y.",
+      "verb": "decide",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.00389,
+        "overlap-in-logit": 3.61137,
+        "overlap-for-logit": 4.10083
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2d1363d200e6f40ed6088485",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/e780257e030faded74c48c7d",
+      "text": "The people destroyed the place.",
+      "verb": "destroy",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.18245,
+        "overlap-in-logit": 5.66546,
+        "overlap-for-logit": 6.11174
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/df353e72624c4da0a885a185",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/91709023db0454587d18ecab",
+      "text": "The people destroyed the stuff.",
+      "verb": "destroy",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.31443,
+        "overlap-in-logit": 5.6905,
+        "overlap-for-logit": 6.09168
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/cdec83bf7031aa3387067ff0",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/a3945c68e4fcc54e5e63bbf0",
+      "text": "The person destroyed the thing.",
+      "verb": "destroy",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.23141,
+        "overlap-in-logit": 5.95474,
+        "overlap-for-logit": 6.42137
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d67d24f31d5b9ad91113f043",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/920468f376250fb0f5a357cb",
+      "text": "The barbarians destroyed the city.",
+      "verb": "destroy",
+      "generality": "contentful",
+      "roleset": "destroy.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 2.50856,
+        "overlap-in-logit": 4.96849,
+        "overlap-for-logit": 5.43081
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/59bf1b0bb02f4b11d221ccdd",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/40936fcbb550a6f2f8d3f73a",
+      "text": "The boss destroyed the morale.",
+      "verb": "destroy",
+      "generality": "contentful",
+      "roleset": "destroy.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.58707,
+        "overlap-in-logit": 4.09456,
+        "overlap-for-logit": 5.55565
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/c95bc96dcdd011eb23b09ef4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6c909621967788f01e705079",
+      "text": "The child destroyed the sandcastle.",
+      "verb": "destroy",
+      "generality": "contentful",
+      "roleset": "destroy.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 4.11247,
+        "overlap-in-logit": 6.24983,
+        "overlap-for-logit": 6.99698
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8caa596208918aa4979584e0",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ba713d9aff13cfaaad470c82",
+      "text": "The reviewer destroyed the book.",
+      "verb": "destroy",
+      "generality": "contentful",
+      "roleset": "destroy.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 0.523401,
+        "overlap-in-logit": 3.70431,
+        "overlap-for-logit": 4.81998
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d16abd487a480b5df6f53400",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7e5d9730c00730e8240314fc",
+      "text": "X destroyed Y.",
+      "verb": "destroy",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.78206,
+        "overlap-in-logit": 5.46227,
+        "overlap-for-logit": 5.64708
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/84e36520a1dbc1142bec9a16",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/f2f15eb5c8a3351ed0e13c4d",
+      "text": "The person discovered the place.",
+      "verb": "discover",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.02248,
+        "overlap-in-logit": 2.39803,
+        "overlap-for-logit": 2.4124
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/22053f939fba155af08a9c79",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9fce8388d3180ef42b86a120",
+      "text": "The person discovered the thing.",
+      "verb": "discover",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 5.20599,
+        "overlap-in-logit": 3.63411,
+        "overlap-for-logit": 3.15262
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d74bb595ccd506409a3307b4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/e65f373d9313f7b9a9ab6072",
+      "text": "The burglar discovered the key.",
+      "verb": "discover",
+      "generality": "contentful",
+      "roleset": "discover.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 5.52931,
+        "overlap-in-logit": 2.42476,
+        "overlap-for-logit": 2.26308
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/4648622c8bbfff8a6f9166a6",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/fa37e52e4a2c79a930aefc78",
+      "text": "The doctor discovered the cure.",
+      "verb": "discover",
+      "generality": "contentful",
+      "roleset": "discover.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.02118,
+        "overlap-in-logit": 3.02024,
+        "overlap-for-logit": 2.50901
+      },
+      "unit": "decades"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/255469819531073ed64e6ee2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/8644086b70b11c998320a4d5",
+      "text": "The explorer discovered the island.",
+      "verb": "discover",
+      "generality": "contentful",
+      "roleset": "discover.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 3.87816,
+        "overlap-in-logit": 1.82194,
+        "overlap-for-logit": 1.76118
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/eb869701ba59aee9905df1b1",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6fdf45bf959e2b07fceed2a7",
+      "text": "The student discovered the answer.",
+      "verb": "discover",
+      "generality": "contentful",
+      "roleset": "discover.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 5.39274,
+        "overlap-in-logit": 3.51934,
+        "overlap-for-logit": 2.93203
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/cc9e614bbb33121b247b649b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/89c4b4bc2dbec219af2f5ac4",
+      "text": "X discovered Y.",
+      "verb": "discover",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.11735,
+        "overlap-in-logit": 2.45862,
+        "overlap-for-logit": 2.51897
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/aef73ed811fcd419fe13efab",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/dcd151c6a5ea2b97ff95a3c2",
+      "text": "The person emptied the place.",
+      "verb": "empty",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.16895,
+        "overlap-in-logit": 4.49766,
+        "overlap-for-logit": 3.96688
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/73828cedbe1c5fc8039a7c1b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/2775bc1aefea923e1cddf312",
+      "text": "The person emptied the thing.",
+      "verb": "empty",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.35214,
+        "overlap-in-logit": 5.47685,
+        "overlap-for-logit": 5.21466
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/022db1adcddb071c04649659",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d0a4776094e1bf3895a162d3",
+      "text": "The butler emptied the tub.",
+      "verb": "empty",
+      "generality": "contentful",
+      "roleset": "empty.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 2.04784,
+        "overlap-in-logit": 4.92178,
+        "overlap-for-logit": 5.22167
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/fc5d474166b9e1edf29eb60a",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9f3d198ee53e4e25f260e5b2",
+      "text": "The buyer emptied the account.",
+      "verb": "empty",
+      "generality": "contentful",
+      "roleset": "empty.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 3.06122,
+        "overlap-in-logit": 4.31935,
+        "overlap-for-logit": 3.8071
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/64f1b3e5bdad94a806611f0d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/e961a81be59f2b31783268bb",
+      "text": "The programmer emptied the cache.",
+      "verb": "empty",
+      "generality": "contentful",
+      "roleset": "empty.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 4.455,
+        "overlap-in-logit": 4.74644,
+        "overlap-for-logit": 4.59639
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/b8c203bace9bd57962196af7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/8b47ef173cb3dfd2069fd403",
+      "text": "The sailor emptied the bucket.",
+      "verb": "empty",
+      "generality": "contentful",
+      "roleset": "empty.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 3.97971,
+        "overlap-in-logit": 5.63204,
+        "overlap-for-logit": 5.67612
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/c8943b562d947e033bb0d504",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9c9a99dc301ea995c7741a37",
+      "text": "X emptied Y.",
+      "verb": "empty",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.45464,
+        "overlap-in-logit": 4.57069,
+        "overlap-for-logit": 4.57264
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9464dbb6c4c6190f9aa1634c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/3323c7ec1f5079f8257ff601",
+      "text": "The person fought the other person.",
+      "verb": "fight",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.50976,
+        "overlap-in-logit": 4.85289,
+        "overlap-for-logit": 7.73419
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/6f5ad2ccb715615ff582100a",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c2e081a12ee9629295af9d3d",
+      "text": "The person fought the thing.",
+      "verb": "fight",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.67995,
+        "overlap-in-logit": 4.45365,
+        "overlap-for-logit": 6.46145
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/33775a637776ab7087b29f21",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/dd15e1faa08fe528b9663481",
+      "text": "The person fought the things.",
+      "verb": "fight",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.33282,
+        "overlap-in-logit": 5.50963,
+        "overlap-for-logit": 7.38964
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/971d7dea0110873176b4f1f6",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/058ba6d77dd092314cffa500",
+      "text": "The thing fought the other thing.",
+      "verb": "fight",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.96497,
+        "overlap-in-logit": 4.94674,
+        "overlap-for-logit": 7.26223
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f72c669fcaf0aa9b390c84d5",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ef0cba9186af549061bc7760",
+      "text": "The defendant fought the charges.",
+      "verb": "fight",
+      "generality": "contentful",
+      "roleset": "fight.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.92239,
+        "overlap-in-logit": 2.97012,
+        "overlap-for-logit": 4.80834
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/445d9fc29676489b6a16eaa8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/763cfab04191c82a68131a2b",
+      "text": "The giraffe fought the lion.",
+      "verb": "fight",
+      "generality": "contentful",
+      "roleset": "fight.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -3.73901,
+        "overlap-in-logit": 2.12501,
+        "overlap-for-logit": 5.11215
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/022fa043f3a026aacf63581d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/df5ff969bec40915133866d3",
+      "text": "The patient fought the illness.",
+      "verb": "fight",
+      "generality": "contentful",
+      "roleset": "fight.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -4.19277,
+        "overlap-in-logit": 2.65592,
+        "overlap-for-logit": 4.64168
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8380b2190bce871dc9c41bc7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/dfba1ddc2ab1281b983b6e5f",
+      "text": "The soldiers fought the enemy.",
+      "verb": "fight",
+      "generality": "contentful",
+      "roleset": "fight.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -5.05537,
+        "overlap-in-logit": 2.12473,
+        "overlap-for-logit": 5.13233
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/80b537d7ada9f4ae8664cb7b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c9fc697d7d609621148b9f56",
+      "text": "X fought Y.",
+      "verb": "fight",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -4.3864,
+        "overlap-in-logit": 4.88092,
+        "overlap-for-logit": 6.96705
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/107986d5748143bf108973b9",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7f02e2373053fd4e913eebba",
+      "text": "The event filled the time.",
+      "verb": "fill",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.5808,
+        "overlap-in-logit": 5.46839,
+        "overlap-for-logit": 6.91413
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/97489e25c697d8e88c237c75",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/3c0db86ba595a5134aa861dd",
+      "text": "The person filled the thing.",
+      "verb": "fill",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.925774,
+        "overlap-in-logit": 6.03719,
+        "overlap-for-logit": 6.65393
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/27acef04f109931445faec57",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/012ef1b6222840576ed595c4",
+      "text": "The thing filled the place.",
+      "verb": "fill",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.121943,
+        "overlap-in-logit": 5.13587,
+        "overlap-for-logit": 6.09203
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/865f7ee2f1fa8d1419192bc9",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ec0e17b512299ed695f6185b",
+      "text": "The things filled the other thing.",
+      "verb": "fill",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.93847,
+        "overlap-in-logit": 5.51584,
+        "overlap-for-logit": 5.82009
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/05347d0a1d07595e2617f104",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/df54bfaaa119ba0513b5cdb4",
+      "text": "The donations filled the need.",
+      "verb": "fill",
+      "generality": "contentful",
+      "roleset": "fill.06",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -0.235185,
+        "overlap-in-logit": 2.51669,
+        "overlap-for-logit": 3.88557
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9920ade72d84123b3363256a",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/a1fe5b45c72aae68bd4786b8",
+      "text": "The farmer filled the bucket.",
+      "verb": "fill",
+      "generality": "contentful",
+      "roleset": "fill.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 1.02287,
+        "overlap-in-logit": 4.84798,
+        "overlap-for-logit": 5.57625
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/79926e1db2d734b63351e15c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ef05c5e51e9ab5e8a84f7bf3",
+      "text": "The festival filled the weekend.",
+      "verb": "fill",
+      "generality": "contentful",
+      "roleset": "fill.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -0.645918,
+        "overlap-in-logit": 2.99591,
+        "overlap-for-logit": 4.25243
+      },
+      "unit": "days"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/44aa7817d39769203c08a859",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/308e40a99acc4e2b9dc74846",
+      "text": "The love filled the void.",
+      "verb": "fill",
+      "generality": "contentful",
+      "roleset": "fill.06",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.17086,
+        "overlap-in-logit": 2.64789,
+        "overlap-for-logit": 4.20203
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/1aee03e66f6a9214758c774e",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b2121941dfdae5ae17fd09b7",
+      "text": "The secretary filled the schedule.",
+      "verb": "fill",
+      "generality": "contentful",
+      "roleset": "fill.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -0.816986,
+        "overlap-in-logit": 2.99707,
+        "overlap-for-logit": 3.19842
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/ccd4113afb6f299a3c6de949",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b0885decff73c71f97b85604",
+      "text": "The waiter filled the glass.",
+      "verb": "fill",
+      "generality": "contentful",
+      "roleset": "fill.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 2.81008,
+        "overlap-in-logit": 5.59957,
+        "overlap-for-logit": 6.07402
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9de942d930a682e7efbabf54",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d426e25fd87b948db32c5c3b",
+      "text": "X filled Y.",
+      "verb": "fill",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.51464,
+        "overlap-in-logit": 4.98251,
+        "overlap-for-logit": 5.35195
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/09bdb5a12b0876a7569345b1",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/0288990c740e772313e7d06a",
+      "text": "The person folded the organization.",
+      "verb": "fold",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.036,
+        "overlap-in-logit": 3.169,
+        "overlap-for-logit": 3.50067
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/31cbc1d7e4bd3ece5bd5cc22",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/3aa2fac1ad53d18f093a6ba5",
+      "text": "The person folded the stuff.",
+      "verb": "fold",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.462362,
+        "overlap-in-logit": 4.82332,
+        "overlap-for-logit": 5.77842
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/1ac0cf9e511305af101bc432",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c8f51e1c2555a1716e52af79",
+      "text": "The person folded the thing.",
+      "verb": "fold",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.173832,
+        "overlap-in-logit": 3.7918,
+        "overlap-for-logit": 4.06981
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/aeeb8547e6638dad8cc6de88",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/47ca25c7f14cd00a5ff74869",
+      "text": "The person folded the things.",
+      "verb": "fold",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.764155,
+        "overlap-in-logit": 5.46756,
+        "overlap-for-logit": 6.14066
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/6dd9f86d779c5214776de04d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b3cae27e7d60435fa8c10b27",
+      "text": "The baker folded the flour.",
+      "verb": "fold",
+      "generality": "contentful",
+      "roleset": "fold.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -0.0907859,
+        "overlap-in-logit": 3.89506,
+        "overlap-for-logit": 5.47282
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/e52981a2a3ee7ca1923afbee",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b203a27c9155446a9fae50cf",
+      "text": "The chef folded the eggs.",
+      "verb": "fold",
+      "generality": "contentful",
+      "roleset": "fold.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.0652841,
+        "overlap-in-logit": 3.87552,
+        "overlap-for-logit": 4.46121
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/671be0209169a34ff7e1a44b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/8532e212ea96757645225076",
+      "text": "The child folded the paper.",
+      "verb": "fold",
+      "generality": "contentful",
+      "roleset": "fold.03",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 1.67675,
+        "overlap-in-logit": 4.60194,
+        "overlap-for-logit": 5.08254
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/5fcc9f9e1685d4e39356dc43",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/a83ca2408e135ced2327b9cb",
+      "text": "The cleaner folded the clothes.",
+      "verb": "fold",
+      "generality": "contentful",
+      "roleset": "fold.03",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.770177,
+        "overlap-in-logit": 4.11342,
+        "overlap-for-logit": 4.34183
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/527696d65e25865f9fce2be6",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/20ab6e0c34a94fb069c25cd1",
+      "text": "The founder folded the company.",
+      "verb": "fold",
+      "generality": "contentful",
+      "roleset": "fold.06",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.25769,
+        "overlap-in-logit": 2.29179,
+        "overlap-for-logit": 2.44524
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/530888dcec25e5cefbb13a14",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/30ead8f420d233537ae829ce",
+      "text": "The manager folded the project.",
+      "verb": "fold",
+      "generality": "contentful",
+      "roleset": "fold.06",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 3.39388,
+        "overlap-in-logit": 3.31558,
+        "overlap-for-logit": 3.17035
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f2932fc010e157d7186ef573",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/248aa31e10ceaa9532bbe07c",
+      "text": "X folded Y.",
+      "verb": "fold",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.250167,
+        "overlap-in-logit": 4.77503,
+        "overlap-for-logit": 6.18594
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9ab0adf88de080919fcc48e4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/853f2b6e514cd73cb6b86105",
+      "text": "The person hit the thing.",
+      "verb": "hit",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.42532,
+        "overlap-in-logit": 3.26663,
+        "overlap-for-logit": 5.50046
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/638bc0ee7df59412a2ff51d7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/3425c4d80e3099610be75ebf",
+      "text": "The thing hit the other thing.",
+      "verb": "hit",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.07749,
+        "overlap-in-logit": 4.27273,
+        "overlap-for-logit": 6.01322
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0de00f5e9a07ff3912ce44ef",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/844816781531956bc17ccd65",
+      "text": "The thing hit the person.",
+      "verb": "hit",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.17827,
+        "overlap-in-logit": 3.65981,
+        "overlap-for-logit": 5.41325
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/3079752d68ff0e0fe4483ee8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/31082fc91d93b376d5754a58",
+      "text": "The thing hit the place.",
+      "verb": "hit",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.514352,
+        "overlap-in-logit": 3.1081,
+        "overlap-for-logit": 4.71186
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/dc58be59a8ac02f65904d3d5",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d5c236d7496dfe4bfefd792f",
+      "text": "The arrow hit the target.",
+      "verb": "hit",
+      "generality": "contentful",
+      "roleset": "hit.02",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 3.20732,
+        "overlap-in-logit": 3.98215,
+        "overlap-for-logit": 4.71509
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0680ff07c50b41a1fb3c4ecf",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/f83e4e0b3d1477cede5250f0",
+      "text": "The batter hit the ball.",
+      "verb": "hit",
+      "generality": "contentful",
+      "roleset": "hit.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 1.63966,
+        "overlap-in-logit": 2.97107,
+        "overlap-for-logit": 4.24879
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/a172583524977e4e8b8beca8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9814f6f13b684c98737d047f",
+      "text": "The child hit the pillow.",
+      "verb": "hit",
+      "generality": "contentful",
+      "roleset": "hit.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -0.968627,
+        "overlap-in-logit": 1.34312,
+        "overlap-for-logit": 4.54315
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f140bb24c7ea6ab71ff4da6a",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/1db4f3c1212f6db31c8a717a",
+      "text": "The hurricane hit the coastline.",
+      "verb": "hit",
+      "generality": "contentful",
+      "roleset": "hit.02",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -0.886982,
+        "overlap-in-logit": 2.21001,
+        "overlap-for-logit": 5.0173
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d9b0bf1603e1126dc5169482",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/16e738b6214728bf64cb70fa",
+      "text": "The idea hit the researcher.",
+      "verb": "hit",
+      "generality": "contentful",
+      "roleset": "hit.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.7085,
+        "overlap-in-logit": 2.49162,
+        "overlap-for-logit": 3.27063
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9e85f2d1be9de63c730242bd",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/3a3862dc14281b652cbabcd7",
+      "text": "The investor hit the goal.",
+      "verb": "hit",
+      "generality": "contentful",
+      "roleset": "hit.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 0.398418,
+        "overlap-in-logit": 1.95345,
+        "overlap-for-logit": 2.72548
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/bfacd76947d7f845ebfd7fae",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/18e1f532369715fa095b2be4",
+      "text": "The solution hit the inventor.",
+      "verb": "hit",
+      "generality": "contentful",
+      "roleset": "hit.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.10069,
+        "overlap-in-logit": 1.49585,
+        "overlap-for-logit": 2.77936
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/fe6d4e8bca1d6201d228a287",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/a50135e314d9968c9fefb939",
+      "text": "The traveler hit the delay.",
+      "verb": "hit",
+      "generality": "contentful",
+      "roleset": "hit.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -0.828806,
+        "overlap-in-logit": 1.52548,
+        "overlap-for-logit": 4.38208
+      },
+      "unit": "days"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0ecbe1b39723acfaf7564b2b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c529e13b8746ed47ffca013f",
+      "text": "X hit Y.",
+      "verb": "hit",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.46333,
+        "overlap-in-logit": 3.4089,
+        "overlap-for-logit": 5.93889
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/e1c3d5c11d603d19847b4a59",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/205ca283b07cebc54fa824f1",
+      "text": "The person investigated the thing.",
+      "verb": "investigate",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -4.17106,
+        "overlap-in-logit": 4.90527,
+        "overlap-for-logit": 7.5757
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f5074b548016a3346233c83c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ed64221ed8e9bd52cc97bda4",
+      "text": "The person investigated the things.",
+      "verb": "investigate",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.69545,
+        "overlap-in-logit": 4.7674,
+        "overlap-for-logit": 6.8466
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/a4fe66ce7954b8d3333d39e8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/8204ff395b5d9feca635262d",
+      "text": "The detective investigated the footprints.",
+      "verb": "investigate",
+      "generality": "contentful",
+      "roleset": "investigate.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -3.6335,
+        "overlap-in-logit": 3.4028,
+        "overlap-for-logit": 5.92877
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2c23687efcf1a4dcc318d50f",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/732c73c7ce14c50a8793dcdd",
+      "text": "The traveler investigated the map.",
+      "verb": "investigate",
+      "generality": "contentful",
+      "roleset": "investigate.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -3.23408,
+        "overlap-in-logit": 3.51853,
+        "overlap-for-logit": 5.91367
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/062f46b70bc6ab5f48ce9eb9",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/0b507a21c84d785142641f67",
+      "text": "X investigated Y.",
+      "verb": "investigate",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -4.0827,
+        "overlap-in-logit": 4.9096,
+        "overlap-for-logit": 6.65168
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/27b909721c980ca2214c97e7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/da07ce32566128f5a65b06f9",
+      "text": "The person jabbed the other person.",
+      "verb": "jab",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.387048,
+        "overlap-in-logit": 5.33847,
+        "overlap-for-logit": 7.07711
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/96d59e2174fc7fee19746130",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/709dec4479762bdb35182fd3",
+      "text": "The person jabbed the thing.",
+      "verb": "jab",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.283716,
+        "overlap-in-logit": 5.46317,
+        "overlap-for-logit": 7.27745
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/47e47ef4e9655defecaf9ef0",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/1d0e93f553052ea5f657abf1",
+      "text": "The candidate jabbed the opponent.",
+      "verb": "jab",
+      "generality": "contentful",
+      "roleset": "jab.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.31087,
+        "overlap-in-logit": 2.65612,
+        "overlap-for-logit": 5.4718
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/b830f8f431f1c350d0dd6894",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/31cbacfa2bdad806b6ce8c4d",
+      "text": "The doctor jabbed the patient.",
+      "verb": "jab",
+      "generality": "contentful",
+      "roleset": "jab.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -1.20039,
+        "overlap-in-logit": 4.33136,
+        "overlap-for-logit": 6.73324
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/ae7d414ff19cf2351a982410",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7988d5005ca5621099e9c70b",
+      "text": "The pundit jabbed the mandate.",
+      "verb": "jab",
+      "generality": "contentful",
+      "roleset": "jab.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.20555,
+        "overlap-in-logit": 2.98362,
+        "overlap-for-logit": 4.73947
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0c608438e7a539b57d769ce9",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b9116fc4cbbe3840a3a676af",
+      "text": "The rider jabbed the horse.",
+      "verb": "jab",
+      "generality": "contentful",
+      "roleset": "jab.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -1.03173,
+        "overlap-in-logit": 4.40638,
+        "overlap-for-logit": 6.75499
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/cf94883681894c0cd28aaf19",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6206c4c626c82e28d9abf414",
+      "text": "X jabbed Y.",
+      "verb": "jab",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.0405793,
+        "overlap-in-logit": 4.81933,
+        "overlap-for-logit": 6.19164
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9291ba0f43d1a8fcc8ed8e82",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/bb5ce2d13744780207c31263",
+      "text": "The person kicked the thing.",
+      "verb": "kick",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.21962,
+        "overlap-in-logit": 4.62136,
+        "overlap-for-logit": 6.42604
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0979b7195c63b8ae16fcd9c2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/3ecf21972c59bad2efddfa11",
+      "text": "The thing kicked the other thing.",
+      "verb": "kick",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.151,
+        "overlap-in-logit": 4.53251,
+        "overlap-for-logit": 6.22488
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/709a73a17a351bfd94375dd0",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c70f9ee190e51461d77157dc",
+      "text": "The horse kicked the stool.",
+      "verb": "kick",
+      "generality": "contentful",
+      "roleset": "kick.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.729838,
+        "overlap-in-logit": 4.30687,
+        "overlap-for-logit": 5.07445
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2454f00ae3865205f1a12b1c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/35c98033cae0013566851e7f",
+      "text": "The player kicked the ball.",
+      "verb": "kick",
+      "generality": "contentful",
+      "roleset": "kick.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -1.87347,
+        "overlap-in-logit": 3.36674,
+        "overlap-for-logit": 5.20569
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8af4bb88139cca7e6c5a44b6",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b9fefe7156681ed41c7b0426",
+      "text": "X kicked Y.",
+      "verb": "kick",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.54611,
+        "overlap-in-logit": 4.18725,
+        "overlap-for-logit": 5.92169
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/c732201855c66c3ebeffbe95",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/aae54c08b98b94fa25b7d537",
+      "text": "The organization killed the other organization.",
+      "verb": "kill",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.79353,
+        "overlap-in-logit": 3.3062,
+        "overlap-for-logit": 2.72692
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/865e7b8e7da8dce70ab546d8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6eb43c00f45ca9304a112e88",
+      "text": "The organization killed the people.",
+      "verb": "kill",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.36748,
+        "overlap-in-logit": 3.58319,
+        "overlap-for-logit": 3.30303
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/e2e3d97b3bcdf95cfb992048",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/facf01248aba9856328c6e3a",
+      "text": "The people killed the time.",
+      "verb": "kill",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.959352,
+        "overlap-in-logit": 4.06671,
+        "overlap-for-logit": 5.86904
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/621a8e7853e0f157881f4d7c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ae909c7c7039e89109acc2b1",
+      "text": "The person killed the other person.",
+      "verb": "kill",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.80431,
+        "overlap-in-logit": 4.97512,
+        "overlap-for-logit": 4.94521
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/da7d1914cd6ffe4490a3403c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/73417af2f3be489c55a25a64",
+      "text": "The person killed the time.",
+      "verb": "kill",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.2498,
+        "overlap-in-logit": 3.6445,
+        "overlap-for-logit": 5.384
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f557708b5ceb8e40ccfe3c0d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/732d9ff0724cf99ab7c2cfd7",
+      "text": "The thing killed the other thing.",
+      "verb": "kill",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.73053,
+        "overlap-in-logit": 4.18652,
+        "overlap-for-logit": 4.26359
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/fcafa884257a8d880e1c0686",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7b4305cb7c9ff947d10ea3fb",
+      "text": "The business killed the competition.",
+      "verb": "kill",
+      "generality": "contentful",
+      "roleset": "kill.03",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 0.389541,
+        "overlap-in-logit": 2.88785,
+        "overlap-for-logit": 3.09704
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/5b4d2cf952e42012823fe1be",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/276a1d78bb3242b79d1269aa",
+      "text": "The cat killed the mouse.",
+      "verb": "kill",
+      "generality": "contentful",
+      "roleset": "kill.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 3.11846,
+        "overlap-in-logit": 4.31964,
+        "overlap-for-logit": 4.71847
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/74a0b03808506beb334763ba",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7d384a4edb53161476e454bf",
+      "text": "The couple killed the evening.",
+      "verb": "kill",
+      "generality": "contentful",
+      "roleset": "kill.04",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 0.617952,
+        "overlap-in-logit": 2.43908,
+        "overlap-for-logit": 3.22519
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9364db0cc1250cada0125734",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/58df521ae0b3156ca8c921cd",
+      "text": "The criminal killed the victim.",
+      "verb": "kill",
+      "generality": "contentful",
+      "roleset": "kill.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 3.49438,
+        "overlap-in-logit": 4.47284,
+        "overlap-for-logit": 4.56729
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/651afb9f7a1581e4af661031",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/85142a68db155416624c9d7b",
+      "text": "The joke killed the evening.",
+      "verb": "kill",
+      "generality": "contentful",
+      "roleset": "kill.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.65325,
+        "overlap-in-logit": 3.43455,
+        "overlap-for-logit": 4.1054
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2714e98dfbeed515c0c5e4c4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/a716fe08977ef7053c7a080a",
+      "text": "The mistake killed the proposal.",
+      "verb": "kill",
+      "generality": "contentful",
+      "roleset": "kill.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.74252,
+        "overlap-in-logit": 2.95614,
+        "overlap-for-logit": 3.23591
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/979e2346690863593e8b40df",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/35d78dcd2ed1563ee294b661",
+      "text": "The team killed the rivals.",
+      "verb": "kill",
+      "generality": "contentful",
+      "roleset": "kill.03",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.34623,
+        "overlap-in-logit": 3.43593,
+        "overlap-for-logit": 3.15231
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/c6a0f846cd554c770939329d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/a45b307a61d8f9a50a891b0b",
+      "text": "The traveler killed the afternoon.",
+      "verb": "kill",
+      "generality": "contentful",
+      "roleset": "kill.04",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.29619,
+        "overlap-in-logit": 2.45552,
+        "overlap-for-logit": 2.45806
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/51e1fc0f20f5d31bbdf1378c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7554391181209ce4a09f24e7",
+      "text": "X killed Y.",
+      "verb": "kill",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.96044,
+        "overlap-in-logit": 3.1416,
+        "overlap-for-logit": 3.35557
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d787c4bf18c42fee08565590",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/fea9858338ea62123ab15fcb",
+      "text": "The organization murdered the other organization.",
+      "verb": "murder",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.65096,
+        "overlap-in-logit": 3.73194,
+        "overlap-for-logit": 3.2729
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d5ec8aa6fb883d4579164b48",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/cbfcec3afc859c835c98af37",
+      "text": "The person murdered the other people.",
+      "verb": "murder",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.27243,
+        "overlap-in-logit": 4.68678,
+        "overlap-for-logit": 4.10129
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/13774bf6ea52f218068e8325",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7918460fa0912dc84728af94",
+      "text": "The person murdered the other person.",
+      "verb": "murder",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.91723,
+        "overlap-in-logit": 4.76913,
+        "overlap-for-logit": 4.6628
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/43a033a782edeba294c200d4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/027927a16e5f173577cf1cab",
+      "text": "The athlete murdered the competition.",
+      "verb": "murder",
+      "generality": "contentful",
+      "roleset": "murder.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.62511,
+        "overlap-in-logit": 3.18245,
+        "overlap-for-logit": 3.91184
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d57373709a8b8822bba9014c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/5aa94a68fa3727c7524bf75f",
+      "text": "The company murdered the startup.",
+      "verb": "murder",
+      "generality": "contentful",
+      "roleset": "murder.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 3.56652,
+        "overlap-in-logit": 3.25339,
+        "overlap-for-logit": 3.55872
+      },
+      "unit": "days"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8a47707761f5e36ae93af2b0",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7a606c7c510416f6b354c2b7",
+      "text": "The husband murdered the heiress.",
+      "verb": "murder",
+      "generality": "contentful",
+      "roleset": "murder.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 4.90079,
+        "overlap-in-logit": 4.21302,
+        "overlap-for-logit": 4.56414
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f702aba3dda387693f81ba61",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/e44d4b7837fc64d76a1ace77",
+      "text": "The mobster murdered the rival.",
+      "verb": "murder",
+      "generality": "contentful",
+      "roleset": "murder.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 3.60025,
+        "overlap-in-logit": 3.5293,
+        "overlap-for-logit": 4.06097
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0c448e16754c1c2a5caaf144",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/f0712594ebf9d76b822e740a",
+      "text": "X murdered Y.",
+      "verb": "murder",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.53896,
+        "overlap-in-logit": 3.66184,
+        "overlap-for-logit": 3.67835
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/caaa67a10612892910beb786",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/de3ab810ebd1e67e66c3e4cb",
+      "text": "The person opened the event.",
+      "verb": "open",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.704766,
+        "overlap-in-logit": 2.39227,
+        "overlap-for-logit": 3.01711
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/359eabc71143c319416b7c0e",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b074f1188350d44f8412bc9b",
+      "text": "The person opened the thing.",
+      "verb": "open",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 4.21834,
+        "overlap-in-logit": 4.54687,
+        "overlap-for-logit": 4.32962
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/856077edd67f688f43369cf8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/92491b94151e66a03b062dd4",
+      "text": "The chairperson opened the meeting.",
+      "verb": "open",
+      "generality": "contentful",
+      "roleset": "open.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.30883,
+        "overlap-in-logit": 1.1562,
+        "overlap-for-logit": 1.90287
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f3fcd10aec6e8725cf1b974f",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/aa5a9fa0bd00d28ee71aaaed",
+      "text": "The consultant opened the discussion.",
+      "verb": "open",
+      "generality": "contentful",
+      "roleset": "open.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.35152,
+        "overlap-in-logit": 0.695754,
+        "overlap-for-logit": 2.6106
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/c1e416205d7fad0e44480e5b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/1c6daf745dafee1967a0c1f3",
+      "text": "The farmer opened the gate.",
+      "verb": "open",
+      "generality": "contentful",
+      "roleset": "open.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.717625,
+        "overlap-in-logit": 2.84288,
+        "overlap-for-logit": 3.11607
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/c33700c80331ed4e603a20be",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/bc2df82d0e6e538182d49484",
+      "text": "The teacher opened the window.",
+      "verb": "open",
+      "generality": "contentful",
+      "roleset": "open.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -1.49976,
+        "overlap-in-logit": 1.98728,
+        "overlap-for-logit": 3.02765
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/12f692cbcec36f3826ab84c9",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/219de3ebd0a2cdd9700a5614",
+      "text": "X opened Y.",
+      "verb": "open",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.87221,
+        "overlap-in-logit": 4.73467,
+        "overlap-for-logit": 4.89272
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f780143a6e859eff4ce72100",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/76522f79e14d2a0cc2e8c832",
+      "text": "The person pondered the thing.",
+      "verb": "ponder",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -4.83567,
+        "overlap-in-logit": 5.6489,
+        "overlap-for-logit": 8.35541
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f4a8b2b893602768b9cc518b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/f15bffe3f8c7880e831160a2",
+      "text": "The husband pondered the relationship.",
+      "verb": "ponder",
+      "generality": "contentful",
+      "roleset": "ponder.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -5.26805,
+        "overlap-in-logit": 3.67455,
+        "overlap-for-logit": 6.41159
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d7d3de63b0ad84d97f63d2b9",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/75e26e1542a98d1f9eeda83e",
+      "text": "The researcher pondered the question.",
+      "verb": "ponder",
+      "generality": "contentful",
+      "roleset": "ponder.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -4.24553,
+        "overlap-in-logit": 3.77102,
+        "overlap-for-logit": 6.61638
+      },
+      "unit": "days"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f96126f82e502e14d709fbb6",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/72b16f0861e402718da86e91",
+      "text": "X pondered Y.",
+      "verb": "ponder",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -4.82754,
+        "overlap-in-logit": 5.63483,
+        "overlap-for-logit": 7.6115
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/a6e20be95050dcfa84e50a8d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/844113b2b5fdda000840a5a9",
+      "text": "The person pounded the stuff.",
+      "verb": "pound",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.25799,
+        "overlap-in-logit": 5.22794,
+        "overlap-for-logit": 7.4115
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/78f8cf588fcc0b9bb868c001",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/8b732a418a805024cccbb4f9",
+      "text": "The person pounded the thing.",
+      "verb": "pound",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -3.19156,
+        "overlap-in-logit": 5.24195,
+        "overlap-for-logit": 7.70285
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8882d6c38b2c3aedfc3cd1f4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/38d10279575f5bf6d4e0d837",
+      "text": "The lawyer pounded the evidence.",
+      "verb": "pound",
+      "generality": "contentful",
+      "roleset": "pound.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.73872,
+        "overlap-in-logit": 2.98558,
+        "overlap-for-logit": 5.45338
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d82e90fe37e469e873f315ec",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/cdf8ebebb5e44da093b3f71b",
+      "text": "The musician pounded the drum.",
+      "verb": "pound",
+      "generality": "contentful",
+      "roleset": "pound.02",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -4.60103,
+        "overlap-in-logit": 2.44424,
+        "overlap-for-logit": 5.54678
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/4da3d67d6aa04cf4e5d8dcd6",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/38ce2671879a4bc59599d622",
+      "text": "The potter pounded the clay.",
+      "verb": "pound",
+      "generality": "contentful",
+      "roleset": "pound.02",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -3.47902,
+        "overlap-in-logit": 3.15909,
+        "overlap-for-logit": 6.17091
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/59382f99682685da0436d2f3",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/239ba8931f4fa8386b8c8a21",
+      "text": "The speaker pounded the point.",
+      "verb": "pound",
+      "generality": "contentful",
+      "roleset": "pound.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.27662,
+        "overlap-in-logit": 3.49166,
+        "overlap-for-logit": 5.84303
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/75583bd1ef1e5507366fe342",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d99d191d0e48034554ac8168",
+      "text": "X pounded Y.",
+      "verb": "pound",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -3.08712,
+        "overlap-in-logit": 4.83721,
+        "overlap-for-logit": 6.28563
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/21dba84dd29eff73d5928895",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/675aa95375b8514afaa79a16",
+      "text": "The person poured the stuff.",
+      "verb": "pour",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.683328,
+        "overlap-in-logit": 5.04215,
+        "overlap-for-logit": 6.75673
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/69f9a92ef86e656a3033d970",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/cc248fead34052c3138f2d21",
+      "text": "The bartender poured the wine.",
+      "verb": "pour",
+      "generality": "contentful",
+      "roleset": "pour.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -0.0577185,
+        "overlap-in-logit": 4.0374,
+        "overlap-for-logit": 5.03653
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/23a4f8026893eb6c7b9b178d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/3d2185757e85a0351709483d",
+      "text": "The hostess poured the tea.",
+      "verb": "pour",
+      "generality": "contentful",
+      "roleset": "pour.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.909437,
+        "overlap-in-logit": 4.53443,
+        "overlap-for-logit": 6.31275
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/05f61632f971b4affd7ea442",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/90d09a88ba2607822be6c25c",
+      "text": "X poured Y.",
+      "verb": "pour",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.67672,
+        "overlap-in-logit": 4.87823,
+        "overlap-for-logit": 6.56608
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8a179400417b17adbecbe9ef",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/eee1751231157f9030320de9",
+      "text": "The person proved the thing.",
+      "verb": "prove",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.85272,
+        "overlap-in-logit": 5.41484,
+        "overlap-for-logit": 5.71891
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/ddd39237f01c898023bcac34",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/cf9f7852a74a0e96f1587af3",
+      "text": "The lawyer proved the case.",
+      "verb": "prove",
+      "generality": "contentful",
+      "roleset": "prove.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 3.3122,
+        "overlap-in-logit": 4.40516,
+        "overlap-for-logit": 4.36357
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d574c76b8a276c8776bedebd",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b0cb9389554f2c2f184ff19e",
+      "text": "The mathematician proved the theorem.",
+      "verb": "prove",
+      "generality": "contentful",
+      "roleset": "prove.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.8638,
+        "overlap-in-logit": 4.07214,
+        "overlap-for-logit": 4.60368
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/bbdc2cecb67ce341f42c91e4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/31e4b9368707084841dcd90d",
+      "text": "X proved Y.",
+      "verb": "prove",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.83591,
+        "overlap-in-logit": 3.68833,
+        "overlap-for-logit": 4.15189
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/068bcb55b96d6134b3111380",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/77cdcd3286651f3e4488e705",
+      "text": "The organization pulled the thing.",
+      "verb": "pull",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.48776,
+        "overlap-in-logit": 3.3644,
+        "overlap-for-logit": 5.02246
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f2c9eb842383908c978c933f",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/bad0c3a9d076d2c3f7fdb8f8",
+      "text": "The people pulled the thing.",
+      "verb": "pull",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.781257,
+        "overlap-in-logit": 3.98957,
+        "overlap-for-logit": 6.01416
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8c768f578ea9d13c769fe725",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c60015c0f158cf5118e8744b",
+      "text": "The person pulled the thing.",
+      "verb": "pull",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.827369,
+        "overlap-in-logit": 4.34487,
+        "overlap-for-logit": 6.46155
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/4510ac18f383e15ef4871c8e",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/3cd0ada3deeb04324aae8a5e",
+      "text": "The thing pulled the people.",
+      "verb": "pull",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.12889,
+        "overlap-in-logit": 4.10384,
+        "overlap-for-logit": 6.37982
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/887957847bbd3681615b2353",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6fa2f7c9092991eb4510d8a4",
+      "text": "The advertisement pulled the customers.",
+      "verb": "pull",
+      "generality": "contentful",
+      "roleset": "pull.06",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -0.0316958,
+        "overlap-in-logit": 2.59073,
+        "overlap-for-logit": 4.54728
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/c850361f08e8f23631d7bc61",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9a84fa075c20e22039cba407",
+      "text": "The business pulled the service.",
+      "verb": "pull",
+      "generality": "contentful",
+      "roleset": "pull.09",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.22038,
+        "overlap-in-logit": 0.996731,
+        "overlap-for-logit": 1.60982
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/b497c9dc66a1b0fd2fb30726",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/38dcda9376d5ae46fb951e9d",
+      "text": "The climber pulled the rope.",
+      "verb": "pull",
+      "generality": "contentful",
+      "roleset": "pull.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -1.02453,
+        "overlap-in-logit": 2.37126,
+        "overlap-for-logit": 4.97957
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/7a3f7ab21eea5f6bce171040",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/97d740ac7c7f18b51e362792",
+      "text": "The regulators pulled the product.",
+      "verb": "pull",
+      "generality": "contentful",
+      "roleset": "pull.09",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -0.615453,
+        "overlap-in-logit": 0.969545,
+        "overlap-for-logit": 1.671
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/970ef37685a8175d6d3396d8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6d07f7aa0c0441ab55f1bc51",
+      "text": "The scandal pulled the reporters.",
+      "verb": "pull",
+      "generality": "contentful",
+      "roleset": "pull.06",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -0.706286,
+        "overlap-in-logit": 2.11967,
+        "overlap-for-logit": 3.84626
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/feb04e8257ff03790c4c91f6",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/8fe14af69a8caa4b97fd9084",
+      "text": "The worker pulled the lever.",
+      "verb": "pull",
+      "generality": "contentful",
+      "roleset": "pull.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 1.47318,
+        "overlap-in-logit": 3.2735,
+        "overlap-for-logit": 4.50948
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/df04806a91414e398cf9fa68",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/607b4abec85878da39a594e0",
+      "text": "X pulled Y.",
+      "verb": "pull",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.39278,
+        "overlap-in-logit": 4.01708,
+        "overlap-for-logit": 5.39863
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/aeb6724d8620585de876048f",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/605a6dbf9d9cd3427b82d94f",
+      "text": "The organization pushed the thing.",
+      "verb": "push",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.21677,
+        "overlap-in-logit": 4.22184,
+        "overlap-for-logit": 6.49652
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/47685f5839df4ec472cfe9c8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b81cde1521bfcb6d22587df4",
+      "text": "The person pushed the thing.",
+      "verb": "push",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.96807,
+        "overlap-in-logit": 4.70905,
+        "overlap-for-logit": 7.26505
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/7506322d2a469eb1b1901139",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/bbebc07d156057c0d768fbed",
+      "text": "The person pushed the things.",
+      "verb": "push",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.73686,
+        "overlap-in-logit": 4.75878,
+        "overlap-for-logit": 6.90476
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/14e3cd6f6bd833b30b6ef8ca",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/91b5f5b95f7c6732308fdc07",
+      "text": "The artwork pushed the boundaries.",
+      "verb": "push",
+      "generality": "contentful",
+      "roleset": "push.05",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -3.8727,
+        "overlap-in-logit": 2.66688,
+        "overlap-for-logit": 4.63032
+      },
+      "unit": "decades"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/63cb2d8c3d433635b9912e30",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d643e1954575e9b5e9eb863c",
+      "text": "The athlete pushed the limit.",
+      "verb": "push",
+      "generality": "contentful",
+      "roleset": "push.05",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.59149,
+        "overlap-in-logit": 3.07207,
+        "overlap-for-logit": 5.70179
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f96a80da74b7e59e1ef685f2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/435ad78dc813cda3d1d4d8eb",
+      "text": "The company pushed the product.",
+      "verb": "push",
+      "generality": "contentful",
+      "roleset": "push.04",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.7573,
+        "overlap-in-logit": 2.59754,
+        "overlap-for-logit": 4.81524
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8771d2b1e561c266142d9334",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/38c36679838d8f226d0aa4d1",
+      "text": "The pilot pushed the button.",
+      "verb": "push",
+      "generality": "contentful",
+      "roleset": "push.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.603656,
+        "overlap-in-logit": 3.48191,
+        "overlap-for-logit": 5.48933
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2c9b7897ca08e9315253e216",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/316b1c2f94c76ef34ec969b7",
+      "text": "The politician pushed the policy.",
+      "verb": "push",
+      "generality": "contentful",
+      "roleset": "push.04",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.44806,
+        "overlap-in-logit": 2.21013,
+        "overlap-for-logit": 5.07484
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/88b5f913da595fcf2bc37974",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/3f2813ae6d11a4760a9e88ca",
+      "text": "The shopper pushed the cart.",
+      "verb": "push",
+      "generality": "contentful",
+      "roleset": "push.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -2.69065,
+        "overlap-in-logit": 2.04704,
+        "overlap-for-logit": 4.9921
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/7a754b6f07604f8d8d4c76cd",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/a18d45f41ab211c7e9e9cd85",
+      "text": "X pushed Y.",
+      "verb": "push",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.204668,
+        "overlap-in-logit": 4.47569,
+        "overlap-for-logit": 6.44745
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9efe2fdf26a1d7a206e876c3",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/07b6232690676ef3ecb017b1",
+      "text": "The organization scrubbed the thing.",
+      "verb": "scrub",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.121774,
+        "overlap-in-logit": 5.22291,
+        "overlap-for-logit": 6.23119
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/fa5e113bd6196e7356d39b1d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b7e025e8b7386b6a717e90f0",
+      "text": "The organization scrubbed the things.",
+      "verb": "scrub",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.06257,
+        "overlap-in-logit": 4.63456,
+        "overlap-for-logit": 5.84265
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/4d2881b34966b2743f5b6a8b",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ddd0f82009929f33bcfaf107",
+      "text": "The person scrubbed the place.",
+      "verb": "scrub",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -3.01331,
+        "overlap-in-logit": 5.724,
+        "overlap-for-logit": 8.05399
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/c4b1f9cadca480d79524a3ac",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/0bbda90e7bbd59ad3dae4594",
+      "text": "The person scrubbed the thing.",
+      "verb": "scrub",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.45491,
+        "overlap-in-logit": 6.12083,
+        "overlap-for-logit": 8.11116
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0b5aaaf97d2321fd7577845c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ad4a88caef151567d51a8a37",
+      "text": "The company scrubbed the records.",
+      "verb": "scrub",
+      "generality": "contentful",
+      "roleset": "scrub.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 0.196272,
+        "overlap-in-logit": 3.35731,
+        "overlap-for-logit": 4.03652
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/56d2d664298c9e74479d81d1",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/e89cfaa02e586d03c8b8d4cf",
+      "text": "The cook scrubbed the pot.",
+      "verb": "scrub",
+      "generality": "contentful",
+      "roleset": "scrub.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -1.49293,
+        "overlap-in-logit": 4.28177,
+        "overlap-for-logit": 6.82024
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/57d5a9e7c84532c4fc32bdaa",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/47b268ab0afcc3130f6f7330",
+      "text": "The janitor scrubbed the floor.",
+      "verb": "scrub",
+      "generality": "contentful",
+      "roleset": "scrub.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -1.84198,
+        "overlap-in-logit": 4.01814,
+        "overlap-for-logit": 5.91411
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/6e17a98ab8212746a388f2b6",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d5c901c089fddce786546ba1",
+      "text": "The publisher scrubbed the article.",
+      "verb": "scrub",
+      "generality": "contentful",
+      "roleset": "scrub.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.00544,
+        "overlap-in-logit": 3.88577,
+        "overlap-for-logit": 4.88261
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/54c5dd61ae5a22e244e0e675",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/1c59624163188b818600faf9",
+      "text": "X scrubbed Y.",
+      "verb": "scrub",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.91925,
+        "overlap-in-logit": 5.80215,
+        "overlap-for-logit": 7.22521
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/465231bb1438704f426219cb",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/2cbd0e76d135a3bd5c87179a",
+      "text": "The event shook the organization.",
+      "verb": "shake",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.82557,
+        "overlap-in-logit": 2.84959,
+        "overlap-for-logit": 5.02359
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f71828c8ade61bb64c4c53e4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6835229d89c70fe5de15123f",
+      "text": "The person shook the thing.",
+      "verb": "shake",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -3.38609,
+        "overlap-in-logit": 4.73138,
+        "overlap-for-logit": 7.57391
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/dde184f0b466ca6fa9a1a7c6",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/fc75ca4027035ebda0c2e47d",
+      "text": "The thing shook the people.",
+      "verb": "shake",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.23627,
+        "overlap-in-logit": 3.8419,
+        "overlap-for-logit": 5.61142
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0aa6e3fb1922e076e38131f4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9da22b6092bceb621d1ac168",
+      "text": "The bartender shook the martini.",
+      "verb": "shake",
+      "generality": "contentful",
+      "roleset": "shake.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -3.20894,
+        "overlap-in-logit": 2.82564,
+        "overlap-for-logit": 6.19448
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f0cd04ac5404dfa3ab3e9f02",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/29256dbf265835cf79fca30a",
+      "text": "The gardener shook the tree.",
+      "verb": "shake",
+      "generality": "contentful",
+      "roleset": "shake.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -2.37526,
+        "overlap-in-logit": 2.8471,
+        "overlap-for-logit": 5.75732
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/417f0935bc0d9eb3000bbc7d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/b260014f0c87d313c7847d0a",
+      "text": "The murder shook the town.",
+      "verb": "shake",
+      "generality": "contentful",
+      "roleset": "shake.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -3.20485,
+        "overlap-in-logit": 1.03852,
+        "overlap-for-logit": 3.82956
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2f8ce48a93c3a26b900dc7f7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/75c8ee07e8d7aa4fbe4b735b",
+      "text": "The news shook the family.",
+      "verb": "shake",
+      "generality": "contentful",
+      "roleset": "shake.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.61205,
+        "overlap-in-logit": 1.50167,
+        "overlap-for-logit": 3.55316
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/97e032c215d185883c10bda9",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/eb80f9ecb537afaacda0f7ec",
+      "text": "X shook Y.",
+      "verb": "shake",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.84184,
+        "overlap-in-logit": 5.68311,
+        "overlap-for-logit": 7.66365
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2075ad3ec4f3f464b4586fea",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6a9fb117a1a8c930547203d4",
+      "text": "The person shattered the stuff.",
+      "verb": "shatter",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.91761,
+        "overlap-in-logit": 4.96295,
+        "overlap-for-logit": 4.50716
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/94184789a4847666758929d0",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/528dbb68de965883cdb33023",
+      "text": "The person shattered the thing.",
+      "verb": "shatter",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 4.35237,
+        "overlap-in-logit": 4.7938,
+        "overlap-for-logit": 4.24614
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d9ef52e41311153341f1221c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6d9b6ed76a1bb7603636ed3b",
+      "text": "The thing shattered the other thing.",
+      "verb": "shatter",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 4.44801,
+        "overlap-in-logit": 4.84231,
+        "overlap-for-logit": 4.89618
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9be3d7082488185cbe5ba756",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7a72675660a83b68cfa767c7",
+      "text": "The things shattered the other thing.",
+      "verb": "shatter",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 4.86737,
+        "overlap-in-logit": 4.31616,
+        "overlap-for-logit": 4.69895
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/63636483402a1dcda23f0ea5",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c5f1fdc1ee2fadd07e2c2d8e",
+      "text": "The inconsistency shattered the case.",
+      "verb": "shatter",
+      "generality": "contentful",
+      "roleset": "shatter.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 1.39566,
+        "overlap-in-logit": 2.50193,
+        "overlap-for-logit": 2.67554
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/9332b4a7a544e33e39789cd4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/14f8f59939c5bc0988753d39",
+      "text": "The lies shattered the trust.",
+      "verb": "shatter",
+      "generality": "contentful",
+      "roleset": "shatter.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.57704,
+        "overlap-in-logit": 2.88844,
+        "overlap-for-logit": 3.09906
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/df1d467f7a235f90447cf3e2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ae16af2392dd1d441336146e",
+      "text": "The robber shattered the window.",
+      "verb": "shatter",
+      "generality": "contentful",
+      "roleset": "shatter.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 3.81692,
+        "overlap-in-logit": 3.94908,
+        "overlap-for-logit": 2.5223
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/7f74cfa26d59feee12c6076d",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6648210b30cc37d8b397b5d2",
+      "text": "The singer shattered the glass.",
+      "verb": "shatter",
+      "generality": "contentful",
+      "roleset": "shatter.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 4.23594,
+        "overlap-in-logit": 4.06632,
+        "overlap-for-logit": 3.24089
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/55ab005fd904c053b9b6b50f",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/32acd484d8a6795277eeadd5",
+      "text": "X shattered Y.",
+      "verb": "shatter",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 4.27992,
+        "overlap-in-logit": 4.97182,
+        "overlap-for-logit": 4.49635
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d4b29ad094f8666fbf351568",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9f6bbd6428f34d0ab00d6c0e",
+      "text": "The person shot the event.",
+      "verb": "shoot",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.602761,
+        "overlap-in-logit": 4.7438,
+        "overlap-for-logit": 6.13361
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/08344e7eabf93667fcb26eec",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/cb7844798e38e29093f48a70",
+      "text": "The person shot the other person.",
+      "verb": "shoot",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.12861,
+        "overlap-in-logit": 4.76842,
+        "overlap-for-logit": 5.16229
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/445cb910678c2114d61297d3",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6cdcbf40ac03c7e6082bf0e6",
+      "text": "The person shot the thing.",
+      "verb": "shoot",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 2.02484,
+        "overlap-in-logit": 5.07431,
+        "overlap-for-logit": 5.79333
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/656d450ce32e9cc2d5dfd179",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/0813bb3987a44f69afa14044",
+      "text": "The person shot the things.",
+      "verb": "shoot",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.162913,
+        "overlap-in-logit": 4.78998,
+        "overlap-for-logit": 5.1705
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/262f8d352989df3951f688be",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9796483cd30be3777d351375",
+      "text": "The athlete shot the ball.",
+      "verb": "shoot",
+      "generality": "contentful",
+      "roleset": "shoot.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.779281,
+        "overlap-in-logit": 4.12908,
+        "overlap-for-logit": 5.52503
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/a32ec0040d3c758e4dcdd7e5",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/fbd87886b71e5f89a635a74e",
+      "text": "The director shot the scene.",
+      "verb": "shoot",
+      "generality": "contentful",
+      "roleset": "shoot.03",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -0.36781,
+        "overlap-in-logit": 3.58492,
+        "overlap-for-logit": 5.18946
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/8721c88b67b42beff942faea",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/a6790537b0ac3ea90024b79e",
+      "text": "The hunter shot the deer.",
+      "verb": "shoot",
+      "generality": "contentful",
+      "roleset": "shoot.02",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 3.72623,
+        "overlap-in-logit": 4.53062,
+        "overlap-for-logit": 4.62079
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2ec7eddc888af6787db26808",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9ad99719eb2930b329afb5ec",
+      "text": "The photographer shot the wedding.",
+      "verb": "shoot",
+      "generality": "contentful",
+      "roleset": "shoot.03",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.3723,
+        "overlap-in-logit": 3.61282,
+        "overlap-for-logit": 5.84137
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/495315e8c35793c71de44034",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/dbbd0c86cb1e83aea9af1d45",
+      "text": "The robber shot the victim.",
+      "verb": "shoot",
+      "generality": "contentful",
+      "roleset": "shoot.02",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 2.93915,
+        "overlap-in-logit": 4.4727,
+        "overlap-for-logit": 5.11367
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/ff04aa104886f54344f1a804",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/aa4421c261b403d47ee84dc2",
+      "text": "The technician shot the fireworks.",
+      "verb": "shoot",
+      "generality": "contentful",
+      "roleset": "shoot.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -2.56876,
+        "overlap-in-logit": 2.66096,
+        "overlap-for-logit": 4.82502
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/353e6ef6edc513c560f4a672",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/da77512fc89d0ea1b66327a8",
+      "text": "X shot Y.",
+      "verb": "shoot",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.16677,
+        "overlap-in-logit": 4.35719,
+        "overlap-for-logit": 4.10026
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/4dd77e995c80d577d0c60ce8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/5ad50b3a84b4c14de2a46338",
+      "text": "The person smeared the organization.",
+      "verb": "smear",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.167621,
+        "overlap-in-logit": 4.04132,
+        "overlap-for-logit": 4.66525
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/675277568dba5cb4821d1a12",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7e8fa064b7690e22d6b13b01",
+      "text": "The person smeared the stuff.",
+      "verb": "smear",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.532902,
+        "overlap-in-logit": 5.06668,
+        "overlap-for-logit": 6.51535
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/b43fb1190424e5977b12c881",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/f2a0d376fab8f1dfefb722c3",
+      "text": "The thing smeared the person.",
+      "verb": "smear",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.250293,
+        "overlap-in-logit": 4.07519,
+        "overlap-for-logit": 5.18615
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/686f73cd10963a9f33326022",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/ca1c9dd04226f1fd0f428c73",
+      "text": "The article smeared the celebrity.",
+      "verb": "smear",
+      "generality": "contentful",
+      "roleset": "smear.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.58036,
+        "overlap-in-logit": 2.81968,
+        "overlap-for-logit": 4.27412
+      },
+      "unit": "weeks"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/4b147463f65ed4a82fd37725",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d405aa3ebc5e5043f6175311",
+      "text": "The artist smeared the paint.",
+      "verb": "smear",
+      "generality": "contentful",
+      "roleset": "smear.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -0.318937,
+        "overlap-in-logit": 4.08278,
+        "overlap-for-logit": 6.04452
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d15a107a025f4ccc70c62d68",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c78daf8fcc69b75b20530cd4",
+      "text": "The baker smeared the frosting.",
+      "verb": "smear",
+      "generality": "contentful",
+      "roleset": "smear.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.671793,
+        "overlap-in-logit": 4.43671,
+        "overlap-for-logit": 5.37074
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/bef68e6f9793b1725e184ba2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/03f087fe810b0c5be2b99e40",
+      "text": "The journalist smeared the business.",
+      "verb": "smear",
+      "generality": "contentful",
+      "roleset": "smear.02",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.07624,
+        "overlap-in-logit": 2.62734,
+        "overlap-for-logit": 4.02641
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2f549475fa384f56429f122c",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/135fd7ac3a3f24ed04611935",
+      "text": "X smeared Y.",
+      "verb": "smear",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.394671,
+        "overlap-in-logit": 4.90514,
+        "overlap-for-logit": 5.98649
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/50a41581e568b158164bcb82",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/785714ec40e030c8ce2f9607",
+      "text": "The person split the thing.",
+      "verb": "split",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 3.8159,
+        "overlap-in-logit": 4.51231,
+        "overlap-for-logit": 4.29628
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/1e3d7cd77ce3c9341725ecf7",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/1a656c15642e457b55c8f3b9",
+      "text": "The thing split the organization.",
+      "verb": "split",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.20458,
+        "overlap-in-logit": 2.76309,
+        "overlap-for-logit": 3.71757
+      },
+      "unit": "months"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2c4f8d138ac1d4c9c323ae23",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/df1597a17bdd534076cdca86",
+      "text": "The thing split the people.",
+      "verb": "split",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.07374,
+        "overlap-in-logit": 4.02729,
+        "overlap-for-logit": 4.33596
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/418d539120cf982cd570d29a",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/9e87eb40e358978f26b46763",
+      "text": "The affair split the couple.",
+      "verb": "split",
+      "generality": "contentful",
+      "roleset": "split.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -1.72119,
+        "overlap-in-logit": 2.67942,
+        "overlap-for-logit": 3.47055
+      },
+      "unit": "decades"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0d9835bf9e34e33e6ff1e924",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/155c8f5b79d1d4fb61677610",
+      "text": "The baker split the dough.",
+      "verb": "split",
+      "generality": "contentful",
+      "roleset": "split.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 1.84353,
+        "overlap-in-logit": 3.71642,
+        "overlap-for-logit": 4.07695
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/06841fe92e9c87dd89845383",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/7359b77c77e56ae1022d3a77",
+      "text": "The controversy split the community.",
+      "verb": "split",
+      "generality": "contentful",
+      "roleset": "split.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": -2.06163,
+        "overlap-in-logit": 1.97891,
+        "overlap-for-logit": 4.21983
+      },
+      "unit": "years"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f4a13c1e15ce248aa351e2c4",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/c8ffbff840e3509f76053ba5",
+      "text": "The lumberjack split the log.",
+      "verb": "split",
+      "generality": "contentful",
+      "roleset": "split.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 3.75255,
+        "overlap-in-logit": 4.35531,
+        "overlap-for-logit": 4.32428
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/78ab61dfeb429861401ee8bc",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/4ca55323bddc007e4a104bb6",
+      "text": "X split Y.",
+      "verb": "split",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 1.65584,
+        "overlap-in-logit": 3.76412,
+        "overlap-for-logit": 4.42922
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/7b00ace2f837d1888dbe2e72",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/d27ddc92764a2103b97ff63c",
+      "text": "The person stabbed the other person.",
+      "verb": "stab",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.888219,
+        "overlap-in-logit": 4.60053,
+        "overlap-for-logit": 6.13182
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/3206160bc3f722122f285039",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/56a53875e5845784854c6862",
+      "text": "The person stabbed the thing.",
+      "verb": "stab",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.47798,
+        "overlap-in-logit": 4.7542,
+        "overlap-for-logit": 6.62741
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/d33f4242bd95d75768ce9b52",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/79aa9b7b832ad2b22bfe8481",
+      "text": "The attacker stabbed the victim.",
+      "verb": "stab",
+      "generality": "contentful",
+      "roleset": "stab.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -1.82597,
+        "overlap-in-logit": 3.13893,
+        "overlap-for-logit": 5.52246
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/5c06919b9e4ece9c070d9116",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/36d0e0750251dbe59612e980",
+      "text": "The chef stabbed the potato.",
+      "verb": "stab",
+      "generality": "contentful",
+      "roleset": "stab.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.628036,
+        "overlap-in-logit": 4.21567,
+        "overlap-for-logit": 5.51732
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/648286e914bbffafe3e685a0",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/6bb0522d5438fd9426a45312",
+      "text": "X stabbed Y.",
+      "verb": "stab",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.437262,
+        "overlap-in-logit": 4.98978,
+        "overlap-for-logit": 6.13007
+      },
+      "unit": "seconds"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/97b397703121c778f162a938",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/46e4ef340a230cb6a9eccdcd",
+      "text": "The person washed the thing.",
+      "verb": "wash",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": 0.0886857,
+        "overlap-in-logit": 5.48312,
+        "overlap-for-logit": 6.57362
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f4a4f51a3684e1f20ac3ef6e",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/af176a01be1392507c74196e",
+      "text": "The cook washed the plate.",
+      "verb": "wash",
+      "generality": "contentful",
+      "roleset": "wash.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -0.199275,
+        "overlap-in-logit": 4.60462,
+        "overlap-for-logit": 5.83462
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/5fa43591af481ce787a77a1e",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/81dd35e8e5078fd2d5262d45",
+      "text": "The dad washed the car.",
+      "verb": "wash",
+      "generality": "contentful",
+      "roleset": "wash.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": -0.583741,
+        "overlap-in-logit": 4.13744,
+        "overlap-for-logit": 5.07103
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/f3a628e6d39b4c6ff9154cee",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/2e5ac3e859c7ebd37caad779",
+      "text": "X washed Y.",
+      "verb": "wash",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -2.62585,
+        "overlap-in-logit": 4.79222,
+        "overlap-for-logit": 6.07091
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/810e9298182167a0e5303fd8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/e8c06f304cd0aec3613e3678",
+      "text": "The person wiped the stuff.",
+      "verb": "wipe",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -1.10365,
+        "overlap-in-logit": 6.06083,
+        "overlap-for-logit": 8.1599
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/0a1d39a9257a1091a069c2c8",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/f009f84d9e8f3f1ebb462c75",
+      "text": "The person wiped the thing.",
+      "verb": "wipe",
+      "generality": "bleached",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.88416,
+        "overlap-in-logit": 5.77221,
+        "overlap-for-logit": 7.92099
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/7cafb7c133176d79abc472d2",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/09d31c79cef8fb40020ee4ea",
+      "text": "The cleaner wiped the table.",
+      "verb": "wipe",
+      "generality": "contentful",
+      "roleset": "wipe.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 0.740271,
+        "overlap-in-logit": 4.65569,
+        "overlap-for-logit": 6.20718
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/2d2ae27e77870fc524ed81bc",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/8ef9d421c22450fbd7df9950",
+      "text": "The engineer wiped the data.",
+      "verb": "wipe",
+      "generality": "contentful",
+      "roleset": "wipe.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 2.32761,
+        "overlap-in-logit": 5.02931,
+        "overlap-for-logit": 5.51216
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/15614df4d96b8d2ec84049c1",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/4deefc44e09fe21d8290e45a",
+      "text": "The teacher wiped the spill.",
+      "verb": "wipe",
+      "generality": "contentful",
+      "roleset": "wipe.01",
+      "concreteness": "concrete",
+      "measures": {
+        "cloze-logit": 1.58884,
+        "overlap-in-logit": 4.82222,
+        "overlap-for-logit": 5.70425
+      },
+      "unit": "minutes"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/62b75bcb7ca106a95555451f",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/0c5207dc3c931eadf91a224c",
+      "text": "The thief wiped the phone.",
+      "verb": "wipe",
+      "generality": "contentful",
+      "roleset": "wipe.01",
+      "concreteness": "abstract",
+      "measures": {
+        "cloze-logit": 0.505708,
+        "overlap-in-logit": 4.29764,
+        "overlap-for-logit": 5.12252
+      },
+      "unit": "hours"
+    },
+    {
+      "uri": "at://did:plc:um3udxravdio4lhdmef2ooo3/pub.layers.expression.expression/49ba8faab691991908b73324",
+      "annotationUri": "at://did:plc:3oj3ajbi37rugy2mjmepd2wo/pub.layers.annotation.annotationLayer/85be102e8a13be6c47214b10",
+      "text": "X wiped Y.",
+      "verb": "wipe",
+      "generality": "templatic",
+      "roleset": null,
+      "concreteness": null,
+      "measures": {
+        "cloze-logit": -0.856551,
+        "overlap-in-logit": 5.17674,
+        "overlap-for-logit": 7.06492
+      },
+      "unit": "minutes"
+    }
+  ]
+}

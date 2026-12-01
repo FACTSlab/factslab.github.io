@@ -1,0 +1,94 @@
+/* Styles for the aspect-is-not-fixed explorer, scoped to its container so that
+   they leave the rest of the site alone. Built on the tokens in src/styles/konica.css. */
+.aspect-explorer {
+  --text: var(--ink); --main: var(--green); --navy: var(--green); --gold: var(--signal);
+  --faint: var(--line); --quiet: var(--muted); --manner: #9d4d32; --result: #3c6470;
+}
+.aspect-explorer .tabs { border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 5; }
+.aspect-explorer .tabs .frame { display: flex; gap: 36px; }
+.aspect-explorer .tabs a { white-space: nowrap; color: var(--text); font-size: 1.05rem; padding: 16px 0 13px; border-bottom: 3px solid transparent; }
+.aspect-explorer .tabs a:hover { color: var(--main); }
+.aspect-explorer .tabs a[aria-current] { color: var(--main); border-color: var(--main); }
+.aspect-explorer #view { padding-top: clamp(1.35rem, 4vw, 2.9rem); outline: none; }
+.aspect-explorer h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.aspect-explorer h3 { font-size: 1.2rem; }
+.aspect-explorer .lead { max-width: 68ch; margin-top: 12px; }
+.aspect-explorer .quiet { color: var(--quiet); font-size: .92rem; }
+.aspect-explorer section { margin-top: 56px; }
+.aspect-explorer section > h3 { padding-bottom: 9px; border-bottom: 1px solid var(--rule); margin-bottom: 16px; }
+.aspect-explorer .controls { display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: center; margin: 24px 0 20px; font-size: .95rem; }
+.aspect-explorer .controls fieldset { border: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.aspect-explorer .controls legend { float: left; padding-right: 14px; color: var(--quiet); }
+.aspect-explorer .controls label { display: inline-flex; gap: 7px; align-items: center; }
+.aspect-explorer .controls input[type=checkbox], .aspect-explorer .controls input[type=radio] { accent-color: var(--main); width: 16px; height: 16px; }
+.aspect-explorer select, .aspect-explorer input[type=search] { font: inherit; color: inherit; border: 0; border-bottom: 1px solid var(--main); background: var(--paper); padding: 6px 4px; min-width: 150px; }
+.aspect-explorer button { font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; }
+.aspect-explorer .button { border: 1px solid var(--main); color: var(--main); padding: 6px 16px; border-radius: 3px; font-weight: 600; }
+.aspect-explorer .button:hover { background: var(--main); color: #fff; }
+.aspect-explorer svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.aspect-explorer svg text { fill: var(--quiet); font-size: 12.5px; }
+.aspect-explorer svg text.title { fill: var(--text); font-size: 13.5px; font-weight: 600; }
+.aspect-explorer svg .grid { stroke: var(--faint); }
+.aspect-explorer svg .axis { stroke: var(--rule); }
+.aspect-explorer svg .pt { stroke: #fff; stroke-width: 1.5; cursor: pointer; }
+.aspect-explorer svg .pt.off { opacity: .16; }
+.aspect-explorer svg .ring { fill: none; stroke: var(--text); stroke-width: 2.5; pointer-events: none; }
+.aspect-explorer .legend { display: flex; flex-wrap: wrap; gap: 5px 22px; font-size: .92rem; margin-top: 10px; }
+.aspect-explorer .legend span { display: inline-flex; gap: 7px; align-items: center; }
+.aspect-explorer .legend svg { width: 14px; height: 14px; }
+.aspect-explorer #tip { position: fixed; z-index: 20; background: var(--text); color: #fff; padding: 8px 12px; border-radius: 3px; font-size: .88rem; line-height: 1.4; max-width: 300px; pointer-events: none; }
+.aspect-explorer .overview { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 50px; align-items: start; }
+.aspect-explorer .about p + p { margin-top: 13px; }
+.aspect-explorer .class { margin-top: 44px; }
+.aspect-explorer .class h3 { padding-bottom: 9px; border-bottom: 1px solid var(--text); margin-bottom: 18px; }
+.aspect-explorer .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 30px; }
+.aspect-explorer .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.aspect-explorer .tile { display: block; color: var(--text); }
+.aspect-explorer .tile b { display: block; font-size: 1.05rem; padding-bottom: 4px; }
+.aspect-explorer .tile svg { background: var(--plate); }
+.aspect-explorer .tile:hover b { color: var(--main); }
+.aspect-explorer .tile:hover svg { background: var(--plate); }
+.aspect-explorer .tile.miss { opacity: .22; }
+.aspect-explorer .verbhead { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; gap: 10px 30px; }
+.aspect-explorer .verbhead label { margin-left: auto; }
+.aspect-explorer .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 50px; align-items: start; }
+.aspect-explorer .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 46px; align-items: start; }
+.aspect-explorer table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.aspect-explorer th { text-align: left; font-weight: 600; color: var(--quiet); font-size: .85rem; line-height: 1.25; padding: 4px 8px 8px 0; vertical-align: bottom; }
+.aspect-explorer td { padding: 0 8px 0 0; border-top: 1px solid var(--faint); vertical-align: middle; }
+.aspect-explorer td.n, .aspect-explorer th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.aspect-explorer tr.group th { padding-top: 16px; color: var(--text); font-size: .95rem; }
+.aspect-explorer tr.row { cursor: pointer; }
+.aspect-explorer tr.row:hover td { background: var(--plate); }
+.aspect-explorer tr.row.sel td { background: var(--plate); }
+.aspect-explorer tr.row button { padding: 6px 0; width: 100%; }
+.aspect-explorer td .mini { width: 74px; }
+.aspect-explorer .mark { display: inline-block; min-width: 20px; height: 20px; line-height: 20px; border-radius: 10px; background: var(--text); color: #fff; text-align: center; font-size: .78rem; font-weight: 700; margin-right: 8px; }
+.aspect-explorer .scroll { overflow: auto; max-height: 520px; border-bottom: 1px solid var(--rule); }
+.aspect-explorer .scroll thead th { position: sticky; top: 0; background: var(--paper); z-index: 1; }
+.aspect-explorer .big { font-size: 2.6rem; font-weight: 700; color: var(--main); line-height: 1; }
+.aspect-explorer .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 50px; margin: 0 0 34px; }
+.aspect-explorer .stats p:last-child { font-size: .92rem; color: var(--quiet); margin-top: 8px; max-width: 34ch; }
+.aspect-explorer .resp h4 { font-size: 1.02rem; margin: 22px 0 8px; }
+.aspect-explorer .resp h4:first-child { margin-top: 0; }
+.aspect-explorer .cols.compare { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); }
+@media (max-width: 960px) {
+.aspect-explorer .cols.compare { grid-template-columns: minmax(0, 1fr); }
+.aspect-explorer .overview, .aspect-explorer .two, .aspect-explorer .cols { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+.aspect-explorer .tabs .frame { gap: 26px; }
+.aspect-explorer td .mini { width: 44px; }
+}
+.aspect-explorer .tabs .frame { overflow-x: auto; }
+.aspect-explorer .layers-records { margin-top: .55rem; }
+.aspect-explorer .layers-records h2 { margin: 0 0 1.1rem; }
+.aspect-explorer .layers-filters { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.aspect-explorer .layers-filters input, .aspect-explorer .layers-filters select { min-height: 44px; background: var(--plate); border: 1px solid var(--rule); }
+.aspect-explorer .layers-filters input { flex: 1 1 16rem; max-width: 34rem; }
+.aspect-explorer .layers-records [role="status"] { color: var(--muted); font-size: .91rem; margin-bottom: .65rem; }
+.aspect-explorer .layer-list { padding-left: 0; list-style: none; }
+.aspect-explorer .layer-list li { border-top: 1px solid var(--line); padding-block: .8rem; }
+.aspect-explorer .layer-list summary { color: var(--green); cursor: pointer; min-height: 36px; padding-block: .3rem; }
+.aspect-explorer .layer-list dl { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr; gap: .2rem .9rem; max-width: 39rem; margin-block-end: .6rem; }
+.aspect-explorer .layer-list dt { color: var(--muted); }
+.aspect-explorer .layer-list dd { margin: 0; }
+.aspect-explorer .layers-records button { margin-block: .8rem; min-height: 44px; }
